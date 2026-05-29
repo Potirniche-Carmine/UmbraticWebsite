@@ -6,9 +6,10 @@
     <title>Umbratic / Contact</title>
     <meta
       name="description"
-      content="Contact Umbratic AI about private, company-owned agentic AI for software teams and business teams."
+      content="Contact Umbratic to discuss private AI deployment for company code, knowledge, infrastructure, and human-reviewed work."
     >
-    <link rel="icon" href="./brand/favicon.ico">
+    <link rel="icon" href="./brand/favicon.ico?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="./brand/favicon-32x32.png?v=2">
     <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
     <link rel="stylesheet" href="./assets/site.css?v=5">
     <script src="./assets/site.js?v=1" defer></script>
@@ -20,7 +21,7 @@
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="./principles.html">Principles</a>
-        <a href="./why.html">Why Umbratic</a>
+        <a href="./how-it-works.html">How It Works</a>
         <a href="./contact.html" aria-current="page">Contact</a>
       </nav>
     </header>
@@ -28,13 +29,13 @@
     <main>
       <section class="contact-page">
         <div class="contact-intro">
-          <h1>Contact Umbratic.</h1>
+          <h1>Bring private AI into your company.</h1>
           <p class="lead">
-            Learn how your company can implement private agentic AI on infrastructure you control.
+            Tell us about your team, infrastructure, and the work you want to protect. We&apos;ll help you understand what a private deployment could look like.
           </p>
         </div>
 
-        <form class="contact-form" aria-label="Contact form">
+        <form class="contact-form" action="mailto:contact@umbratic.ai" method="post" enctype="text/plain" aria-label="Contact form">
           <label>
             <span>Name</span>
             <input type="text" name="name" autocomplete="name">
@@ -51,8 +52,7 @@
             <span>What should we know?</span>
             <textarea name="message" rows="6"></textarea>
           </label>
-          <button type="button" aria-disabled="true">Request contact</button>
-          <p class="form-note">Form UI only. Submissions are not enabled yet.</p>
+          <button type="submit">Request contact</button>
           <p class="email-note">Prefer email? <a href="mailto:contact@umbratic.ai">contact@umbratic.ai</a></p>
         </form>
       </section>
