@@ -98,28 +98,16 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: 0;
+  flex: 0 0 auto;
 }
 
 .brand[aria-current="page"] {
   color: var(--ink);
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: var(--ink);
-  border-radius: 7px;
-}
-
-.brand-mark img {
-  width: 24px;
-  height: 24px;
+.brand-logo {
+  width: 148px;
+  height: auto;
 }
 
 .nav {
@@ -237,13 +225,11 @@ h1 {
   width: 82px;
   height: 82px;
   margin-bottom: 24px;
-  background: var(--ink);
-  border-radius: 12px;
 }
 
 .trust-mark img {
-  width: 72px;
-  height: 72px;
+  width: 82px;
+  height: 82px;
 }
 
 .hero-note p {
