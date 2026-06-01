@@ -104,9 +104,10 @@ textarea {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   flex: 0 0 auto;
   height: var(--header-row);
+  line-height: 1;
 }
 
 .brand[aria-current="page"] {
@@ -115,20 +116,20 @@ textarea {
 
 .brand-icon {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
-  transform: translateY(1px);
 }
 
 .brand-text {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   height: var(--header-row);
   color: var(--ink);
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 750;
   letter-spacing: 0;
-  line-height: var(--header-row);
+  line-height: 1;
 }
 
 .nav {
@@ -137,16 +138,17 @@ textarea {
   gap: var(--header-item-gap);
   min-height: var(--header-row);
   color: #303030;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: var(--header-row);
+  line-height: 1;
 }
 
 .nav a {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   height: var(--header-row);
-  line-height: var(--header-row);
+  line-height: 1;
   transition: color 160ms ease;
 }
 
@@ -251,6 +253,7 @@ h1 {
 .hero-note {
   border-left: 1px solid var(--line);
   padding-left: 34px;
+  padding-right: 34px;
 }
 
 .trust-mark {
@@ -258,7 +261,7 @@ h1 {
   place-items: center;
   width: 82px;
   height: 82px;
-  margin-bottom: 24px;
+  margin: 0 auto 24px;
 }
 
 .trust-mark img {
@@ -778,19 +781,18 @@ footer a {
   }
 
   .brand {
-    gap: 8px;
-    height: 34px;
+    height: 32px;
   }
 
   .brand-icon {
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
   }
 
   .brand-text {
-    height: 34px;
-    font-size: 21px;
-    line-height: 34px;
+    height: 32px;
+    font-size: 16px;
+    line-height: 1;
   }
 
   .nav {
