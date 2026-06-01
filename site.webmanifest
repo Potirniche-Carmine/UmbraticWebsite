@@ -1,0 +1,25 @@
+{
+  "name": "Umbratic",
+  "short_name": "Umbratic",
+  "description": "Private AI infrastructure for company-controlled servers, open-source models, and agent tools.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "/brand/Umbratic/web-app-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/Umbratic/web-app-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
