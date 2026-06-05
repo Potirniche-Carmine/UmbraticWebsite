@@ -611,10 +611,17 @@ h1 {
 }
 
 .form-error {
+  min-height: 18px;
   margin: -8px 0 16px;
   color: #9b1c1c;
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.35;
+  visibility: visible;
+}
+
+.form-error[aria-hidden="true"] {
+  visibility: hidden;
 }
 
 .contact-form input:focus,

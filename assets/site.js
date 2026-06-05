@@ -13,7 +13,7 @@ if (contactForm && captchaError) {
     const captchaResponse = contactForm.querySelector('textarea[name="h-captcha-response"]');
     const hasCaptchaResponse = Boolean(captchaResponse && captchaResponse.value.trim());
 
-    captchaError.hidden = hasCaptchaResponse;
+    captchaError.setAttribute("aria-hidden", String(hasCaptchaResponse));
 
     if (!hasCaptchaResponse) {
       event.preventDefault();

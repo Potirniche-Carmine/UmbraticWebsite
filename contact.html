@@ -31,8 +31,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png?v=5">
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-    <link rel="stylesheet" href="./assets/site.css?v=32">
-    <script src="./assets/site.js?v=2" defer></script>
+    <link rel="stylesheet" href="./assets/site.css?v=33">
+    <script src="./assets/site.js?v=3" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -61,6 +61,7 @@
         <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-label="Contact form">
           <input type="hidden" name="access_key" value="dc5a04d2-497b-4ea0-affb-1dda0edcde7e">
           <input type="hidden" name="subject" value="New Umbratic contact request">
+          <input type="hidden" name="redirect" value="https://umbratic.ai/thank-you.html">
           <label>
             <span>Name</span>
             <input type="text" name="name" autocomplete="name" required>
@@ -80,7 +81,7 @@
           <div class="captcha-field">
             <div class="h-captcha" data-captcha="true"></div>
           </div>
-          <p id="captcha-error" class="form-error" hidden>Please complete the captcha.</p>
+          <p id="captcha-error" class="form-error" aria-hidden="true">Please complete the captcha.</p>
           <button type="submit">Request contact</button>
           <p class="email-note">Prefer email? <a href="mailto:contact@umbratic.ai">contact@umbratic.ai</a></p>
         </form>
