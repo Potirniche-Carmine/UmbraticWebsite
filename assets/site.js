@@ -4,3 +4,19 @@ const setScrollState = () => {
 
 setScrollState();
 window.addEventListener("scroll", setScrollState, { passive: true });
+
+const contactForm = document.getElementById("contact-form");
+const captchaError = document.getElementById("captcha-error");
+
+if (contactForm && captchaError) {
+  contactForm.addEventListener("submit", (event) => {
+    const captchaResponse = contactForm.querySelector('textarea[name="h-captcha-response"]');
+    const hasCaptchaResponse = Boolean(captchaResponse && captchaResponse.value.trim());
+
+    captchaError.hidden = hasCaptchaResponse;
+
+    if (!hasCaptchaResponse) {
+      event.preventDefault();
+    }
+  });
+}

@@ -31,8 +31,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png?v=5">
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-    <link rel="stylesheet" href="./assets/site.css?v=30">
-    <script src="./assets/site.js?v=1" defer></script>
+    <link rel="stylesheet" href="./assets/site.css?v=32">
+    <script src="./assets/site.js?v=2" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -58,14 +58,16 @@
           </p>
         </div>
 
-        <form class="contact-form" action="mailto:contact@umbratic.ai" method="post" enctype="text/plain" aria-label="Contact form">
+        <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-label="Contact form">
+          <input type="hidden" name="access_key" value="dc5a04d2-497b-4ea0-affb-1dda0edcde7e">
+          <input type="hidden" name="subject" value="New Umbratic contact request">
           <label>
             <span>Name</span>
-            <input type="text" name="name" autocomplete="name">
+            <input type="text" name="name" autocomplete="name" required>
           </label>
           <label>
             <span>Work email</span>
-            <input type="email" name="email" autocomplete="email">
+            <input type="email" name="email" autocomplete="email" required>
           </label>
           <label>
             <span>Company</span>
@@ -73,8 +75,12 @@
           </label>
           <label>
             <span>What should we know?</span>
-            <textarea name="message" rows="6"></textarea>
+            <textarea name="message" rows="6" required></textarea>
           </label>
+          <div class="captcha-field">
+            <div class="h-captcha" data-captcha="true"></div>
+          </div>
+          <p id="captcha-error" class="form-error" hidden>Please complete the captcha.</p>
           <button type="submit">Request contact</button>
           <p class="email-note">Prefer email? <a href="mailto:contact@umbratic.ai">contact@umbratic.ai</a></p>
         </form>
@@ -85,5 +91,6 @@
       <p>&copy; 2026 Umbratic AI</p>
       <a href="./index.html">umbratic.ai</a>
     </footer>
+    <script src="https://web3forms.com/client/script.js" async defer></script>
   </body>
 </html>
