@@ -3,36 +3,29 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Umbratic / Process</title>
-    <meta
-      name="description"
-      content="How teams use Umbratic: a private AI harness, customer-controlled model setup, optional private telemetry, and human-reviewed work."
-    >
+    <title>Deployment — Umbratic</title>
+    <meta name="description" content="See how Umbratic plans, builds, integrates, and operates a complete on-premise AI system for your company.">
     <meta name="robots" content="index, follow">
     <meta name="application-name" content="Umbratic">
-    <meta name="theme-color" content="#080808">
+    <meta name="theme-color" content="#f5f5f7">
     <link rel="canonical" href="https://umbratic.ai/how-it-works.html">
     <link rel="manifest" href="/site.webmanifest">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Umbratic">
-    <meta property="og:title" content="Umbratic / Process">
-    <meta property="og:description" content="A private AI harness, customer-controlled model setup, optional private telemetry, and human-reviewed work.">
+    <meta property="og:title" content="Deployment — Umbratic">
+    <meta property="og:description" content="From infrastructure and private inference to secure employee tools and ongoing model improvement.">
     <meta property="og:url" content="https://umbratic.ai/how-it-works.html">
-    <meta property="og:image" content="https://umbratic.ai/assets/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Umbratic private AI infrastructure">
+    <meta property="og:image" content="https://umbratic.ai/assets/og-image-v2.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Umbratic / Process">
-    <meta name="twitter:description" content="A private AI harness, customer-controlled model setup, optional private telemetry, and human-reviewed work.">
-    <meta name="twitter:image" content="https://umbratic.ai/assets/og-image.png">
+    <meta name="twitter:title" content="Deployment — Umbratic">
+    <meta name="twitter:description" content="From infrastructure and private inference to secure employee tools and ongoing model improvement.">
+    <meta name="twitter:image" content="https://umbratic.ai/assets/og-image-v2.png">
     <link rel="icon" href="/brand/favicon.ico?v=5" sizes="any">
-    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png?v=5">
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-    <link rel="stylesheet" href="./assets/site.css?v=38">
-    <script src="./assets/site.js?v=6" defer></script>
+    <link rel="stylesheet" href="./assets/site.css?v=40">
+    <script src="./assets/site.js?v=8" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -41,104 +34,127 @@
           <img class="brand-icon" src="./brand/umbratic-logo-icon.png" alt="">
           <span class="brand-text">Umbratic</span>
         </a>
-        <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Primary navigation">
+          <a href="./how-it-works.html" aria-current="page">Deployment</a>
           <a href="./principles.html">Principles</a>
-          <a href="./skills.html">Skills</a>
-          <a href="./how-it-works.html" aria-current="page">How It Works</a>
-          <a href="./contact.html">Contact</a>
+          <a href="./skills.html">Examples</a>
+          <a class="nav-cta" href="./contact.html">Talk to us</a>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="page-hero wide-hero">
-        <h1>How teams use Umbratic.</h1>
+        <p class="eyebrow">Deployment</p>
+        <h1>From bare metal<br>to daily work.</h1>
         <p class="lead">
-          Umbratic gives teams a private AI harness shaped around their work, approved company context, and the right models for the job, while keeping people responsible for review, approval, and action.
+          A private model alone is not a product. We deliver the infrastructure, access layer, employee experience, integrations, and operating plan that make it useful.
         </p>
       </section>
 
-      <section class="principle-list standalone">
-        <article>
-          <span>01</span>
-          <h3>Connect company context</h3>
-          <p>Point Umbratic at approved code, docs, product knowledge, templates, and internal materials.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Ask for work</h3>
-          <p>Teams can ask it to explain systems, draft PRDs, create presentations, summarize PDFs, prepare documents, or answer questions from approved context.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Review before action</h3>
-          <p>The AI prepares the work. People review, edit, approve, and decide what moves forward.</p>
-        </article>
-      </section>
-
-      <section class="principles agentic-section" aria-labelledby="deployment-title">
-        <div class="section-heading">
-          <h2 id="deployment-title">The deployment shape.</h2>
-          <p class="section-lead">
-            The architecture is designed around ownership: your machine or server boundary, your approved context, your model path, and your decision on whether private telemetry is collected.
-          </p>
+      <section class="process-section">
+        <div class="process-intro">
+          <p class="eyebrow">One team, end to end</p>
+          <h2>A clear path to production.</h2>
+          <p>Each deployment is shaped around the company, but the standard stays the same: make it secure, useful, measurable, and maintainable.</p>
         </div>
-        <div class="principle-list">
-          <article>
+        <ol class="process-list">
+          <li>
             <span>01</span>
-            <h3>Private harness</h3>
-            <p>An app layer runs in the customer environment so each group gets the tools, templates, and workflows they need without moving work into a public workspace.</p>
-          </article>
-          <article>
+            <div><h3>Understand the work</h3><p>We identify high-friction workflows, the data they require, the people involved, and the controls that cannot be compromised.</p></div>
+          </li>
+          <li>
             <span>02</span>
-            <h3>Server setup</h3>
-            <p>We help configure the model connection on your own servers, recommend the hardware needed, or build the physical rack with your team when the environment calls for it.</p>
+            <div><h3>Design the system</h3><p>We recommend infrastructure, benchmark models, define access, and map integrations before anything reaches production.</p></div>
+          </li>
+          <li>
+            <span>03</span>
+            <div><h3>Build and integrate</h3><p>We deploy inference, APIs, identity, the employee harness, approved tools, templates, and the first production workflows.</p></div>
+          </li>
+          <li>
+            <span>04</span>
+            <div><h3>Prove and improve</h3><p>We measure the workflow, tune what matters, train teams, and establish the operating rhythm for models and infrastructure.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="soft-section architecture-section">
+        <div class="section-heading left-heading">
+          <p class="eyebrow">The complete system</p>
+          <h2>Every layer has a job.</h2>
+          <p class="section-lead">Umbratic connects the layers that companies usually have to assemble across separate vendors and internal teams.</p>
+        </div>
+        <div class="architecture-stack">
+          <article>
+            <span class="architecture-index">04</span>
+            <div><h3>Employee experience</h3><p>A private, familiar AI workspace for developers and business teams, with workflows and tools matched to each role.</p></div>
+            <ul><li>Chat &amp; agents</li><li>Developer harness</li><li>Templates</li><li>Approvals</li></ul>
           </article>
           <article>
-            <span>03</span>
-            <h3>Optional telemetry</h3>
-            <p>If enabled, usage signals stay on your server and can support later fine-tuning around approved habits, patterns, and team-specific needs.</p>
+            <span class="architecture-index">03</span>
+            <div><h3>Orchestration &amp; integration</h3><p>The API layer that brings models, approved company context, tools, and repeatable workflows together.</p></div>
+            <ul><li>APIs</li><li>Tool connections</li><li>Workflow routing</li><li>Audit events</li></ul>
           </article>
+          <article>
+            <span class="architecture-index">02</span>
+            <div><h3>Private inference</h3><p>Efficient model serving with workload-aware routing, performance controls, and access limited to approved users.</p></div>
+            <ul><li>Model serving</li><li>Routing</li><li>Capacity</li><li>Observability</li></ul>
+          </article>
+          <article>
+            <span class="architecture-index">01</span>
+            <div><h3>Infrastructure</h3><p>Hardware and deployment architecture built for your security boundary, workloads, scale, and operating constraints.</p></div>
+            <ul><li>On-premise</li><li>Private cloud</li><li>Air-gapped</li><li>Hybrid</li></ul>
+          </article>
+        </div>
+        <div class="control-plane"><strong>Across every layer</strong><span>Identity · least-privilege access · encryption · logging · company ownership</span></div>
+      </section>
+
+      <section class="editorial-section">
+        <div class="split-heading">
+          <div>
+            <p class="eyebrow">Model strategy</p>
+            <h2>No forced model. No hidden tradeoff.</h2>
+          </div>
+          <p>Model choice changes with the hardware, context window, latency, task, and level of control required. We make the decision visible and revisit it as the ecosystem changes.</p>
+        </div>
+        <div class="decision-grid">
+          <article><span>01</span><h3>Benchmark</h3><p>Evaluate candidate models against representative company work, not generic leaderboards.</p></article>
+          <article><span>02</span><h3>Recommend</h3><p>Explain the quality, speed, capacity, licensing, and security tradeoffs in plain language.</p></article>
+          <article><span>03</span><h3>Route</h3><p>Use different models where appropriate instead of making one model carry every workload.</p></article>
+          <article><span>04</span><h3>Refine</h3><p>Improve prompts and workflows first; fine-tune privately when the evidence supports it.</p></article>
         </div>
       </section>
 
-      <section class="principles agentic-section" aria-labelledby="agentic-title">
-        <div class="section-heading">
-          <h2 id="agentic-title">What agentic means here.</h2>
-          <p class="section-lead">
-            Umbratic can inspect context, plan steps, draft useful work, and organize findings. It does not replace approval. It prepares work for people to review.
-          </p>
+      <section class="dark-feature operations-feature">
+        <div class="dark-feature-copy">
+          <p class="eyebrow">Built to keep working</p>
+          <h2>Deployment is the beginning.</h2>
+          <p>We document the system, train the people who use and operate it, monitor performance inside your environment, and agree on a regular review cadence. Your team can own it, co-operate it with us, or ask us to manage the full stack.</p>
         </div>
-        <div class="principle-list">
-          <article>
-            <span>01</span>
-            <h3>Reads context</h3>
-            <p>Inspects approved code, docs, templates, examples, and internal knowledge.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Performs steps</h3>
-            <p>Traces behavior, drafts code, writes summaries, creates slides or documents, and prepares reviews.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Waits for judgment</h3>
-            <p>People approve, edit, reject, or ship the final result.</p>
-          </article>
+        <div class="operations-list">
+          <div><span>01</span><p><strong>Operational handoff</strong>Architecture, runbooks, permissions, and recovery procedures.</p></div>
+          <div><span>02</span><p><strong>Team enablement</strong>Role-specific onboarding grounded in actual company workflows.</p></div>
+          <div><span>03</span><p><strong>Continuous review</strong>Capacity, usage, model quality, workflow value, and security posture.</p></div>
         </div>
       </section>
 
-      <section class="quiet cta-band">
-        <div class="quiet-inner">
-          <h2>Less repetitive work. More time for judgment.</h2>
-          <a class="button light-button" href="./contact.html">Contact Umbratic</a>
+      <section class="cta-band">
+        <div>
+          <p class="eyebrow">Your environment, your requirements</p>
+          <h2>Let&apos;s map the right deployment.</h2>
+        </div>
+        <div class="cta-actions">
+          <a class="button light-button" href="./contact.html">Talk to the team</a>
+          <span>Start with the workflow, infrastructure, or security requirement that matters most.</span>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>&copy; 2026 Umbratic AI</p>
-      <a href="./index.html">umbratic.ai</a>
+      <a class="footer-brand" href="./index.html"><img src="./brand/umbratic-logo-icon.png" alt="" width="22" height="22">Umbratic</a>
+      <p>Private AI infrastructure, built for your company.</p>
+      <div><a href="mailto:contact@umbratic.ai">contact@umbratic.ai</a><span>&copy; 2026 Umbratic AI</span></div>
     </footer>
   </body>
 </html>
