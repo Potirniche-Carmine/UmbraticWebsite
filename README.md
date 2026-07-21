@@ -1,6 +1,5 @@
 # Umbratic Website
 
-A static marketing website for Umbratic private AI infrastructure.
+A five-page static marketing website built around one idea: businesses should own their AI.
 
-This project intentionally uses only HTML, CSS, and a small amount of vanilla
-JavaScript. There is no build step, package manager, or framework.
+The site uses HTML, CSS, and a small amount of vanilla JavaScript. There is no build step, package manager, or framework.
