@@ -2,7 +2,7 @@ Add-Type -AssemblyName System.Drawing
 
 $width = 1200
 $height = 630
-$outputPath = Join-Path $PSScriptRoot "..\assets\og-image-v3.png"
+$outputPath = Join-Path $PSScriptRoot "..\assets\og-image-v5.png"
 $logoPath = Join-Path $PSScriptRoot "..\brand\umbratic-logo-icon.png"
 
 $bitmap = New-Object System.Drawing.Bitmap($width, $height)
@@ -47,7 +47,7 @@ $logo = [System.Drawing.Image]::FromFile($logoPath)
 $graphics.DrawImage($logo, 76, 66, 42, 42)
 
 $brandFont = New-Object System.Drawing.Font("Segoe UI Semibold", 21, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-$headlineFont = New-Object System.Drawing.Font("Segoe UI Semibold", 92, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+$headlineFont = New-Object System.Drawing.Font("Segoe UI Semibold", 66, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
 $bodyFont = New-Object System.Drawing.Font("Segoe UI", 27, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
 
 $inkBrush = New-Object System.Drawing.SolidBrush($ink)
@@ -55,11 +55,13 @@ $mutedBrush = New-Object System.Drawing.SolidBrush($muted)
 $blueBrush = New-Object System.Drawing.SolidBrush($blue)
 $graphics.DrawString("Umbratic", $brandFont, $inkBrush, 132, 73)
 
-$graphics.DrawString("Own Your AI.", $headlineFont, $inkBrush, 70, 212)
+$headlineFormat = New-Object System.Drawing.StringFormat
+$headlineFormat.FormatFlags = [System.Drawing.StringFormatFlags]::LineLimit
+$graphics.DrawString("Your company's`nprivate AI platform.", $headlineFont, $inkBrush, ([System.Drawing.RectangleF]::new(70, 190, 680, 180)), $headlineFormat)
 $bodyFormat = New-Object System.Drawing.StringFormat
 $bodyFormat.FormatFlags = [System.Drawing.StringFormatFlags]::LineLimit
 $bodyFormat.Trimming = [System.Drawing.StringTrimming]::Word
-$graphics.DrawString("AI infrastructure your business owns and controls.", $bodyFont, $mutedBrush, ([System.Drawing.RectangleF]::new(77, 342, 620, 105)), $bodyFormat)
+$graphics.DrawString("Runs in your environment. Operated for you.", $bodyFont, $mutedBrush, ([System.Drawing.RectangleF]::new(77, 386, 620, 105)), $bodyFormat)
 
 $markFill = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 243, 243, 240))
 Add-RoundedRectangle -Canvas $graphics -Rectangle ([System.Drawing.RectangleF]::new(806, 148, 314, 334)) -Radius 42 -Fill $markFill -Stroke $linePen
@@ -76,6 +78,7 @@ $graphics.DrawString("UMBRATIC.AI", $footerFont, $mutedBrush, 78, 560)
 $bitmap.Save($outputPath, [System.Drawing.Imaging.ImageFormat]::Png)
 
 $footerFont.Dispose()
+$headlineFormat.Dispose()
 $bodyFormat.Dispose()
 $brandFont.Dispose()
 $headlineFont.Dispose()
