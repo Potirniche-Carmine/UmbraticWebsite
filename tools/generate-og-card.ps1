@@ -2,8 +2,8 @@ Add-Type -AssemblyName System.Drawing
 
 $width = 1200
 $height = 630
-$outputPath = Join-Path $PSScriptRoot "..\assets\og-image-v5.png"
-$logoPath = Join-Path $PSScriptRoot "..\brand\umbratic-logo-icon.png"
+$outputPath = Join-Path $PSScriptRoot "..\assets\og-image-v7.png"
+$logoPath = Join-Path $PSScriptRoot "..\brand\umbratic-mark-1024.png"
 
 $bitmap = New-Object System.Drawing.Bitmap($width, $height)
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
@@ -44,7 +44,7 @@ function Add-RoundedRectangle {
 
 $linePen = New-Object System.Drawing.Pen($line, 1)
 $logo = [System.Drawing.Image]::FromFile($logoPath)
-$graphics.DrawImage($logo, 76, 66, 42, 42)
+$graphics.DrawImage($logo, 78, 64, 36, 45)
 
 $brandFont = New-Object System.Drawing.Font("Segoe UI Semibold", 21, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
 $headlineFont = New-Object System.Drawing.Font("Segoe UI Semibold", 66, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
@@ -53,19 +53,19 @@ $bodyFont = New-Object System.Drawing.Font("Segoe UI", 27, [System.Drawing.FontS
 $inkBrush = New-Object System.Drawing.SolidBrush($ink)
 $mutedBrush = New-Object System.Drawing.SolidBrush($muted)
 $blueBrush = New-Object System.Drawing.SolidBrush($blue)
-$graphics.DrawString("Umbratic", $brandFont, $inkBrush, 132, 73)
+$graphics.DrawString("Umbratic", $brandFont, $inkBrush, 128, 73)
 
 $headlineFormat = New-Object System.Drawing.StringFormat
 $headlineFormat.FormatFlags = [System.Drawing.StringFormatFlags]::LineLimit
-$graphics.DrawString("Your company's`nprivate AI platform.", $headlineFont, $inkBrush, ([System.Drawing.RectangleF]::new(70, 190, 680, 180)), $headlineFormat)
+$graphics.DrawString("In-house AI, without`nthe in-house team.", $headlineFont, $inkBrush, ([System.Drawing.RectangleF]::new(70, 190, 680, 180)), $headlineFormat)
 $bodyFormat = New-Object System.Drawing.StringFormat
 $bodyFormat.FormatFlags = [System.Drawing.StringFormatFlags]::LineLimit
 $bodyFormat.Trimming = [System.Drawing.StringTrimming]::Word
-$graphics.DrawString("Runs in your environment. Operated for you.", $bodyFont, $mutedBrush, ([System.Drawing.RectangleF]::new(77, 386, 620, 105)), $bodyFormat)
+$graphics.DrawString("Your AI. Your servers. Our job.", $bodyFont, $mutedBrush, ([System.Drawing.RectangleF]::new(77, 386, 620, 105)), $bodyFormat)
 
 $markFill = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 243, 243, 240))
 Add-RoundedRectangle -Canvas $graphics -Rectangle ([System.Drawing.RectangleF]::new(806, 148, 314, 334)) -Radius 42 -Fill $markFill -Stroke $linePen
-$graphics.DrawImage($logo, 845, 187, 236, 236)
+$graphics.DrawImage($logo, 870, 197, 187, 236)
 
 $bluePen = New-Object System.Drawing.Pen($blue, 5)
 $bluePen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
