@@ -4,15 +4,19 @@ window.addEventListener("scroll", setScrollState, { passive: true });
 
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.getElementById("site-nav");
+const mobileNav = window.matchMedia("(max-width: 720px)");
 
 const setNavOpen = (isOpen) => {
   if (!navToggle || !siteNav) return;
   navToggle.setAttribute("aria-expanded", String(isOpen));
   navToggle.textContent = isOpen ? "Close" : "Menu";
   siteNav.classList.toggle("is-open", isOpen);
+  siteNav.inert = mobileNav.matches && !isOpen;
 };
 
 if (navToggle && siteNav) {
+  setNavOpen(false);
+  mobileNav.addEventListener("change", () => setNavOpen(false));
   navToggle.addEventListener("click", () => setNavOpen(navToggle.getAttribute("aria-expanded") !== "true"));
   siteNav.addEventListener("click", (event) => { if (event.target.closest("a")) setNavOpen(false); });
   document.addEventListener("pointerdown", (event) => { if (siteNav.classList.contains("is-open") && !event.target.closest(".header-inner")) setNavOpen(false); });
