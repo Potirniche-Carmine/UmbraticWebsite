@@ -1,15 +1,25 @@
 {
   "name": "Umbratic",
   "short_name": "Umbratic",
-  "description": "Your AI. Your Servers. Our Team.",
+  "description": "An open-source AI harness. Your workspace. Your AI. Your control.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f9f9f7",
-  "theme_color": "#101011",
+  "theme_color": "#f9f9f7",
   "icons": [
-    { "src": "/brand/Umbratic/web-app-icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/brand/Umbratic/web-app-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/brand/Umbratic/web-app-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/Umbratic/web-app-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
