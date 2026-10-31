@@ -1,27 +1,27 @@
-# Umbratic Website
+# Umbratic website
 
-A static marketing website built around one line: Your AI. Your Servers. Our Team.
+The static website for [Umbratic](https://github.com/Potirniche-Carmine/Umbratic), an open-source AI harness for code, files, and documents.
 
-The site uses HTML, CSS, and a small amount of vanilla JavaScript. There is no build step, package manager, or framework.
+HTML, CSS, and vanilla JavaScript. No build step, package manager, framework, analytics, or third-party form scripts. Existing hosting serves the repository as static files.
 
-Run a local preview from this folder:
-
-```sh
-python -m http.server 4173 --bind 127.0.0.1
-```
-
-The home page demo uses three fixed examples in `assets/demo.js`. A prompt opens one chat. Responses stream in the browser, and each chat keeps its own progress. Stop, continue, replay, copy, and reset work without a server or AI provider. A page reload clears the demo. Reduced motion shows the full response at once.
-
-`assets/demo.css` uses the Umbratic desktop app's colours, sidebar width, header height, and prompt shape. `assets/home.css` contains the home page layout. The shared `--font-ui` token keeps the website and demo text in one font.
-
-The document and code examples open a read-only review panel. Code shows the old and new lines with word highlights. The layout fits the panel width without extra controls. Closing a panel restores focus; Escape closes the panel. The demo uses larger text, standard font weights, and stable text nodes during streaming.
-
-The two product images are captures of the real Umbratic renderer with sample content. CSS crops them to the review panels. Select an image to enlarge it in a keyboard-accessible dialog. The document capture shows a selected sentence and feedback; the code capture shows the original and updated file with a word highlight.
-
-Run the static checks:
+## Preview
 
 ```sh
-python tools/check-site.py
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-For interaction changes, also check all three prompts, switching during a response, stop and continue, replay, reset during a response, and the three-chat limit. Check review panels, screenshot enlargement, keyboard access, reduced motion, and the chat drawer at phone and desktop widths. Save local review images under `.local/review/`.
+Open `http://127.0.0.1:4173`. Stop the server when finished.
+
+## Check
+
+```sh
+python3 tools/check-site.py
+```
+
+The checker verifies local links and assets, anchor targets, duplicate IDs, image alt attributes, page headings, and JavaScript syntax. Check phone and desktop layouts, keyboard navigation, the mobile menu, and screenshot dialogs in a browser.
+
+The home page uses three scripted examples in `assets/demo.js`; it makes no model requests and clears on reload. Check prompts, chat switching, stop/continue, replay, reset, review panels, and the phone chat drawer after interaction changes. Reduced motion displays responses immediately.
+
+The product screenshots are real app captures with sample content. Their enlargement dialog supports keyboard focus and Escape. Save local review captures in `.local/review/`.
+
+Regenerate the social preview with `python3 tools/generate-og-card.py` (requires Pillow). Downloads and source links point to the public GitHub repository and releases.

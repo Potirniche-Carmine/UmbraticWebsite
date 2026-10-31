@@ -22,14 +22,3 @@ if (navToggle && siteNav) {
   document.addEventListener("pointerdown", (event) => { if (siteNav.classList.contains("is-open") && !event.target.closest(".header-inner")) setNavOpen(false); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteNav.classList.contains("is-open")) { setNavOpen(false); navToggle.focus(); } });
 }
-
-const contactForm = document.getElementById("contact-form");
-const captchaError = document.getElementById("captcha-error");
-if (contactForm && captchaError) {
-  contactForm.addEventListener("submit", (event) => {
-    const captchaResponse = contactForm.querySelector('textarea[name="h-captcha-response"]');
-    const isComplete = Boolean(captchaResponse && captchaResponse.value.trim());
-    captchaError.setAttribute("aria-hidden", String(isComplete));
-    if (!isComplete) event.preventDefault();
-  });
-}
