@@ -25,3 +25,5 @@ The home page uses three scripted examples in `assets/demo.js`; it makes no mode
 The product screenshots are real app captures with sample content. Their enlargement dialog supports keyboard focus and Escape. Save local review captures in `.local/review/`.
 
 Regenerate the social preview with `python3 tools/generate-og-card.py` (requires Pillow). Downloads and source links point to the public GitHub repository and releases.
+
+Enterprise setup, custom deployment, and optional paid support enquiries go to [potirnichecarmine@gmail.com](mailto:potirnichecarmine@gmail.com). The software remains free under the MIT License; scope and pricing are agreed directly.
