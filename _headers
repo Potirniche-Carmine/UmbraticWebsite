@@ -1,0 +1,3 @@
+/*
+  Cache-Control: public, no-transform
+  Content-Security-Policy: script-src 'self'; connect-src 'none'
