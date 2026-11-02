@@ -4,6 +4,8 @@ The static website for [Umbratic](https://github.com/Potirniche-Carmine/Umbratic
 
 HTML, CSS, and vanilla JavaScript. No build step, package manager, framework, analytics, or third-party form scripts. Existing hosting serves the repository as static files.
 
+Cloudflare Pages reads `_headers` to prevent response transformations and restrict scripts to this site, with script-initiated network connections disabled. Keep these privacy headers when changing hosting.
+
 ## Preview
 
 ```sh
