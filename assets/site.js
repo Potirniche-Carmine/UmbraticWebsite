@@ -22,3 +22,17 @@ if (navToggle && siteNav) {
   document.addEventListener("pointerdown", (event) => { if (siteNav.classList.contains("is-open") && !event.target.closest(".header-inner")) setNavOpen(false); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteNav.classList.contains("is-open")) { setNavOpen(false); navToggle.focus(); } });
 }
+
+const imageDialog = document.querySelector('.product-image-dialog');
+let imageOpener;
+for (const trigger of document.querySelectorAll('[data-screenshot]')) {
+  trigger.addEventListener('click', () => {
+    imageOpener = trigger;
+    const image = trigger.querySelector('img').cloneNode();
+    image.removeAttribute('loading');
+    document.getElementById('product-image-content').replaceChildren(image);
+    imageDialog.showModal();
+  });
+}
+imageDialog?.querySelector('.product-image-close').addEventListener('click', () => imageDialog.close());
+imageDialog?.addEventListener('close', () => imageOpener?.focus());

@@ -1,29 +1,11 @@
 # Umbratic website
 
-The static website for [Umbratic](https://github.com/Potirniche-Carmine/Umbratic), an open-source AI harness for code, files, and documents.
+The public project website at https://umbratic.ai for the personal, open-source AI workspace built and used by Carmine Potirniche. No pricing, service packages, analytics, or external form services.
 
-HTML, CSS, and vanilla JavaScript. No build step, package manager, framework, analytics, or third-party form scripts. Existing hosting serves the repository as static files.
+HTML, CSS, and vanilla JavaScript. Preview with `python3 -m http.server 4173 --bind 127.0.0.1`. Check with `python3 tools/check-site.py`.
 
-Cloudflare Pages reads `_headers` to prevent response transformations and restrict scripts to this site, with script-initiated network connections disabled. Keep these privacy headers when changing hosting.
+Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public assets in `dist/`; use `dist` as the deployment output. `_headers` preserves privacy headers. Keep the apex and www custom domains attached to this Pages project.
 
-## Preview
+The current screenshots are unedited captures of Umbratic’s real renderer with sample content, captured November 8, 2026 at `/preview.html?theme=dark&showcase=1`. The workspace and review images reflect development source, which may be ahead of packaged releases. Click review images to enlarge, use Escape to close. Navigation and image viewing support keyboard use.
 
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1
-```
-
-Open `http://127.0.0.1:4173`. Stop the server when finished.
-
-## Check
-
-```sh
-python3 tools/check-site.py
-```
-
-The checker verifies local links and assets, anchor targets, duplicate IDs, image alt attributes, page headings, and JavaScript syntax. Check phone and desktop layouts, keyboard navigation, the mobile menu, and screenshot dialogs in a browser.
-
-The home page uses three scripted examples in `assets/demo.js`; it makes no model requests and clears on reload. Check prompts, chat switching, stop/continue, replay, reset, review panels, and the phone chat drawer after interaction changes. Reduced motion displays responses immediately.
-
-The product screenshots are real app captures with sample content. Their enlargement dialog supports keyboard focus and Escape. Save local review captures in `.local/review/`.
-
-Regenerate the social preview with `python3 tools/generate-og-card.py` (requires Pillow). Downloads and source links point to the public GitHub repository and releases.
+Check desktop and mobile layouts, menu operation, screenshot dialogs, local links, and console errors before publishing. Glass navigation has reduced-transparency and increased-contrast fallbacks, and respects reduced motion.
