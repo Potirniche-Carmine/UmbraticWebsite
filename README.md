@@ -1,6 +1,6 @@
 # Umbratic website
 
-The public project website at https://umbratic.ai for the personal, open-source AI workspace built and used by Carmine Potirniche. No pricing, service packages, analytics, or external form services.
+The product website at https://umbratic.ai for Umbratic, the open-source desktop AI workspace created by Carmine Potirniche. No pricing, service packages, analytics, or external form services.
 
 HTML, CSS, and vanilla JavaScript. Preview with `python3 -m http.server 4173 --bind 127.0.0.1`. Check with `python3 tools/check-site.py`.
 

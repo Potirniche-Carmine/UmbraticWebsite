@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "assets" / "og-project.png"
+OUTPUT = ROOT / "assets" / "og-product.png"
 LOGO = ROOT / "brand" / "umbratic-mark-1024.png"
 
 WIDTH, HEIGHT = 1200, 630
@@ -50,9 +50,9 @@ def main():
 
     draw.text((128, 73), "Umbratic", font=brand_font, fill=INK)
 
-    headline = "The workspace\nI build in."
+    headline = "Your AI.\nYour workspace."
     draw.multiline_text((70, 168), headline, font=headline_font, fill=INK, spacing=6)
-    draw.text((77, 430), "A personal, open-source project.", font=body_font, fill=MUTED)
+    draw.text((77, 430), "The open-source AI workspace.", font=body_font, fill=MUTED)
 
     mark_box = (806, 148, 1120, 482)
     rounded_rectangle(draw, mark_box, 42, SOFT, LINE)

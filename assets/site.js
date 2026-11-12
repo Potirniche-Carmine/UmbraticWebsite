@@ -1,7 +1,3 @@
-const setScrollState = () => document.body.classList.toggle("is-scrolled", window.scrollY > 8);
-setScrollState();
-window.addEventListener("scroll", setScrollState, { passive: true });
-
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.getElementById("site-nav");
 const mobileNav = window.matchMedia("(max-width: 720px)");
