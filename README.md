@@ -1,10 +1,10 @@
 # Umbratic website
 
-The website at https://umbratic.ai for Umbratic, the desktop app that gives anyone their own team of AI agents in one chat, made by Carmine Potirniche. Its story: agent tools are built for developers, while in Umbratic you are the owner, the team does the work, and you just build. No pricing, analytics or form services.
+The website at https://umbratic.ai for Umbratic, the desktop app that puts your AI team in one chat, made by Carmine Potirniche. One lead, parallel workers, and blind cross-AI review across Claude Code, Codex, Antigravity, and Grok Build. No pricing, analytics, or form services.
 
-HTML, CSS and vanilla JavaScript. Preview with `python3 tools/serve.py` at http://127.0.0.1:4173. Check with `python3 tools/check-site.py`.
+HTML, CSS, and vanilla JavaScript. Preview with `python3 tools/serve.py` at http://127.0.0.1:4173. Check with `python3 tools/check-site.py`.
 
-Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public files in `dist/`; use `dist` as the deployment output. `_headers` keeps the privacy headers and `_redirects` sends the old pages' addresses to the new ones. Keep the apex and www custom domains attached to this Pages project.
+Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public files in `dist/`; use `dist` as the deployment output. `_headers` keeps the privacy headers and `_redirects` sends removed routes (`/why`, `/privacy`, `/solutions`, `/principles`) to `/`. Keep the apex and www custom domains attached to this Pages project.
 
 ## The demo
 
@@ -14,4 +14,4 @@ The home page runs the Umbratic interface itself, with a scripted team in sample
 
 `assets/shots` are captures of that demo at twice their size, light and dark. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
 
-Check desktop and mobile, light and dark, the menu, the demo, local links and console errors before publishing.
+Check desktop and mobile, light and dark, the menu, the demo, local links, and console errors before publishing.

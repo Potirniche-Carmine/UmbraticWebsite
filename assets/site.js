@@ -19,15 +19,6 @@ if (navToggle && siteNav) {
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteNav.classList.contains("is-open")) { setNavOpen(false); navToggle.focus(); } });
 }
 
-// What the page crosses out is crossed out as it comes into view.
-const seen = document.querySelectorAll("[data-seen]");
-if (seen.length && "IntersectionObserver" in window) {
-  const watcher = new IntersectionObserver((entries) => {
-    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("seen"); watcher.unobserve(entry.target); }
-  }, {threshold: 0.6});
-  seen.forEach((element) => watcher.observe(element));
-} else seen.forEach((element) => element.classList.add("seen"));
-
 // The demo runs only on a screen wide enough for its window, so a phone never downloads it.
 const demo = document.querySelector("[data-umbratic-app]");
 const wide = window.matchMedia("(min-width: 900px)");
