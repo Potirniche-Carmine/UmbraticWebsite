@@ -1,7 +1,7 @@
 {
   "name": "Umbratic",
   "short_name": "Umbratic",
-  "description": "A team of coding agents in one chat. Just build.",
+  "description": "Run your own AI team. Just build.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

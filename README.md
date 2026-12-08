@@ -1,6 +1,6 @@
 # Umbratic website
 
-The website at https://umbratic.ai for Umbratic, the desktop app that runs a team of coding agents in one chat, made by Carmine Potirniche. Its story: building with AI agents got complicated, and in Umbratic you just build. No pricing, analytics or form services.
+The website at https://umbratic.ai for Umbratic, the desktop app that gives anyone their own team of AI agents in one chat, made by Carmine Potirniche. Its story: agent tools are built for developers, while in Umbratic you are the owner, the team does the work, and you just build. No pricing, analytics or form services.
 
 HTML, CSS and vanilla JavaScript. Preview with `python3 -m http.server 4173 --bind 127.0.0.1`. Check with `python3 tools/check-site.py`.
 
