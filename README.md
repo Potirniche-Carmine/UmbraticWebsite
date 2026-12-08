@@ -1,11 +1,17 @@
 # Umbratic website
 
-The product website at https://umbratic.ai for Umbratic, the open-source desktop AI workspace created by Carmine Potirniche. No pricing, service packages, analytics, or external form services.
+The website at https://umbratic.ai for Umbratic, the desktop app that runs a team of coding agents in one chat, made by Carmine Potirniche. Its story: building with AI agents got complicated, and in Umbratic you just build. No pricing, analytics or form services.
 
-HTML, CSS, and vanilla JavaScript. Preview with `python3 -m http.server 4173 --bind 127.0.0.1`. Check with `python3 tools/check-site.py`.
+HTML, CSS and vanilla JavaScript. Preview with `python3 -m http.server 4173 --bind 127.0.0.1`. Check with `python3 tools/check-site.py`.
 
-Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public assets in `dist/`; use `dist` as the deployment output. `_headers` preserves privacy headers. Keep the apex and www custom domains attached to this Pages project.
+Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public files in `dist/`; use `dist` as the deployment output. `_headers` keeps the privacy headers and `_redirects` sends the old pages' addresses to the new ones. Keep the apex and www custom domains attached to this Pages project.
 
-The current screenshots are unedited captures of Umbratic’s real renderer with sample content, captured November 8, 2026 at `/preview.html?theme=dark&showcase=1`. The workspace and review images reflect development source, which may be ahead of packaged releases. Click review images to enlarge, use Escape to close. Navigation and image viewing support keyboard use.
+## The demo
 
-Check desktop and mobile layouts, menu operation, screenshot dialogs, local links, and console errors before publishing. Glass navigation has reduced-transparency and increased-contrast fallbacks, and respects reduced motion.
+The home page runs the Umbratic interface itself, with a scripted team in sample folders and no Settings: no AI runs and nothing leaves the page. `assets/app/umbratic-demo.js` is built from the app's repository with `npm run build:demo -- --out <this folder>/assets/app`, which also writes the licences of what it bundles to `umbratic-demo.notices.txt`. It starts only on a window at least 900 pixels wide; narrower ones see `assets/shots/demo-*.webp`.
+
+## Pictures
+
+`assets/shots` are captures of that demo at twice their size, light and dark. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
+
+Check desktop and mobile, light and dark, the menu, the demo, local links and console errors before publishing.

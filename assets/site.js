@@ -19,16 +19,11 @@ if (navToggle && siteNav) {
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteNav.classList.contains("is-open")) { setNavOpen(false); navToggle.focus(); } });
 }
 
-const imageDialog = document.querySelector('.product-image-dialog');
-let imageOpener;
-for (const trigger of document.querySelectorAll('[data-screenshot]')) {
-  trigger.addEventListener('click', () => {
-    imageOpener = trigger;
-    const image = trigger.querySelector('img').cloneNode();
-    image.removeAttribute('loading');
-    document.getElementById('product-image-content').replaceChildren(image);
-    imageDialog.showModal();
-  });
-}
-imageDialog?.querySelector('.product-image-close').addEventListener('click', () => imageDialog.close());
-imageDialog?.addEventListener('close', () => imageOpener?.focus());
+// What the page crosses out is crossed out as it comes into view.
+const seen = document.querySelectorAll("[data-seen]");
+if (seen.length && "IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("seen"); watcher.unobserve(entry.target); }
+  }, {threshold: 0.6});
+  seen.forEach((element) => watcher.observe(element));
+} else seen.forEach((element) => element.classList.add("seen"));
