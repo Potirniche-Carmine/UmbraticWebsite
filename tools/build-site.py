@@ -9,6 +9,6 @@ out.mkdir()
 for name in ["assets", "brand"]:
     shutil.copytree(root / name, out / name)
 for path in root.iterdir():
-    if path.suffix == ".html" or path.name in {"_headers", "_redirects", "robots.txt", "sitemap.xml", "site.webmanifest"}:
+    if path.suffix == ".html" or path.name in {"_headers", "_redirects", "robots.txt", "sitemap.xml", "site.webmanifest", "speculation.json"}:
         shutil.copy2(path, out / path.name)
 print("Public site staged in dist/")

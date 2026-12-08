@@ -1,3 +1,17 @@
 /*
-  Cache-Control: public, no-transform
   Content-Security-Policy: script-src 'self'; connect-src 'none'
+  Speculation-Rules: "/speculation.json"
+
+# Pages stay as written: Cloudflare would otherwise rewrite the address on the contact page.
+/
+  Cache-Control: public, no-transform
+/:page
+  Cache-Control: public, no-transform
+
+/assets/*
+  Cache-Control: public, max-age=14400
+/brand/*
+  Cache-Control: public, max-age=14400
+
+/speculation.json
+  Content-Type: application/speculationrules+json

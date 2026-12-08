@@ -27,3 +27,15 @@ if (seen.length && "IntersectionObserver" in window) {
   }, {threshold: 0.6});
   seen.forEach((element) => watcher.observe(element));
 } else seen.forEach((element) => element.classList.add("seen"));
+
+// The demo runs only on a screen wide enough for its window, so a phone never downloads it.
+const demo = document.querySelector("[data-umbratic-app]");
+const wide = window.matchMedia("(min-width: 900px)");
+const loadDemo = () => {
+  if (!demo || !wide.matches) return;
+  wide.removeEventListener("change", loadDemo);
+  const script = document.createElement("script");
+  script.src = demo.dataset.umbraticApp;
+  document.head.append(script);
+};
+if (demo) { loadDemo(); wide.addEventListener("change", loadDemo); }

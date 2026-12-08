@@ -49,6 +49,10 @@ for path, page in pages.items():
             target = (ROOT / unquote(url.path).lstrip("/")).resolve()
         else:
             target = (path.parent / unquote(url.path)).resolve()
+        if target.is_dir():
+            target = target / "index.html"
+        elif not target.exists() and target.with_name(target.name + ".html").exists():
+            target = target.with_name(target.name + ".html")  # Cloudflare Pages serves /why from why.html.
         if not target.exists():
             page.errors.append(f"Missing local target: {reference}")
         elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
