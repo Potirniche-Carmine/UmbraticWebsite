@@ -4,7 +4,11 @@ The website at https://umbratic.ai for Umbratic, the desktop app that puts your 
 
 HTML, CSS, and vanilla JavaScript. Preview with `python3 tools/serve.py` at http://127.0.0.1:4173. Check with `python3 tools/check-site.py`.
 
-Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public files in `dist/`; use `dist` as the deployment output. `_headers` keeps the privacy headers and `_redirects` sends removed routes (`/why`, `/privacy`, `/solutions`, `/principles`) to `/`. Keep the apex and www custom domains attached to this Pages project.
+Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public files in `dist/`; use `dist` as the deployment output. `_headers` keeps the privacy headers and `_redirects` sends removed routes (`/why`, `/solutions`, `/principles`) to `/`. `404.html` answers every other unknown address, so its links start at the root. Keep the apex and www custom domains attached to this Pages project.
+
+## Search
+
+`sitemap.xml` lists every page but `404.html`, and `llms.txt` describes the site for AI assistants: add a new page to both and give `sitemap.xml` the day's date when a page changes. The home page carries the organization, site, and app as structured data, and How it works carries its questions as `FAQPage`: keep that text the same as the page's. `tools/check-site.py` checks the sitemap against the pages.
 
 ## The demo
 

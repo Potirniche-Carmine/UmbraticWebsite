@@ -1,7 +1,9 @@
-"""Check local page links, assets, duplicate IDs, and JavaScript syntax."""
+"""Check local page links, assets, duplicate IDs, the sitemap, structured data, and JavaScript syntax."""
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
+import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 
@@ -16,6 +18,8 @@ class Page(HTMLParser):
         self.ids = set()
         self.references = []
         self.headings = 0
+        self.canonical = None
+        self.data = None
         self.errors = []
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -23,6 +27,9 @@ class Page(HTMLParser):
         attrs = dict(attributes)
         if tag == "h1":
             self.headings += 1
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical = attrs.get("href")
+        self.data = "" if tag == "script" and attrs.get("type") == "application/ld+json" else None
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 self.errors.append(f"Duplicate ID: {attrs['id']}")
@@ -33,9 +40,33 @@ class Page(HTMLParser):
             if attrs.get(attribute):
                 self.references.append(attrs[attribute])
 
+    def handle_data(self, data):
+        if self.data is not None:
+            self.data += data
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.data is not None:
+            try:
+                json.loads(self.data)
+            except ValueError as error:
+                self.errors.append(f"Structured data is not JSON: {error}")
+            self.data = None
+
 
 pages = {path: Page(path) for path in ROOT.glob("*.html")}
 errors = []
+
+# Every page but 404.html names its own address, and the sitemap lists exactly those.
+canonicals = {page.canonical for path, page in pages.items() if path.name != "404.html"}
+for path, page in pages.items():
+    address = "https://umbratic.ai/" + ("" if path.stem == "index" else path.stem)
+    if path.name != "404.html" and page.canonical != address:
+        page.errors.append(f"Canonical should be {address}")
+listed = set(re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+if listed != canonicals:
+    errors.append(f"sitemap.xml and the pages differ: {sorted(listed ^ canonicals)}")
+redirects = {line.split()[0] for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines() if line.strip()}
+errors.extend(f"_redirects sends {path.name} away" for path in pages if redirects & {f"/{path.stem}", f"/{path.name}"})
 for path, page in pages.items():
     if page.headings != 1:
         page.errors.append(f"Expected one h1; found {page.headings}")
@@ -66,4 +97,4 @@ for script in (ROOT / "assets").glob("*.js"):
 
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"PASS: {len(pages)} pages; local links, assets, IDs, image text, and JavaScript syntax.")
+print(f"PASS: {len(pages)} pages; local links, assets, IDs, image text, sitemap, structured data, and JavaScript syntax.")

@@ -1,0 +1,17 @@
+# Umbratic
+
+> Umbratic is a free desktop app for Mac and Windows that runs Claude Code, Codex, Antigravity, and Grok Build as one team in a single chat. You message one lead, workers build in parallel, and another AI checks every result blind before it reaches you.
+
+- Free, with no account, no cloud, and no telemetry
+- Runs locally on macOS 14 or later (Apple silicon and Intel) and Windows 10 or later (x64 and ARM64)
+- Uses the Claude, Codex, Antigravity, or Grok plan you already have, alone or mixed on one team
+- Each team has a lead that plans and reports back, workers that build in parallel on your folder, and a reviewer that checks each result without knowing who wrote it
+- Auto picks models across your connected AIs; Custom sets every seat and access level
+
+## Pages
+
+- [Umbratic](https://umbratic.ai/): What Umbratic is, with a live preview of the app
+- [How it works](https://umbratic.ai/how-it-works): The lead, parallel workers, blind review, questions only you can answer, teams, and the Home inbox
+- [Download](https://umbratic.ai/download): Downloads for Mac and Windows and how to connect each AI
+- [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to
+- [Contact](https://umbratic.ai/contact): Questions, bug reports, and ideas
