@@ -162,6 +162,8 @@ code:where(:not(.umbratic-app *)) { font-family:var(--mono); font-size:.9em; pad
 }
 .platforms h2 { font-size:30px; margin-bottom:6px; }
 .platforms p { margin:0 0 24px; color:var(--muted); font-size:15.5px; }
+.installers { display:flex; flex-wrap:wrap; gap:10px; }
+.installers .button { flex:1 1 140px; }
 .clis { padding-top:clamp(64px,8vw,100px); padding-bottom:clamp(76px,9vw,120px); }
 .clis h2 { text-align:center; }
 .clis > p { max-width:36em; margin:0 auto; color:var(--secondary); font-size:18px; text-align:center; }

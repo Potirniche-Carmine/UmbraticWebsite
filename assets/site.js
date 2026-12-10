@@ -30,3 +30,39 @@ const loadDemo = () => {
   document.head.append(script);
 };
 if (demo) { loadDemo(); wide.addEventListener("change", loadDemo); }
+
+// Download buttons pick the installer here in the browser. Nothing about the device is stored or sent.
+const installers = "https://github.com/Potirniche-Carmine/umbratic-releases/releases/latest/download/Umbratic-";
+const selectInstaller = async () => {
+  const ua = navigator.userAgent;
+  const data = navigator.userAgentData;
+  if (data?.mobile || /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) return;
+  const platform = data?.platform || navigator.platform || ua;
+  const os = /Win/i.test(platform) ? "windows" : /Mac/i.test(platform) ? "macos" : null;
+  if (!os) return;
+
+  let arch = null;
+  try {
+    const hints = await data?.getHighEntropyValues(["architecture", "bitness"]);
+    if (hints?.bitness === "64") {
+      if (hints.architecture === "arm") arch = "arm64";
+      if (hints.architecture === "x86") arch = "x64";
+    }
+  } catch { /* The user agent or the choices on the Download page decide instead. */ }
+  if (!arch && os === "windows") {
+    if (/ARM64|aarch64/i.test(ua)) arch = "arm64";
+    // A Chromium user agent can say x64 on ARM, so only other browsers are believed.
+    else if (!data && !/Chrome|Chromium|Edg\//.test(ua) && /Win64|WOW64|x86_64/.test(ua)) arch = "x64";
+  }
+  // Safari and Firefox do not say which processor a Mac has: Apple silicon is the likely one.
+  if (!arch && os === "macos") arch = "arm64";
+  if (!arch) return;
+
+  const name = os === "windows" ? "Windows" : "Mac";
+  for (const button of document.querySelectorAll("[data-download]")) {
+    button.textContent = `Download for ${name}`;
+    button.href = `${installers}${os}-${arch}${os === "windows" ? "-setup.exe" : ".dmg"}`;
+  }
+  document.querySelector(`[data-installer="${os}-${arch}"]`)?.classList.remove("button-secondary");
+};
+selectInstaller();

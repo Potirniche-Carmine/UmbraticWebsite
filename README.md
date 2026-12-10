@@ -10,6 +10,10 @@ Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py`
 
 `sitemap.xml` lists every page but `404.html`, and `llms.txt` describes the site for AI assistants: add a new page to both and give `sitemap.xml` the day's date when a page changes. The home page carries the organization, site, and app as structured data, and How it works carries its questions as `FAQPage`: keep that text the same as the page's. `tools/check-site.py` checks the sitemap against the pages.
 
+## Downloads
+
+Installers come straight from the latest release of the public `Potirniche-Carmine/umbratic-releases` repository, so no link changes with a version. `assets/site.js` picks the one for the visitor's system and processor in the browser and points every `data-download` button at it; a visitor it cannot place goes to the Download page, which lists all four.
+
 ## The demo
 
 The home page runs the Umbratic interface itself, with a scripted team in sample folders and no Settings: no AI runs and nothing leaves the page. `assets/app/umbratic-demo.js` is built from the app's repository with `npm run build:demo -- --out <this folder>/assets/app`, which also writes the licences of what it bundles to `umbratic-demo.notices.txt`. `assets/site.js` loads it only on a window at least 900 pixels wide, from the address in `data-umbratic-app`: give that address a new `?v=` with each build. Narrower windows see `assets/shots/demo-*.webp`.
