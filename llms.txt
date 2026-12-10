@@ -12,6 +12,6 @@
 
 - [Umbratic](https://umbratic.ai/): What Umbratic is, with a live preview of the app
 - [How it works](https://umbratic.ai/how-it-works): The lead, parallel workers, blind review, questions only you can answer, teams, and the Home inbox
-- [Download](https://umbratic.ai/download): Downloads for Mac and Windows and how to connect each AI
+- [Download](https://umbratic.ai/download): Downloads for Mac and Windows, how to connect each AI, and what each release changed
 - [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to
 - [Contact](https://umbratic.ai/contact): Questions, bug reports, and ideas

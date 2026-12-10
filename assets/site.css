@@ -165,6 +165,8 @@ code:where(:not(.umbratic-app *)) { font-family:var(--mono); font-size:.9em; pad
 .installers { display:flex; flex-wrap:wrap; gap:10px; }
 .installers .button { flex:1 1 140px; }
 .clis { padding-top:clamp(64px,8vw,100px); padding-bottom:clamp(76px,9vw,120px); }
+.clis:has(+ .releases) { padding-bottom:0; }
+.releases { padding-top:clamp(64px,8vw,100px); }
 .clis h2 { text-align:center; }
 .clis > p { max-width:36em; margin:0 auto; color:var(--secondary); font-size:18px; text-align:center; }
 .makers { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:26px 0 0; padding:0; list-style:none; }
@@ -192,7 +194,7 @@ td code { white-space:nowrap; }
 .prose p { margin:0; color:var(--secondary); font-size:17px; }
 .prose div > .text-link { display:inline-block; margin-top:10px; }
 .faq { padding-top:clamp(76px,9vw,124px); padding-bottom:0; }
-.faq > h2 { margin-bottom:28px; }
+.faq > h2,.releases > h2 { margin-bottom:28px; }
 
 footer { display:flex; justify-content:space-between; align-items:baseline; gap:32px; padding-top:30px; padding-bottom:34px; border-top:1px solid var(--line); }
 /* The name, the tagline, and the links sit on one baseline, with the mark centred beside the name. */
