@@ -32,7 +32,7 @@ const loadDemo = () => {
 if (demo) { loadDemo(); wide.addEventListener("change", loadDemo); }
 
 // Download buttons pick the installer here in the browser. Nothing about the device is stored or sent.
-const installers = "https://github.com/Potirniche-Carmine/umbratic-releases/releases/latest/download/Umbratic-";
+const installers = "https://github.com/Potirniche-Carmine/Umbratic/releases/latest/download/Umbratic-";
 const selectInstaller = async () => {
   const ua = navigator.userAgent;
   const data = navigator.userAgentData;

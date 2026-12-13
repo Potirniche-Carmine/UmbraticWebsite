@@ -193,8 +193,9 @@ td code { white-space:nowrap; }
 .prose article :is(h2,h3) { margin:0; font-size:23px; font-weight:650; letter-spacing:-.025em; line-height:1.3; }
 .prose p { margin:0; color:var(--secondary); font-size:17px; }
 .prose div > .text-link { display:inline-block; margin-top:10px; }
-.faq { padding-top:clamp(76px,9vw,124px); padding-bottom:0; }
-.faq > h2,.releases > h2 { margin-bottom:28px; }
+.faq,.open-source { padding-top:clamp(76px,9vw,124px); padding-bottom:0; }
+.faq > h2,.releases > h2,.open-source > h2 { margin-bottom:28px; }
+.source-note { margin:18px 0 0; color:var(--muted); font-size:15px; text-align:center; }
 
 footer { display:flex; justify-content:space-between; align-items:baseline; gap:32px; padding-top:30px; padding-bottom:34px; border-top:1px solid var(--line); }
 /* The name, the tagline, and the links sit on one baseline, with the mark centred beside the name. */
@@ -232,7 +233,7 @@ footer nav { display:flex; flex-wrap:wrap; gap:14px 22px; color:var(--muted); fo
   .nav a.nav-cta { margin:8px 0 0; justify-content:center; }
   .lead,.section-lead { font-size:18px; }
   .hero .actions,.cta .actions { width:100%; }
-  .hero .button,.cta .button { flex:1 1 150px; min-width:0; }
+  .hero .button,.cta .button { flex:1 1 210px; min-width:0; }
   .demo-section { width:calc(100% - 24px); }
   .prose article { grid-template-columns:1fr; }
   th,td { padding:12px 14px; }

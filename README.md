@@ -12,7 +12,7 @@ Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py`
 
 ## Downloads
 
-Installers come straight from the latest release of the public `Potirniche-Carmine/umbratic-releases` repository, so no link changes with a version. `assets/site.js` picks the one for the visitor's system and processor in the browser and points every `data-download` button at it; a visitor it cannot place goes to the Download page, which lists all four. For each release published there, add an `<article>` at the top of Releases on the Download page: the version, one line on what is new, and a link to that release on GitHub for the full changelog.
+Installers come straight from the latest release of the public `Potirniche-Carmine/Umbratic` repository, so no link changes with a version. `assets/site.js` picks the one for the visitor's system and processor in the browser and points every `data-download` button at it; a visitor it cannot place goes to the Download page, which lists all four. For each release published there, add an `<article>` at the top of Releases on the Download page: the version, one line on what is new, and a link to that release on GitHub for the full changelog.
 
 ## The demo
 
