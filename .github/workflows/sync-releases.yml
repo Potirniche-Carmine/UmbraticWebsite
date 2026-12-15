@@ -1,0 +1,35 @@
+name: List new releases
+
+# Every hour, and on "Run workflow", adds each newly published Umbratic release to the Download page and pushes it to
+# main, which Cloudflare Pages then publishes.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-releases
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Add new releases to the Download page
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/sync-releases.py
+      - name: Check the site
+        run: python3 tools/check-site.py
+      - name: Push the change
+        run: |
+          git diff --quiet && exit 0
+          version=$(git diff -U0 download.html | grep -oE '^\+  <article><h3>[^<]+' | head -1 | sed 's/.*<h3>//')
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git commit -am "List Umbratic $version on the Download page"
+          git push
