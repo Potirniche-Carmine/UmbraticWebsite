@@ -1,17 +1,19 @@
 # Umbratic
 
-> Umbratic is a free, open-source (MIT) desktop app for Mac and Windows that runs Claude Code, Codex, Antigravity, and Grok Build as one team in a single chat. You message one lead, workers build in parallel, and another AI checks every result blind before it reaches you.
+> Umbratic is a free, open-source (MIT) desktop app for Mac and Windows that runs Claude Code, Codex, Antigravity, Grok Build, and OpenCode as one team. You write to a lead in a channel, workers build in parallel, and another AI checks every result blind before it lands on your branch. Direct messages are a plain chat with one model.
 
 - Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no account, no cloud, and no telemetry
 - Runs locally on macOS 14 or later (Apple silicon and Intel) and Windows 10 or later (x64 and ARM64)
-- Uses the Claude, Codex, Antigravity, or Grok plan you already have, alone or mixed on one team
-- Each team has a lead that plans and reports back, workers that build in parallel on your folder, and a reviewer that checks each result without knowing who wrote it
-- Auto picks models across your connected AIs; Custom sets every seat and access level
+- Uses the plans you already have, alone or mixed on one team, and OpenCode runs the providers you set up in it
+- Each channel has a lead that plans and reports back, workers that build in parallel with a thread for each task, and a reviewer that checks each result without knowing who wrote it
+- Reviewed changes land on your branch as one commit, with View, Undo, Push, and Open PR
+- Auto seats each member where your usage limits have the most room and moves work to another CLI at a limit; any seat can take a model you pick
+- The Board shows every task across channels under Needs you, Working, Scheduled, and Done, and automations run work on a schedule
 
 ## Pages
 
 - [Umbratic](https://umbratic.ai/): What Umbratic is, open-source overview, and a live preview of the app
-- [How it works](https://umbratic.ai/how-it-works): The lead, parallel workers, blind review, questions only you can answer, teams, and the Home inbox
+- [How it works](https://umbratic.ai/how-it-works): Channels, task threads, questions only you can answer, Members and Auto, the Board, direct messages, and automations
 - [Download](https://umbratic.ai/download): Downloads for Mac and Windows, how to connect each AI, and what each release changed
 - [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to
 - [Contact](https://umbratic.ai/contact): GitHub issues, email, and maker details

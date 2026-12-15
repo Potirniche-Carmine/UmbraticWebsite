@@ -1,6 +1,6 @@
 # Umbratic website
 
-The website at https://umbratic.ai for Umbratic, the desktop app that puts your AI team in one chat, made by Carmine Potirniche. One lead, parallel workers, and blind cross-AI review across Claude Code, Codex, Antigravity, and Grok Build. No pricing, analytics, or form services.
+The website at https://umbratic.ai for Umbratic, the desktop app that puts your AI team in one chat, made by Carmine Potirniche. One lead, parallel workers, and blind cross-AI review across Claude Code, Codex, Antigravity, Grok Build, and OpenCode. No pricing, analytics, or form services.
 
 HTML, CSS, and vanilla JavaScript. Preview with `python3 tools/serve.py` at http://127.0.0.1:4173. Check with `python3 tools/check-site.py`.
 
