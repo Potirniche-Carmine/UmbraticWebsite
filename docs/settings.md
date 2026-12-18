@@ -64,7 +64,7 @@ Every shortcut, and a way to change each. See [Keyboard shortcuts](/docs/keyboar
 
 ## About
 
-The version you have, and **Data**: the folder everything is kept in, with **Open folder**. See [Data and privacy](/docs/data).
+The version you have, **Data**: the folder everything is kept in, with **Open folder**, and **Logs**, with **Copy** and **Open folder**. See [Data and privacy](/docs/data).
 
 ## Set outside Settings
 

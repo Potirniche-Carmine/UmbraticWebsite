@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Data and privacy | Umbratic Docs</title>
-  <meta name="description" content="Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry">
+  <meta name="description" content="Your work stays in one folder on your computer. Umbratic has no account and no telemetry, and sends nothing of its own but the feedback you choose to send">
   <meta name="robots" content="max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Umbratic">
   <meta property="og:title" content="Data and privacy | Umbratic Docs">
-  <meta property="og:description" content="Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry">
+  <meta property="og:description" content="Your work stays in one folder on your computer. Umbratic has no account and no telemetry, and sends nothing of its own but the feedback you choose to send">
   <meta property="og:url" content="https://umbratic.ai/docs/data">
   <meta property="og:image" content="https://umbratic.ai/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Data and privacy | Umbratic Docs">
-  <meta name="twitter:description" content="Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry">
+  <meta name="twitter:description" content="Your work stays in one folder on your computer. Umbratic has no account and no telemetry, and sends nothing of its own but the feedback you choose to send">
   <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
@@ -47,16 +47,16 @@
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Data and privacy</h1>
-  <p class="lead">Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry.</p>
+  <p class="lead">Your work stays in one folder on your computer. Umbratic has no account and no telemetry, and sends nothing of its own but the feedback you choose to send.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/data.md">View as Markdown</a></div>
 </div>
 <h2 id="where-your-work-is"><a class="anchor" href="#where-your-work-is">Where your work is</a></h2>
 <div class="table"><table><thead><tr><th scope="col">System</th><th scope="col">Folder</th></tr></thead><tbody><tr><td>Mac</td><td><code>~/Library/Application Support/Umbratic</code></td></tr><tr><td>Windows</td><td><code>%APPDATA%\Umbratic</code></td></tr></tbody></table></div>
 <p><strong>Settings › About</strong> shows the path, with <strong>Open folder</strong>.</p>
 <p>In it:</p>
-<ul><li>A database with your channels, chats, settings, and what each agent did</li><li><code>backups</code>: a copy of the database, made by itself before an update changes it</li><li><code>skills</code>: the skills your leads saved</li><li><code>remote</code>: the keys and paired phones of <a href="/docs/remote-control">remote control</a>, if you use it</li></ul>
+<ul><li>A database with your channels, chats, settings, and what each agent did</li><li><code>backups</code>: a copy of the database, made by itself before an update changes it, and a database that could no longer be read</li><li><code>logs</code>: Umbratic's warnings and errors</li><li><code>skills</code>: the skills your leads saved</li><li><code>remote</code>: the keys and paired phones of <a href="/docs/remote-control">remote control</a>, if you use it</li></ul>
 <h2 id="what-umbratic-connects-to"><a class="anchor" href="#what-umbratic-connects-to">What Umbratic connects to</a></h2>
-<ul><li><strong>GitHub</strong>, for updates to Umbratic</li><li><strong>Each CLI's own maker</strong>, for that CLI's updates</li><li><strong>What you choose to download</strong>, such as a local model, the speech model for dictation, or Chromium for browsing</li><li><strong>Your own Tailscale network or relay</strong>, if you turn on remote control</li></ul>
+<ul><li><strong>GitHub</strong>, for updates to Umbratic</li><li><strong>Each CLI's own maker</strong>, for that CLI's updates</li><li><strong>What you choose to download</strong>, such as a local model, the speech model for dictation, or Chromium for browsing</li><li><strong>Your own Tailscale network or relay</strong>, if you turn on remote control</li><li><strong>feedback.umbratic.ai</strong>, only when you click <strong>Send</strong> in <strong>Send feedback</strong></li></ul>
 <p>That is all. Umbratic sends no analytics, telemetry or crash reports.</p>
 <h2 id="your-ais-your-accounts"><a class="anchor" href="#your-ais-your-accounts">Your AIs, your accounts</a></h2>
 <p>Each agent is a CLI signed in with your own account. What it reads and writes goes to that provider, under its terms, as it does in a terminal. Umbratic does not sit in between.</p>
@@ -66,16 +66,20 @@
 <p>The engine listens on no network address but your computer's own. The one exception is remote control over Tailscale, where it also listens on your computer's Tailscale address, and only while you have that turned on.</p>
 <h2 id="remote-control"><a class="anchor" href="#remote-control">Remote control</a></h2>
 <p>It is off until you turn it on. When it is on, everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See <a href="/docs/remote-control">Remote control</a>.</p>
+<h2 id="send-feedback"><a class="anchor" href="#send-feedback">Send feedback</a></h2>
+<p>The speech bubble at the right of the title bar opens <strong>Send feedback</strong>. Choose <strong>Bug</strong>, <strong>Idea</strong> or <strong>Feedback</strong>, write, and click <strong>Send</strong>. Nothing leaves your computer before you do.</p>
+<p>What you write is encrypted on your computer before it is sent, with a key only Umbratic's maintainer holds, so nothing on the way and nothing where it is kept can read it. Only three things go with it unencrypted: whether it is a bug, an idea or feedback, your Umbratic version, and your system, such as <code>macOS 15.1 · arm64</code>. It is kept in a database on Cloudflare with the day it arrived, and nothing else: no name, email, account, address or exact time. Your internet address is used only to stop too many reports in a minute, and is not kept.</p>
+<p>Tick <strong>Include logs</strong> to add the end of Umbratic's logs, encrypted with the rest. The code that sends and keeps it is in [<code>feedback/</code>](https://github.com/Potirniche-Carmine/Umbratic/tree/main/feedback) on GitHub.</p>
 <h2 id="logs"><a class="anchor" href="#logs">Logs</a></h2>
-<p>Umbratic writes no log files unless you ask. To find a problem, start it with logging on by setting these before you open it:</p>
-<pre><code>UMBRATIC_LOG=debug
-UMBRATIC_LOG_FILE=1</code></pre>
-<p>The log is then kept in <code>logs/engine.log</code> in the data folder, and is kept from growing without end.</p>
+<p>Umbratic keeps its warnings and errors in <code>logs/engine.log</code> in the data folder, so a problem can be looked into later. The log holds no keys, prompts or messages, is kept from growing without end, and is sent nowhere by itself.</p>
+<p><strong>Settings › About › Logs</strong> has <strong>Copy</strong>, which copies the end of the log with your home folder and account name left out, and <strong>Open folder</strong>.</p>
+<p>For more detail, set this before you open Umbratic:</p>
+<pre><code>UMBRATIC_LOG=debug</code></pre>
 <h2 id="open-source"><a class="anchor" href="#open-source">Open source</a></h2>
 <p>Umbratic is MIT-licensed, so you can read the engine, the app and the updater yourself on <a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a>. The website's own promises are on the <a href="/privacy">Privacy</a> page.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/settings"><span>Settings</span></a></nav>
 </main>
-<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#where-your-work-is">Where your work is</a><a class="toc-2" href="#what-umbratic-connects-to">What Umbratic connects to</a><a class="toc-2" href="#your-ais-your-accounts">Your AIs, your accounts</a><a class="toc-2" href="#inside-your-computer">Inside your computer</a><a class="toc-2" href="#remote-control">Remote control</a><a class="toc-2" href="#logs">Logs</a><a class="toc-2" href="#open-source">Open source</a></nav></aside>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#where-your-work-is">Where your work is</a><a class="toc-2" href="#what-umbratic-connects-to">What Umbratic connects to</a><a class="toc-2" href="#your-ais-your-accounts">Your AIs, your accounts</a><a class="toc-2" href="#inside-your-computer">Inside your computer</a><a class="toc-2" href="#remote-control">Remote control</a><a class="toc-2" href="#send-feedback">Send feedback</a><a class="toc-2" href="#logs">Logs</a><a class="toc-2" href="#open-source">Open source</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -83,7 +87,7 @@ UMBRATIC_LOG_FILE=1</code></pre>
 </footer>
 <script type="text/markdown" id="markdown"># Data and privacy
 
-Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry.
+Your work stays in one folder on your computer. Umbratic has no account and no telemetry, and sends nothing of its own but the feedback you choose to send.
 
 ## Where your work is
 
@@ -97,7 +101,8 @@ Your work stays in one folder on your computer. Umbratic has no account, no serv
 In it:
 
 - A database with your channels, chats, settings, and what each agent did
-- `backups`: a copy of the database, made by itself before an update changes it
+- `backups`: a copy of the database, made by itself before an update changes it, and a database that could no longer be read
+- `logs`: Umbratic's warnings and errors
 - `skills`: the skills your leads saved
 - `remote`: the keys and paired phones of [remote control](/docs/remote-control), if you use it
 
@@ -107,6 +112,7 @@ In it:
 - **Each CLI's own maker**, for that CLI's updates
 - **What you choose to download**, such as a local model, the speech model for dictation, or Chromium for browsing
 - **Your own Tailscale network or relay**, if you turn on remote control
+- **feedback.umbratic.ai**, only when you click **Send** in **Send feedback**
 
 That is all. Umbratic sends no analytics, telemetry or crash reports.
 
@@ -126,16 +132,25 @@ The engine listens on no network address but your computer's own. The one except
 
 It is off until you turn it on. When it is on, everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See [Remote control](/docs/remote-control).
 
+## Send feedback
+
+The speech bubble at the right of the title bar opens **Send feedback**. Choose **Bug**, **Idea** or **Feedback**, write, and click **Send**. Nothing leaves your computer before you do.
+
+What you write is encrypted on your computer before it is sent, with a key only Umbratic's maintainer holds, so nothing on the way and nothing where it is kept can read it. Only three things go with it unencrypted: whether it is a bug, an idea or feedback, your Umbratic version, and your system, such as `macOS 15.1 · arm64`. It is kept in a database on Cloudflare with the day it arrived, and nothing else: no name, email, account, address or exact time. Your internet address is used only to stop too many reports in a minute, and is not kept.
+
+Tick **Include logs** to add the end of Umbratic's logs, encrypted with the rest. The code that sends and keeps it is in [`feedback/`](https://github.com/Potirniche-Carmine/Umbratic/tree/main/feedback) on GitHub.
+
 ## Logs
 
-Umbratic writes no log files unless you ask. To find a problem, start it with logging on by setting these before you open it:
+Umbratic keeps its warnings and errors in `logs/engine.log` in the data folder, so a problem can be looked into later. The log holds no keys, prompts or messages, is kept from growing without end, and is sent nowhere by itself.
+
+**Settings › About › Logs** has **Copy**, which copies the end of the log with your home folder and account name left out, and **Open folder**.
+
+For more detail, set this before you open Umbratic:
 
 ```
 UMBRATIC_LOG=debug
-UMBRATIC_LOG_FILE=1
 ```
-
-The log is then kept in `logs/engine.log` in the data folder, and is kept from growing without end.
 
 ## Open source
 

@@ -927,7 +927,7 @@ Every shortcut, and a way to change each. See [Keyboard shortcuts](/docs/keyboar
 
 ## About
 
-The version you have, and **Data**: the folder everything is kept in, with **Open folder**. See [Data and privacy](/docs/data).
+The version you have, **Data**: the folder everything is kept in, with **Open folder**, and **Logs**, with **Copy** and **Open folder**. See [Data and privacy](/docs/data).
 
 ## Set outside Settings
 
@@ -942,7 +942,7 @@ The version you have, and **Data**: the folder everything is kept in, with **Ope
 
 # Data and privacy
 
-Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry.
+Your work stays in one folder on your computer. Umbratic has no account and no telemetry, and sends nothing of its own but the feedback you choose to send.
 
 ## Where your work is
 
@@ -956,7 +956,8 @@ Your work stays in one folder on your computer. Umbratic has no account, no serv
 In it:
 
 - A database with your channels, chats, settings, and what each agent did
-- `backups`: a copy of the database, made by itself before an update changes it
+- `backups`: a copy of the database, made by itself before an update changes it, and a database that could no longer be read
+- `logs`: Umbratic's warnings and errors
 - `skills`: the skills your leads saved
 - `remote`: the keys and paired phones of [remote control](/docs/remote-control), if you use it
 
@@ -966,6 +967,7 @@ In it:
 - **Each CLI's own maker**, for that CLI's updates
 - **What you choose to download**, such as a local model, the speech model for dictation, or Chromium for browsing
 - **Your own Tailscale network or relay**, if you turn on remote control
+- **feedback.umbratic.ai**, only when you click **Send** in **Send feedback**
 
 That is all. Umbratic sends no analytics, telemetry or crash reports.
 
@@ -985,16 +987,25 @@ The engine listens on no network address but your computer's own. The one except
 
 It is off until you turn it on. When it is on, everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See [Remote control](/docs/remote-control).
 
+## Send feedback
+
+The speech bubble at the right of the title bar opens **Send feedback**. Choose **Bug**, **Idea** or **Feedback**, write, and click **Send**. Nothing leaves your computer before you do.
+
+What you write is encrypted on your computer before it is sent, with a key only Umbratic's maintainer holds, so nothing on the way and nothing where it is kept can read it. Only three things go with it unencrypted: whether it is a bug, an idea or feedback, your Umbratic version, and your system, such as `macOS 15.1 · arm64`. It is kept in a database on Cloudflare with the day it arrived, and nothing else: no name, email, account, address or exact time. Your internet address is used only to stop too many reports in a minute, and is not kept.
+
+Tick **Include logs** to add the end of Umbratic's logs, encrypted with the rest. The code that sends and keeps it is in [`feedback/`](https://github.com/Potirniche-Carmine/Umbratic/tree/main/feedback) on GitHub.
+
 ## Logs
 
-Umbratic writes no log files unless you ask. To find a problem, start it with logging on by setting these before you open it:
+Umbratic keeps its warnings and errors in `logs/engine.log` in the data folder, so a problem can be looked into later. The log holds no keys, prompts or messages, is kept from growing without end, and is sent nowhere by itself.
+
+**Settings › About › Logs** has **Copy**, which copies the end of the log with your home folder and account name left out, and **Open folder**.
+
+For more detail, set this before you open Umbratic:
 
 ```
 UMBRATIC_LOG=debug
-UMBRATIC_LOG_FILE=1
 ```
-
-The log is then kept in `logs/engine.log` in the data folder, and is kept from growing without end.
 
 ## Open source
 
