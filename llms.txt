@@ -15,7 +15,24 @@
 - [Umbratic](https://umbratic.ai/): What Umbratic is, open-source overview, and a live preview of the app
 - [How it works](https://umbratic.ai/how-it-works): Channels, task threads, questions only you can answer, Members and Auto, the Board, direct messages, and automations
 - [Download](https://umbratic.ai/download): Downloads for Mac and Windows, how to connect each AI, and what each release changed
-- [Remote control](https://umbratic.ai/remote): Step-by-step setup with Tailscale, or with a relay of your own on Cloudflare, your own server, or a computer at home
+- [Docs](https://umbratic.ai/docs/): Everything Umbratic does, page by page
 - [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to
 - [Contact](https://umbratic.ai/contact): GitHub issues, email, and maker details
 - [GitHub](https://github.com/Potirniche-Carmine/Umbratic): Full MIT-licensed source code, releases, and issue tracker
+
+## Docs
+
+Each page of the Docs as Markdown. All of them in one file: https://umbratic.ai/llms-full.txt
+
+- [Overview](https://umbratic.ai/docs/index.md): Umbratic is a free, open-source desktop app that runs your coding agents as one team. These pages cover everything it does
+- [Install](https://umbratic.ai/docs/install.md): Download Umbratic, connect at least one coding CLI, and make your first channel
+- [Channels and your team](https://umbratic.ai/docs/channels.md): A channel is a room for one piece of work. You write to its lead, and its team does the work in your project folder
+- [Direct Messages](https://umbratic.ai/docs/direct-messages.md): A direct message is a plain chat with one model, as in the model's own app, with your folder and tools at hand
+- [Board and automations](https://umbratic.ai/docs/board.md): The Board shows every task across all your channels in one place, and automations run work on a schedule
+- [Your AI CLIs](https://umbratic.ai/docs/agents.md): Every agent in Umbratic is a coding CLI you already have, signed in with your own account and running with its own tools on the plan you already pay for
+- [Local models](https://umbratic.ai/docs/local-models.md): Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use
+- [Remote control](https://umbratic.ai/docs/remote-control.md): Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer over your own Tailscale network, or through a relay you run yourself
+- [Run your own relay](https://umbratic.ai/docs/relay.md): A relay lets your iPhone reach your computer without Tailscale. Here are three places to run one, easiest first
+- [Settings](https://umbratic.ai/docs/settings.md): Every setting in Umbratic, what it does, and what it starts as. Open Settings with ⌘, on a Mac or Ctrl+, on Windows. Each change is saved at once
+- [Keyboard shortcuts](https://umbratic.ai/docs/keyboard.md): Every shortcut in Umbratic. You can change most of them in Settings › Keyboard
+- [Data and privacy](https://umbratic.ai/docs/data.md): Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry

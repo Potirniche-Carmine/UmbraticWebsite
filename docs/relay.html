@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Run your own relay | Umbratic Docs</title>
+  <meta name="description" content="A relay lets your iPhone reach your computer without Tailscale. Here are three places to run one, easiest first">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+  <link rel="canonical" href="https://umbratic.ai/docs/relay">
+  <link rel="alternate" type="text/markdown" href="/docs/relay.md">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Umbratic">
+  <meta property="og:title" content="Run your own relay | Umbratic Docs">
+  <meta property="og:description" content="A relay lets your iPhone reach your computer without Tailscale. Here are three places to run one, easiest first">
+  <meta property="og:url" content="https://umbratic.ai/docs/relay">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Run your own relay | Umbratic Docs">
+  <meta name="twitter:description" content="A relay lets your iPhone reach your computer without Tailscale. Here are three places to run one, easiest first">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <script src="/assets/site.js?v=104" defer></script>
+  <script src="/assets/docs.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner shell">
+  <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
+</div></header>
+<div class="docs shell">
+<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay" aria-current="page">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<main id="main" class="doc">
+<div class="doc-head">
+  <h1>Run your own relay</h1>
+  <p class="lead">A relay lets your iPhone reach your computer without Tailscale. Here are three places to run one, easiest first.</p>
+  <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/relay.md">View as Markdown</a></div>
+</div>
+<nav class="doc-contents" aria-label="On this page"><a href="#before-you-start">Before you start</a><a href="#1-cloudflare">1. Cloudflare</a><a href="#2-your-own-server">2. Your own server</a><a href="#3-a-computer-at-home-through-a-tunnel">3. A computer at home, through a tunnel</a><a href="#check-that-a-relay-is-yours">Check that a relay is yours</a><a href="#what-a-stranger-sees">What a stranger sees</a><a href="#limits">Limits</a><a href="#more-than-one-computer">More than one computer</a><a href="#remove-a-relay">Remove a relay</a></nav>
+<p>You only need this if you are not using Tailscale. With Tailscale there is nothing to run: see <a href="/docs/remote-control">Remote control</a>.</p>
+<p>The relay is one small open-source program in the <code>relay</code> folder of <a href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic on GitHub</a>. It passes on encrypted messages it cannot read, and answers only to your computer.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Each way below needs <strong>this computer's key</strong>:</p>
+<ol><li>In Umbratic, open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong></li><li>Click <strong>Add</strong> beside <strong>Relay address</strong></li><li>Click <strong>Copy</strong></li></ol>
+<p>Leave that dialog open. When your relay has an address, paste it there and click <strong>Use</strong>.</p>
+<h2 id="1-cloudflare">1. Cloudflare</h2>
+<p>The easiest. Cloudflare's free plan is enough, and the relay keeps itself inside it.</p>
+<ol><li>Make a <a href="https://dash.cloudflare.com/sign-up">Cloudflare</a> account and install <a href="https://nodejs.org">Node</a></li><li>Download <a href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic from GitHub</a> and open a terminal in its <code>relay</code> folder</li><li>Run <code>npm ci</code></li><li>Run <code>npx wrangler login</code> and approve it in your browser</li><li>Run the deploy, with your key in place of <code>YOUR-KEY</code>:</li></ol>
+<pre><code>npx wrangler deploy --var OWNER:YOUR-KEY</code></pre>
+<ol><li>It prints an address ending in <code>workers.dev</code>. That is your relay's address</li></ol>
+<h2 id="2-your-own-server">2. Your own server</h2>
+<p>Any small Linux server with a domain name pointed at it.</p>
+<ol><li>Install <a href="https://nodejs.org">Node</a> and <a href="https://caddyserver.com">Caddy</a> on the server</li><li>Download <a href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic from GitHub</a> and open a terminal in its <code>relay</code> folder</li><li>Run <code>npm ci</code></li><li>Start the relay, with your key in place of <code>YOUR-KEY</code>, and leave it running:</li></ol>
+<pre><code>npm start -- --owner YOUR-KEY</code></pre>
+<ol><li>In another terminal, give it HTTPS, with your own domain in place of <code>relay.example.com</code>:</li></ol>
+<pre><code>caddy reverse-proxy --from relay.example.com --to 127.0.0.1:8787</code></pre>
+<ol><li>Your relay's address is <code>https://relay.example.com</code></li></ol>
+<p>To keep both running after you log out, run them as services, for example with systemd.</p>
+<h2 id="3-a-computer-at-home-through-a-tunnel">3. A computer at home, through a tunnel</h2>
+<p>No server to rent: the relay runs on a computer that stays on, and a tunnel gives it a public address.</p>
+<ol><li>Install <a href="https://nodejs.org">Node</a> on that computer</li><li>Download <a href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic from GitHub</a> and open a terminal in its <code>relay</code> folder</li><li>Run <code>npm ci</code></li><li>Start the relay, with your key in place of <code>YOUR-KEY</code>, and leave it running:</li></ol>
+<pre><code>npm start -- --owner YOUR-KEY</code></pre>
+<ol><li>Open a tunnel to port 8787. With Tailscale installed, this prints an address ending in <code>ts.net</code>:</li></ol>
+<pre><code>tailscale funnel 8787</code></pre>
+<ol><li>The <code>https://</code> address the tunnel prints is your relay's address</li></ol>
+<p>Cloudflare Tunnel and ngrok work the same way.</p>
+<h2 id="check-that-a-relay-is-yours">Check that a relay is yours</h2>
+<p>Your relay's row in <strong>Settings › Remote</strong> shows a <strong>Code</strong> of twelve digits. Open the relay's address followed by <code>/</code> and that code in a browser:</p>
+<pre><code>https://your-relay-address/0000-0000-0000</code></pre>
+<p>A page with the same code means the relay answers to this computer.</p>
+<h2 id="what-a-stranger-sees">What a stranger sees</h2>
+<p>Nothing. To anyone who has only the relay's address, every request is answered as not found, unless it is signed by your computer or belongs to a pairing the relay itself made.</p>
+<h2 id="limits">Limits</h2>
+<p>The relay counts the messages your devices send it each day, and slows your computer's updates before a day's use could pass Cloudflare's free plan.</p>
+<div class="table"><table><thead><tr><th scope="col">Each day</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>Up to 800,000 messages</td><td>Your computer sends updates up to four times a second</td></tr><tr><td>Up to 1,400,000</td><td>Once a second</td></tr><tr><td>Up to 1,600,000</td><td>Every five seconds</td></tr><tr><td>1,600,000</td><td>Your phone waits until midnight UTC</td></tr></tbody></table></div>
+<p>A phone connected all day uses about a fifth of that. A phone left open and untouched for two minutes is sent less, and after ten minutes it waits for a touch.</p>
+<h2 id="more-than-one-computer">More than one computer</h2>
+<p>A relay can answer to several computers. Give it each computer's key, separated by commas:</p>
+<pre><code>npx wrangler deploy --var OWNER:FIRST-KEY,SECOND-KEY</code></pre>
+<p>Each computer sees only its own phones.</p>
+<h2 id="remove-a-relay">Remove a relay</h2>
+<ul><li>On Cloudflare, delete the Worker: <strong>Workers › your relay › Settings › Delete</strong></li><li>On your own server, stop it and delete the <code>relay/state</code> folder</li></ul>
+<p><strong>Remove</strong> in <strong>Settings › Remote</strong> only makes Umbratic forget the relay. It does not delete it.</p>
+<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/remote-control">Remote control</a><a class="doc-next" href="/docs/settings">Settings</a></nav>
+</main>
+</div>
+<footer class="shell">
+  <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
+  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/how-it-works">How it works</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
+</footer>
+<script type="text/markdown" id="markdown"># Run your own relay
+
+A relay lets your iPhone reach your computer without Tailscale. Here are three places to run one, easiest first.
+
+You only need this if you are not using Tailscale. With Tailscale there is nothing to run: see [Remote control](/docs/remote-control).
+
+The relay is one small open-source program in the `relay` folder of [Umbratic on GitHub](https://github.com/Potirniche-Carmine/Umbratic). It passes on encrypted messages it cannot read, and answers only to your computer.
+
+## Before you start
+
+Each way below needs **this computer's key**:
+
+1. In Umbratic, open **Settings › Remote** and turn on **Remote control**
+2. Click **Add** beside **Relay address**
+3. Click **Copy**
+
+Leave that dialog open. When your relay has an address, paste it there and click **Use**.
+
+## 1. Cloudflare
+
+The easiest. Cloudflare's free plan is enough, and the relay keeps itself inside it.
+
+1. Make a [Cloudflare](https://dash.cloudflare.com/sign-up) account and install [Node](https://nodejs.org)
+2. Download [Umbratic from GitHub](https://github.com/Potirniche-Carmine/Umbratic) and open a terminal in its `relay` folder
+3. Run `npm ci`
+4. Run `npx wrangler login` and approve it in your browser
+5. Run the deploy, with your key in place of `YOUR-KEY`:
+
+```
+npx wrangler deploy --var OWNER:YOUR-KEY
+```
+
+6. It prints an address ending in `workers.dev`. That is your relay's address
+
+## 2. Your own server
+
+Any small Linux server with a domain name pointed at it.
+
+1. Install [Node](https://nodejs.org) and [Caddy](https://caddyserver.com) on the server
+2. Download [Umbratic from GitHub](https://github.com/Potirniche-Carmine/Umbratic) and open a terminal in its `relay` folder
+3. Run `npm ci`
+4. Start the relay, with your key in place of `YOUR-KEY`, and leave it running:
+
+```
+npm start -- --owner YOUR-KEY
+```
+
+5. In another terminal, give it HTTPS, with your own domain in place of `relay.example.com`:
+
+```
+caddy reverse-proxy --from relay.example.com --to 127.0.0.1:8787
+```
+
+6. Your relay's address is `https://relay.example.com`
+
+To keep both running after you log out, run them as services, for example with systemd.
+
+## 3. A computer at home, through a tunnel
+
+No server to rent: the relay runs on a computer that stays on, and a tunnel gives it a public address.
+
+1. Install [Node](https://nodejs.org) on that computer
+2. Download [Umbratic from GitHub](https://github.com/Potirniche-Carmine/Umbratic) and open a terminal in its `relay` folder
+3. Run `npm ci`
+4. Start the relay, with your key in place of `YOUR-KEY`, and leave it running:
+
+```
+npm start -- --owner YOUR-KEY
+```
+
+5. Open a tunnel to port 8787. With Tailscale installed, this prints an address ending in `ts.net`:
+
+```
+tailscale funnel 8787
+```
+
+6. The `https://` address the tunnel prints is your relay's address
+
+Cloudflare Tunnel and ngrok work the same way.
+
+## Check that a relay is yours
+
+Your relay's row in **Settings › Remote** shows a **Code** of twelve digits. Open the relay's address followed by `/` and that code in a browser:
+
+```
+https://your-relay-address/0000-0000-0000
+```
+
+A page with the same code means the relay answers to this computer.
+
+## What a stranger sees
+
+Nothing. To anyone who has only the relay's address, every request is answered as not found, unless it is signed by your computer or belongs to a pairing the relay itself made.
+
+## Limits
+
+The relay counts the messages your devices send it each day, and slows your computer's updates before a day's use could pass Cloudflare's free plan.
+
+| Each day | What happens |
+| --- | --- |
+| Up to 800,000 messages | Your computer sends updates up to four times a second |
+| Up to 1,400,000 | Once a second |
+| Up to 1,600,000 | Every five seconds |
+| 1,600,000 | Your phone waits until midnight UTC |
+
+A phone connected all day uses about a fifth of that. A phone left open and untouched for two minutes is sent less, and after ten minutes it waits for a touch.
+
+## More than one computer
+
+A relay can answer to several computers. Give it each computer's key, separated by commas:
+
+```
+npx wrangler deploy --var OWNER:FIRST-KEY,SECOND-KEY
+```
+
+Each computer sees only its own phones.
+
+## Remove a relay
+
+- On Cloudflare, delete the Worker: **Workers › your relay › Settings › Delete**
+- On your own server, stop it and delete the `relay/state` folder
+
+**Remove** in **Settings › Remote** only makes Umbratic forget the relay. It does not delete it.
+</script>
+</body>
+</html>

@@ -22,3 +22,7 @@
 
 /speculation.json
   Content-Type: application/speculationrules+json
+
+# The Docs as Markdown, for reading and for giving to an AI.
+/docs/*.md
+  Content-Type: text/markdown; charset=utf-8

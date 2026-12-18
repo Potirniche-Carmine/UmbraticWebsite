@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Data and privacy | Umbratic Docs</title>
+  <meta name="description" content="Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+  <link rel="canonical" href="https://umbratic.ai/docs/data">
+  <link rel="alternate" type="text/markdown" href="/docs/data.md">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Umbratic">
+  <meta property="og:title" content="Data and privacy | Umbratic Docs">
+  <meta property="og:description" content="Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry">
+  <meta property="og:url" content="https://umbratic.ai/docs/data">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data and privacy | Umbratic Docs">
+  <meta name="twitter:description" content="Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <script src="/assets/site.js?v=104" defer></script>
+  <script src="/assets/docs.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner shell">
+  <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
+</div></header>
+<div class="docs shell">
+<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data" aria-current="page">Data and privacy</a></nav>
+<main id="main" class="doc">
+<div class="doc-head">
+  <h1>Data and privacy</h1>
+  <p class="lead">Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry.</p>
+  <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/data.md">View as Markdown</a></div>
+</div>
+<nav class="doc-contents" aria-label="On this page"><a href="#where-your-work-is">Where your work is</a><a href="#what-umbratic-connects-to">What Umbratic connects to</a><a href="#your-ais-your-accounts">Your AIs, your accounts</a><a href="#inside-your-computer">Inside your computer</a><a href="#remote-control">Remote control</a><a href="#logs">Logs</a><a href="#open-source">Open source</a></nav>
+<h2 id="where-your-work-is">Where your work is</h2>
+<div class="table"><table><thead><tr><th scope="col">System</th><th scope="col">Folder</th></tr></thead><tbody><tr><td>Mac</td><td><code>~/Library/Application Support/Umbratic</code></td></tr><tr><td>Windows</td><td><code>%APPDATA%\Umbratic</code></td></tr></tbody></table></div>
+<p><strong>Settings › About</strong> shows the path, with <strong>Open folder</strong>.</p>
+<p>In it:</p>
+<ul><li>A database with your channels, chats, settings, and what each agent did</li><li><code>backups</code>: a copy of the database, made by itself before an update changes it</li><li><code>skills</code>: the skills your leads saved</li><li><code>remote</code>: the keys and paired phones of <a href="/docs/remote-control">remote control</a>, if you use it</li></ul>
+<h2 id="what-umbratic-connects-to">What Umbratic connects to</h2>
+<ul><li><strong>GitHub</strong>, for updates to Umbratic</li><li><strong>Each CLI's own maker</strong>, for that CLI's updates</li><li><strong>What you choose to download</strong>, such as a local model, the speech model for dictation, or Chromium for browsing</li><li><strong>Your own Tailscale network or relay</strong>, if you turn on remote control</li></ul>
+<p>That is all. Umbratic sends no analytics, telemetry or crash reports.</p>
+<h2 id="your-ais-your-accounts">Your AIs, your accounts</h2>
+<p>Each agent is a CLI signed in with your own account. What it reads and writes goes to that provider, under its terms, as it does in a terminal. Umbratic does not sit in between.</p>
+<p>A <a href="/docs/local-models">local model</a> runs on your computer, and nothing you write to it leaves it.</p>
+<h2 id="inside-your-computer">Inside your computer</h2>
+<p>Umbratic's window and its engine talk only on your computer, and what passes between them is encrypted with AES-256.</p>
+<p>The engine listens on no network address but your computer's own. The one exception is remote control over Tailscale, where it also listens on your computer's Tailscale address, and only while you have that turned on.</p>
+<h2 id="remote-control">Remote control</h2>
+<p>It is off until you turn it on. When it is on, everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See <a href="/docs/remote-control">Remote control</a>.</p>
+<h2 id="logs">Logs</h2>
+<p>Umbratic writes no log files unless you ask. To find a problem, start it with logging on by setting these before you open it:</p>
+<pre><code>UMBRATIC_LOG=debug
+UMBRATIC_LOG_FILE=1</code></pre>
+<p>The log is then kept in <code>logs/engine.log</code> in the data folder, and is kept from growing without end.</p>
+<h2 id="open-source">Open source</h2>
+<p>Umbratic is MIT-licensed, so you can read the engine, the app and the updater yourself on <a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a>. The website's own promises are on the <a href="/privacy">Privacy</a> page.</p>
+<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/keyboard">Keyboard shortcuts</a></nav>
+</main>
+</div>
+<footer class="shell">
+  <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
+  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/how-it-works">How it works</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
+</footer>
+<script type="text/markdown" id="markdown"># Data and privacy
+
+Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry.
+
+## Where your work is
+
+| System | Folder |
+| --- | --- |
+| Mac | `~/Library/Application Support/Umbratic` |
+| Windows | `%APPDATA%\Umbratic` |
+
+**Settings › About** shows the path, with **Open folder**.
+
+In it:
+
+- A database with your channels, chats, settings, and what each agent did
+- `backups`: a copy of the database, made by itself before an update changes it
+- `skills`: the skills your leads saved
+- `remote`: the keys and paired phones of [remote control](/docs/remote-control), if you use it
+
+## What Umbratic connects to
+
+- **GitHub**, for updates to Umbratic
+- **Each CLI's own maker**, for that CLI's updates
+- **What you choose to download**, such as a local model, the speech model for dictation, or Chromium for browsing
+- **Your own Tailscale network or relay**, if you turn on remote control
+
+That is all. Umbratic sends no analytics, telemetry or crash reports.
+
+## Your AIs, your accounts
+
+Each agent is a CLI signed in with your own account. What it reads and writes goes to that provider, under its terms, as it does in a terminal. Umbratic does not sit in between.
+
+A [local model](/docs/local-models) runs on your computer, and nothing you write to it leaves it.
+
+## Inside your computer
+
+Umbratic's window and its engine talk only on your computer, and what passes between them is encrypted with AES-256.
+
+The engine listens on no network address but your computer's own. The one exception is remote control over Tailscale, where it also listens on your computer's Tailscale address, and only while you have that turned on.
+
+## Remote control
+
+It is off until you turn it on. When it is on, everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See [Remote control](/docs/remote-control).
+
+## Logs
+
+Umbratic writes no log files unless you ask. To find a problem, start it with logging on by setting these before you open it:
+
+```
+UMBRATIC_LOG=debug
+UMBRATIC_LOG_FILE=1
+```
+
+The log is then kept in `logs/engine.log` in the data folder, and is kept from growing without end.
+
+## Open source
+
+Umbratic is MIT-licensed, so you can read the engine, the app and the updater yourself on [GitHub](https://github.com/Potirniche-Carmine/Umbratic). The website's own promises are on the [Privacy](/privacy) page.
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Local models | Umbratic Docs</title>
+  <meta name="description" content="Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+  <link rel="canonical" href="https://umbratic.ai/docs/local-models">
+  <link rel="alternate" type="text/markdown" href="/docs/local-models.md">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Umbratic">
+  <meta property="og:title" content="Local models | Umbratic Docs">
+  <meta property="og:description" content="Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use">
+  <meta property="og:url" content="https://umbratic.ai/docs/local-models">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local models | Umbratic Docs">
+  <meta name="twitter:description" content="Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <script src="/assets/site.js?v=104" defer></script>
+  <script src="/assets/docs.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner shell">
+  <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
+</div></header>
+<div class="docs shell">
+<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models" aria-current="page">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<main id="main" class="doc">
+<div class="doc-head">
+  <h1>Local models</h1>
+  <p class="lead">Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use.</p>
+  <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/local-models.md">View as Markdown</a></div>
+</div>
+<nav class="doc-contents" aria-label="On this page"><a href="#what-you-need">What you need</a><a href="#download-a-model">Download a model</a><a href="#use-it">Use it</a><a href="#model-settings">Model settings</a><a href="#the-engine">The engine</a><a href="#internet-access">Internet access</a></nav>
+<h2 id="what-you-need">What you need</h2>
+<ul><li>A Mac with Apple silicon and macOS 26.4 or later, or a PC with Windows</li><li>At least 24 GB of memory. On Windows, a graphics card's memory counts together with the computer's</li><li>OpenCode, which runs the model as an agent</li></ul>
+<h2 id="download-a-model">Download a model</h2>
+<ol><li>Open <strong>Settings › Local models</strong></li><li>Click <strong>Download</strong> beside a model, and confirm</li></ol>
+<div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Memory it needs</th></tr></thead><tbody><tr><td><strong>Qwen4 35B A3B</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen4 35B A3B Uncensored</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen3.6 27B</strong></td><td>About 36 GB</td></tr></tbody></table></div>
+<p>Each model carries a mark for your computer:</p>
+<ul><li><strong>Recommended</strong>: it runs well here</li><li><strong>Not recommended</strong>: it may run slowly, or not load at all</li><li><strong>Too large</strong>: it needs more memory than this computer has, and cannot be downloaded</li></ul>
+<p><strong>Import…</strong> adds a model file of your own in GGUF format.</p>
+<h2 id="use-it">Use it</h2>
+<p>Pick the model for a team member or a direct message, like any other model. It loads at the first message, and its name shows with a green dot while it is in memory.</p>
+<ul><li>A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message</li><li><strong>Unload</strong> frees the memory at once</li><li>One model is in memory at a time</li></ul>
+<h2 id="model-settings">Model settings</h2>
+<p>Click a model's settings for:</p>
+<div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Context length</strong></td><td>64K</td><td>How much the model can keep in mind. More needs more memory</td></tr><tr><td><strong>KV cache</strong></td><td>8-bit</td><td>How finely that memory is stored. Fewer bits need less memory</td></tr><tr><td><strong>Allow subagents</strong></td><td>On</td><td>Lets the model hand work to subagents in direct messages</td></tr></tbody></table></div>
+<p>The dialog shows how much memory the model needs as you change them. Changes apply the next time the model starts.</p>
+<h2 id="the-engine">The engine</h2>
+<p>Models run on <strong>Splash</strong> on a Mac and <strong>llama.cpp</strong> on Windows. Its row shows the version, with <strong>Check for updates</strong>.</p>
+<h2 id="internet-access">Internet access</h2>
+<p>On a Mac, agents on a local model reach only their model and Umbratic's own tools. To let them use the internet, turn on <strong>Internet access</strong> in <strong>Settings › Local models</strong>. It starts off.</p>
+<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/agents">Your AI CLIs</a><a class="doc-next" href="/docs/remote-control">Remote control</a></nav>
+</main>
+</div>
+<footer class="shell">
+  <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
+  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/how-it-works">How it works</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
+</footer>
+<script type="text/markdown" id="markdown"># Local models
+
+Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use.
+
+## What you need
+
+- A Mac with Apple silicon and macOS 26.4 or later, or a PC with Windows
+- At least 24 GB of memory. On Windows, a graphics card's memory counts together with the computer's
+- OpenCode, which runs the model as an agent
+
+## Download a model
+
+1. Open **Settings › Local models**
+2. Click **Download** beside a model, and confirm
+
+| Model | Memory it needs |
+| --- | --- |
+| **Qwen4 35B A3B** | About 24 GB |
+| **Qwen4 35B A3B Uncensored** | About 24 GB |
+| **Qwen3.6 27B** | About 36 GB |
+
+Each model carries a mark for your computer:
+
+- **Recommended**: it runs well here
+- **Not recommended**: it may run slowly, or not load at all
+- **Too large**: it needs more memory than this computer has, and cannot be downloaded
+
+**Import…** adds a model file of your own in GGUF format.
+
+## Use it
+
+Pick the model for a team member or a direct message, like any other model. It loads at the first message, and its name shows with a green dot while it is in memory.
+
+- A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message
+- **Unload** frees the memory at once
+- One model is in memory at a time
+
+## Model settings
+
+Click a model's settings for:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Context length** | 64K | How much the model can keep in mind. More needs more memory |
+| **KV cache** | 8-bit | How finely that memory is stored. Fewer bits need less memory |
+| **Allow subagents** | On | Lets the model hand work to subagents in direct messages |
+
+The dialog shows how much memory the model needs as you change them. Changes apply the next time the model starts.
+
+## The engine
+
+Models run on **Splash** on a Mac and **llama.cpp** on Windows. Its row shows the version, with **Check for updates**.
+
+## Internet access
+
+On a Mac, agents on a local model reach only their model and Umbratic's own tools. To let them use the internet, turn on **Internet access** in **Settings › Local models**. It starts off.
+</script>
+</body>
+</html>

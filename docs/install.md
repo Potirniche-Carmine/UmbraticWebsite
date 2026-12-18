@@ -1,0 +1,88 @@
+# Install
+
+Download Umbratic, connect at least one coding CLI, and make your first channel.
+
+## What you need
+
+- A Mac with macOS 14 or later, Apple silicon or Intel, or a PC with Windows 10 or later, x64 or ARM64
+- At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode
+
+Umbratic itself has no account and costs nothing.
+
+## Download
+
+1. Get the installer for your computer from the [Download page](/download)
+2. Open it and install Umbratic
+3. Open Umbratic
+
+## Connect a CLI
+
+Umbratic finds the CLIs you already have. On the first start it shows **Connect at least one**.
+
+1. Beside a CLI, click **Install** if it is not installed. Umbratic uses the CLI's own official installer
+2. Click **Sign in** and finish in your browser
+3. When it shows **Connected**, click **Continue**
+
+You can add more later in **Settings › Connections**. A team can mix them.
+
+To install or sign in by hand, these are each CLI's own commands.
+
+Claude Code:
+
+```
+curl -fsSL https://claude.ai/install.sh | bash
+claude auth login
+```
+
+Codex:
+
+```
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex login
+```
+
+Antigravity (run `agy` once to sign in):
+
+```
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+agy
+```
+
+Grok Build:
+
+```
+curl -fsSL https://x.ai/cli/install.sh | bash
+grok login
+```
+
+OpenCode:
+
+```
+curl -fsSL https://opencode.ai/v2/install | bash
+opencode auth login
+```
+
+## Your first channel
+
+1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
+2. Give the channel a name
+3. Click **Add folder…** and choose your project folder
+4. Click **Create**
+5. Write what you want in the message box and send it
+
+The lead answers, asks you a question, or starts tasks. More in [Channels and your team](/docs/channels).
+
+## Updates
+
+Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, **Update available** shows in the title bar.
+
+1. Open **Settings › Updates**
+2. Click **Update**, then **Restart to update**
+
+Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
+
+## It keeps running
+
+Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
+
+To quit, choose **Quit Umbratic** from that icon. To have it start with your computer, turn on **Launch at login** in **Settings › General**.

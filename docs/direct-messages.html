@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Direct Messages | Umbratic Docs</title>
+  <meta name="description" content="A direct message is a plain chat with one model, as in the model&#x27;s own app, with your folder and tools at hand">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+  <link rel="canonical" href="https://umbratic.ai/docs/direct-messages">
+  <link rel="alternate" type="text/markdown" href="/docs/direct-messages.md">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Umbratic">
+  <meta property="og:title" content="Direct Messages | Umbratic Docs">
+  <meta property="og:description" content="A direct message is a plain chat with one model, as in the model&#x27;s own app, with your folder and tools at hand">
+  <meta property="og:url" content="https://umbratic.ai/docs/direct-messages">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Direct Messages | Umbratic Docs">
+  <meta name="twitter:description" content="A direct message is a plain chat with one model, as in the model&#x27;s own app, with your folder and tools at hand">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <script src="/assets/site.js?v=104" defer></script>
+  <script src="/assets/docs.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner shell">
+  <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
+</div></header>
+<div class="docs shell">
+<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages" aria-current="page">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<main id="main" class="doc">
+<div class="doc-head">
+  <h1>Direct Messages</h1>
+  <p class="lead">A direct message is a plain chat with one model, as in the model's own app, with your folder and tools at hand.</p>
+  <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/direct-messages.md">View as Markdown</a></div>
+</div>
+<nav class="doc-contents" aria-label="On this page"><a href="#start-a-chat">Start a chat</a><a href="#the-header">The header</a><a href="#past-chats">Past chats</a><a href="#subagents">Subagents</a><a href="#access">Access</a></nav>
+<h2 id="start-a-chat">Start a chat</h2>
+<ol><li>Click a model under <strong>Direct Messages</strong> in the sidebar</li><li>Before the first message, choose what it works with in the header</li><li>Write and send</li></ol>
+<p>To choose which models are listed, click the gear beside <strong>Direct Messages</strong>, or open <strong>Settings › Direct Messages</strong> and click <strong>Add</strong>.</p>
+<h2 id="the-header">The header</h2>
+<div class="table"><table><thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>The model's picture</td><td>Changes the model</td></tr><tr><td><strong>Add folder</strong></td><td>The folder the chat works in. Without one, it has no folder</td></tr><tr><td><strong>Worktree</strong></td><td>Has the chat work in a git worktree of its own, apart from your open files. Set before the first message</td></tr><tr><td>Effort</td><td>How hard the model thinks, where the model offers a choice</td></tr><tr><td><strong>Fast</strong></td><td>The CLI's fast mode, where it has one</td></tr><tr><td>The context ring</td><td>How full the chat's memory is. Click it for <strong>Compact</strong> and <strong>New session</strong></td></tr></tbody></table></div>
+<h2 id="past-chats">Past chats</h2>
+<p>The panel on the right, <strong>Chats</strong>, lists your earlier chats with that model, grouped by folder.</p>
+<ul><li><strong>New chat</strong> starts another</li><li>A chat's menu has <strong>Rename…</strong>, <strong>Archive</strong> and <strong>Delete…</strong></li><li>A folder's menu has <strong>Archive all</strong> and <strong>Delete all…</strong></li></ul>
+<p>In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.</p>
+<h2 id="subagents">Subagents</h2>
+<p>A model in a direct message can hand parts of a job to subagents, which run on the same CLI and model unless you ask for another. When they are back, it answers you from everything they found.</p>
+<h2 id="access">Access</h2>
+<p>The <strong>Access</strong> control at the foot of the message box is the same one channels use: <strong>Read</strong>, <strong>Auto</strong> or <strong>Full</strong>. See <a href="/docs/channels#access-what-agents-may-do">Channels and your team</a>.</p>
+<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/channels">Channels and your team</a><a class="doc-next" href="/docs/board">Board and automations</a></nav>
+</main>
+</div>
+<footer class="shell">
+  <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
+  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/how-it-works">How it works</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
+</footer>
+<script type="text/markdown" id="markdown"># Direct Messages
+
+A direct message is a plain chat with one model, as in the model's own app, with your folder and tools at hand.
+
+## Start a chat
+
+1. Click a model under **Direct Messages** in the sidebar
+2. Before the first message, choose what it works with in the header
+3. Write and send
+
+To choose which models are listed, click the gear beside **Direct Messages**, or open **Settings › Direct Messages** and click **Add**.
+
+## The header
+
+| Control | What it does |
+| --- | --- |
+| The model's picture | Changes the model |
+| **Add folder** | The folder the chat works in. Without one, it has no folder |
+| **Worktree** | Has the chat work in a git worktree of its own, apart from your open files. Set before the first message |
+| Effort | How hard the model thinks, where the model offers a choice |
+| **Fast** | The CLI's fast mode, where it has one |
+| The context ring | How full the chat's memory is. Click it for **Compact** and **New session** |
+
+## Past chats
+
+The panel on the right, **Chats**, lists your earlier chats with that model, grouped by folder.
+
+- **New chat** starts another
+- A chat's menu has **Rename…**, **Archive** and **Delete…**
+- A folder's menu has **Archive all** and **Delete all…**
+
+In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.
+
+## Subagents
+
+A model in a direct message can hand parts of a job to subagents, which run on the same CLI and model unless you ask for another. When they are back, it answers you from everything they found.
+
+## Access
+
+The **Access** control at the foot of the message box is the same one channels use: **Read**, **Auto** or **Full**. See [Channels and your team](/docs/channels#access-what-agents-may-do).
+</script>
+</body>
+</html>
