@@ -85,7 +85,7 @@
 <ul><li>On your own server, start it with all of them: <code>npm start -- --owner FIRST-KEY,SECOND-KEY</code></li></ul>
 <p>Each computer sees and removes only its own phones. Taking a key out of <code>OWNER</code> cuts that computer and its phones off until you put it back.</p>
 <h3 id="remove-a-relay"><a class="anchor" href="#remove-a-relay">Remove a relay</a></h3>
-<ul><li>On Cloudflare, delete the Worker: <strong>Workers › your relay › Settings › Delete</strong></li><li>On your own server, stop it and delete its <code>relay/state</code> folder</li></ul>
+<ul><li>On Cloudflare, delete the Worker: <strong>Workers › your relay › Settings › Delete</strong></li><li>On your own server, stop it and delete its pairings: the <code>relay/state</code> folder, or <code>/var/lib/umbratic-relay</code> when it runs as a service</li></ul>
 <p>Either deletes every pairing with it.</p>
 <h3 id="limits"><a class="anchor" href="#limits">Limits</a></h3>
 <p>A relay counts what your devices send it each UTC day, and slows your computer's updates so a day's use stays inside Cloudflare's free plan.</p>
@@ -194,7 +194,7 @@ Each computer sees and removes only its own phones. Taking a key out of `OWNER` 
 ### Remove a relay
 
 - On Cloudflare, delete the Worker: **Workers › your relay › Settings › Delete**
-- On your own server, stop it and delete its `relay/state` folder
+- On your own server, stop it and delete its pairings: the `relay/state` folder, or `/var/lib/umbratic-relay` when it runs as a service
 
 Either deletes every pairing with it.
 

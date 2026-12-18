@@ -91,7 +91,7 @@ Each computer sees and removes only its own phones. Taking a key out of `OWNER` 
 ### Remove a relay
 
 - On Cloudflare, delete the Worker: **Workers › your relay › Settings › Delete**
-- On your own server, stop it and delete its `relay/state` folder
+- On your own server, stop it and delete its pairings: the `relay/state` folder, or `/var/lib/umbratic-relay` when it runs as a service
 
 Either deletes every pairing with it.
 

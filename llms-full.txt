@@ -597,7 +597,7 @@ Each computer sees and removes only its own phones. Taking a key out of `OWNER` 
 ### Remove a relay
 
 - On Cloudflare, delete the Worker: **Workers › your relay › Settings › Delete**
-- On your own server, stop it and delete its `relay/state` folder
+- On your own server, stop it and delete its pairings: the `relay/state` folder, or `/var/lib/umbratic-relay` when it runs as a service
 
 Either deletes every pairing with it.
 
@@ -807,36 +807,41 @@ Cloudflare Tunnel and ngrok work the same way.
 
 ## Keep it running
 
-To keep the relay and Caddy running after you log out and after a restart, run them as services. With systemd, save this as `/etc/systemd/system/umbratic-relay.service`, with your own user, folder and key:
+To keep the relay and Caddy running after you log out and across restarts, run them as services. The `relay/deploy` folder of your download has a file for each. First stop the relay and Caddy you started above, with Ctrl+C.
 
-```ini
-[Unit]
-Description=Umbratic relay
-After=network-online.target
-
-[Service]
-User=you
-WorkingDirectory=/home/you/Umbratic/relay
-ExecStart=/usr/bin/npm start -- --owner YOUR-KEY
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Then start it:
+1. Make a user for the relay, and move your download where the service looks for it:
 
 ```sh
-sudo systemctl enable --now umbratic-relay
+sudo useradd --system --no-create-home umbratic
+sudo mv ~/Umbratic /opt/umbratic
 ```
 
-For Caddy, put this in `/etc/caddy/Caddyfile` and restart Caddy's own service:
+2. Copy the relay's service into place:
 
+```sh
+sudo cp /opt/umbratic/relay/deploy/umbratic-relay.service /etc/systemd/system/
 ```
-relay.example.com {
-    reverse_proxy 127.0.0.1:8787
-}
+
+3. Open `/etc/systemd/system/umbratic-relay.service` and put your key in place of `YOUR_KEY`. For several computers, separate their keys with commas. If your download is not in `/opt/umbratic`, change `WorkingDirectory` to its `relay` folder
+4. Start it, now and at every restart:
+
+```sh
+sudo systemctl daemon-reload && sudo systemctl enable --now umbratic-relay
 ```
+
+5. Copy the Caddy setup into place:
+
+```sh
+sudo cp /opt/umbratic/relay/deploy/Caddyfile /etc/caddy/Caddyfile
+```
+
+6. Open `/etc/caddy/Caddyfile` and put your own domain in place of `relay.example.com`. Then restart Caddy:
+
+```sh
+sudo systemctl restart caddy
+```
+
+The service keeps the relay's pairings in `/var/lib/umbratic-relay`. Back that folder up, or pair your phones again if it is lost.
 
 ## Add it to Umbratic
 
