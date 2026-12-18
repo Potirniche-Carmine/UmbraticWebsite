@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Remote control | Umbratic</title>
+  <meta name="description" content="Set up remote control for Umbratic: reach your computer from your iPhone over Tailscale, or through a relay of your own on Cloudflare, your own server, or a computer at home">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+  <link rel="canonical" href="https://umbratic.ai/remote">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Umbratic">
+  <meta property="og:title" content="Remote control | Umbratic">
+  <meta property="og:description" content="Set up remote control for Umbratic: reach your computer from your iPhone over Tailscale, or through a relay of your own on Cloudflare, your own server, or a computer at home">
+  <meta property="og:url" content="https://umbratic.ai/remote">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remote control | Umbratic">
+  <meta name="twitter:description" content="Set up remote control for Umbratic: reach your computer from your iPhone over Tailscale, or through a relay of your own on Cloudflare, your own server, or a computer at home">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/site.css?v=108">
+  <script src="./assets/site.js?v=104" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner shell">
+  <a class="brand" href="./" aria-label="Umbratic home"><img class="mark" src="./brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="./how-it-works">How it works</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="./download">Download</a></nav>
+</div></header>
+<main id="main">
+<section class="page-hero shell">
+  <h1>Remote control</h1>
+  <p class="lead">Run your team from your iPhone</p>
+</section>
+<section class="prose shell">
+  <article id="tailscale"><h2>With Tailscale</h2><div><ol>
+    <li>Install Tailscale on your computer and on your iPhone, and sign in to the same account on both</li>
+    <li>In Umbratic on your computer, open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong></li>
+    <li>Click <strong>Use</strong> beside <strong>Tailscale</strong></li>
+    <li>Click <strong>Pair a phone</strong> and scan the code with Umbratic on your iPhone</li>
+  </ol><p>Your iPhone now reaches your computer directly over your own Tailscale network. Keep Tailscale on, on both</p><a class="text-link" href="https://tailscale.com/download">Get Tailscale</a></div></article>
+  <article id="relay"><h2>With a relay of your own</h2><div><p>Without Tailscale, run the small open-source relay yourself. It passes on encrypted messages it cannot read, and answers to your computer alone</p><ol>
+    <li>In <strong>Settings › Remote</strong>, turn on <strong>Remote control</strong> and click <strong>Add</strong> beside <strong>Relay address</strong></li>
+    <li>Copy the key it shows. The relay needs it</li>
+    <li>Set the relay up in one of the three places below</li>
+    <li>Paste the relay’s address into the same dialog and click <strong>Use</strong></li>
+    <li>Click <strong>Pair a phone</strong> and scan the code with Umbratic on your iPhone</li>
+  </ol></div></article>
+  <article id="cloudflare"><h2>Relay on Cloudflare</h2><div><p>The easiest, on Cloudflare’s free plan</p><ol>
+    <li>Make a Cloudflare account and install <a class="text-link" href="https://nodejs.org">Node</a></li>
+    <li>Download <a class="text-link" href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic from GitHub</a> and open a terminal in its <code>relay</code> folder</li>
+    <li>Run <code>npm ci</code>, then <code>npx wrangler login</code></li>
+    <li>Run <code>npx wrangler deploy --var OWNER:your-key</code></li>
+    <li>It prints an address ending in <code>workers.dev</code>. That is your relay’s address</li>
+  </ol></div></article>
+  <article id="server"><h2>Relay on your own server</h2><div><p>Any small Linux server with a domain name pointed at it</p><ol>
+    <li>Install <a class="text-link" href="https://nodejs.org">Node</a> and <a class="text-link" href="https://caddyserver.com">Caddy</a> on the server</li>
+    <li>Download <a class="text-link" href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic from GitHub</a> and open a terminal in its <code>relay</code> folder</li>
+    <li>Run <code>npm ci</code>, then <code>npm start -- --owner your-key</code>, and leave it running</li>
+    <li>In another terminal, run <code>caddy reverse-proxy --from relay.example.com --to 127.0.0.1:8787</code> with your own domain</li>
+    <li>Your relay’s address is <code>https://relay.example.com</code></li>
+  </ol></div></article>
+  <article id="home"><h2>Relay at home, through a tunnel</h2><div><p>No server to rent, on a computer that stays on</p><ol>
+    <li>Install <a class="text-link" href="https://nodejs.org">Node</a> on that computer</li>
+    <li>Download <a class="text-link" href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic from GitHub</a> and open a terminal in its <code>relay</code> folder</li>
+    <li>Run <code>npm ci</code>, then <code>npm start -- --owner your-key</code>, and leave it running</li>
+    <li>Open a tunnel to port 8787, such as <code>tailscale funnel 8787</code></li>
+    <li>The <code>https://</code> address the tunnel prints is your relay’s address</li>
+  </ol></div></article>
+  <article><h2>Private either way</h2><div><p>Everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. Umbratic has no account and runs no server</p><a class="text-link" href="./privacy">Privacy</a></div></article>
+</section>
+</main>
+<footer class="shell">
+  <a class="footer-brand" href="./"><img class="mark" src="./brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
+  <nav aria-label="Footer navigation"><a href="./download">Download</a><a href="./how-it-works">How it works</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="./privacy">Privacy</a><a href="./contact">Contact</a><span>© 2026 Umbratic</span></nav>
+</footer>
+</body>
+</html>

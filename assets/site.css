@@ -207,6 +207,12 @@ td code { white-space:nowrap; }
 .prose article :is(h2,h3) { margin:0; font-size:23px; font-weight:650; letter-spacing:-.025em; line-height:1.3; }
 .prose p { margin:0; color:var(--secondary); font-size:17px; }
 .prose div > .text-link { display:inline-block; margin-top:10px; }
+.prose ol { margin:0 0 14px; padding-left:1.3em; color:var(--secondary); font-size:17px; }
+.prose p + ol { margin-top:12px; }
+.prose ol:last-child { margin-bottom:0; }
+.prose li { padding-left:4px; }
+.prose li + li { margin-top:8px; }
+.prose li code { overflow-wrap:anywhere; }
 .faq,.open-source { padding-top:clamp(76px,9vw,124px); padding-bottom:0; }
 .faq > h2,.releases > h2,.open-source > h2 { margin-bottom:28px; }
 .source-note { margin:18px 0 0; color:var(--muted); font-size:15px; text-align:center; }

@@ -2,7 +2,7 @@
 
 > Umbratic is a free, open-source (MIT) desktop app for Mac and Windows that runs Claude Code, Codex, Antigravity, Grok Build, and OpenCode as one team. You write to a lead in a channel, workers build in parallel, and another AI checks every result blind before it lands on your branch. Direct messages are a plain chat with one model.
 
-- Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no telemetry and no account needed. Optional remote control from an iPhone goes through an end-to-end encrypted relay of your own on your own Cloudflare account, with no Umbratic account
+- Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no telemetry and no account needed. Optional remote control from an iPhone goes over your own Tailscale network or a relay of your own, encrypted end to end, with no Umbratic account
 - Runs locally on macOS 14 or later (Apple silicon and Intel) and Windows 10 or later (x64 and ARM64)
 - Uses the plans you already have, alone or mixed on one team, and OpenCode runs the providers you set up in it
 - Each channel has a lead that plans and reports back, workers that build in parallel with a thread for each task, and a reviewer that checks each result without knowing who wrote it
@@ -15,6 +15,7 @@
 - [Umbratic](https://umbratic.ai/): What Umbratic is, open-source overview, and a live preview of the app
 - [How it works](https://umbratic.ai/how-it-works): Channels, task threads, questions only you can answer, Members and Auto, the Board, direct messages, and automations
 - [Download](https://umbratic.ai/download): Downloads for Mac and Windows, how to connect each AI, and what each release changed
+- [Remote control](https://umbratic.ai/remote): Step-by-step setup with Tailscale, or with a relay of your own on Cloudflare, your own server, or a computer at home
 - [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to
 - [Contact](https://umbratic.ai/contact): GitHub issues, email, and maker details
 - [GitHub](https://github.com/Potirniche-Carmine/Umbratic): Full MIT-licensed source code, releases, and issue tracker
