@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,29 +40,32 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages" aria-current="page">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Direct messages</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages" aria-current="page">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Direct Messages</h1>
   <p class="lead">A direct message is a plain chat with one model, as in the model's own app, with your folder and tools at hand.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/direct-messages.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#start-a-chat">Start a chat</a><a href="#the-header">The header</a><a href="#past-chats">Past chats</a><a href="#subagents">Subagents</a><a href="#access">Access</a></nav>
-<h2 id="start-a-chat">Start a chat</h2>
+<h2 id="start-a-chat"><a class="anchor" href="#start-a-chat">Start a chat</a></h2>
 <ol><li>Click a model under <strong>Direct Messages</strong> in the sidebar</li><li>Before the first message, choose what it works with in the header</li><li>Write and send</li></ol>
 <p>To choose which models are listed, click the gear beside <strong>Direct Messages</strong>, or open <strong>Settings › Direct Messages</strong> and click <strong>Add</strong>.</p>
-<h2 id="the-header">The header</h2>
+<h2 id="the-header"><a class="anchor" href="#the-header">The header</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>The model's picture</td><td>Changes the model</td></tr><tr><td><strong>Add folder</strong></td><td>The folder the chat works in. Without one, it has no folder</td></tr><tr><td><strong>Worktree</strong></td><td>Has the chat work in a git worktree of its own, apart from your open files. Set before the first message</td></tr><tr><td>Effort</td><td>How hard the model thinks, where the model offers a choice</td></tr><tr><td><strong>Fast</strong></td><td>The CLI's fast mode, where it has one</td></tr><tr><td>The context ring</td><td>How full the chat's memory is. Click it for <strong>Compact</strong> and <strong>New session</strong></td></tr></tbody></table></div>
-<h2 id="past-chats">Past chats</h2>
+<h2 id="past-chats"><a class="anchor" href="#past-chats">Past chats</a></h2>
 <p>The panel on the right, <strong>Chats</strong>, lists your earlier chats with that model, grouped by folder.</p>
 <ul><li><strong>New chat</strong> starts another</li><li>A chat's menu has <strong>Rename…</strong>, <strong>Archive</strong> and <strong>Delete…</strong></li><li>A folder's menu has <strong>Archive all</strong> and <strong>Delete all…</strong></li></ul>
 <p>In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.</p>
-<h2 id="subagents">Subagents</h2>
+<h2 id="subagents"><a class="anchor" href="#subagents">Subagents</a></h2>
 <p>A model in a direct message can hand parts of a job to subagents, which run on the same CLI and model unless you ask for another. When they are back, it answers you from everything they found.</p>
-<h2 id="access">Access</h2>
+<h2 id="access"><a class="anchor" href="#access">Access</a></h2>
 <p>The <strong>Access</strong> control at the foot of the message box is the same one channels use: <strong>Read</strong>, <strong>Auto</strong> or <strong>Full</strong>. See <a href="/docs/channels#access-what-agents-may-do">Channels and your team</a>.</p>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/channels">Channels and your team</a><a class="doc-next" href="/docs/board">Board and automations</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/channels"><span>Channels and your team</span></a><a class="doc-next" href="/docs/agents"><span>Your AI CLIs</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#start-a-chat">Start a chat</a><a class="toc-2" href="#the-header">The header</a><a class="toc-2" href="#past-chats">Past chats</a><a class="toc-2" href="#subagents">Subagents</a><a class="toc-2" href="#access">Access</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>

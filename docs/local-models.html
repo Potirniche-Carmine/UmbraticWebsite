@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,35 +40,38 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models" aria-current="page">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Local models</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models" aria-current="page">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Local models</h1>
   <p class="lead">Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/local-models.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#what-you-need">What you need</a><a href="#download-a-model">Download a model</a><a href="#use-it">Use it</a><a href="#model-settings">Model settings</a><a href="#the-engine">The engine</a><a href="#internet-access">Internet access</a></nav>
-<h2 id="what-you-need">What you need</h2>
+<h2 id="what-you-need"><a class="anchor" href="#what-you-need">What you need</a></h2>
 <ul><li>A Mac with Apple silicon and macOS 26.4 or later, or a PC with Windows</li><li>At least 24 GB of memory. On Windows, a graphics card's memory counts together with the computer's</li><li>OpenCode, which runs the model as an agent</li></ul>
-<h2 id="download-a-model">Download a model</h2>
+<h2 id="download-a-model"><a class="anchor" href="#download-a-model">Download a model</a></h2>
 <ol><li>Open <strong>Settings › Local models</strong></li><li>Click <strong>Download</strong> beside a model, and confirm</li></ol>
 <div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Memory it needs</th></tr></thead><tbody><tr><td><strong>Qwen4 35B A3B</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen4 35B A3B Uncensored</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen3.6 27B</strong></td><td>About 36 GB</td></tr></tbody></table></div>
 <p>Each model carries a mark for your computer:</p>
 <ul><li><strong>Recommended</strong>: it runs well here</li><li><strong>Not recommended</strong>: it may run slowly, or not load at all</li><li><strong>Too large</strong>: it needs more memory than this computer has, and cannot be downloaded</li></ul>
 <p><strong>Import…</strong> adds a model file of your own in GGUF format.</p>
-<h2 id="use-it">Use it</h2>
+<h2 id="use-it"><a class="anchor" href="#use-it">Use it</a></h2>
 <p>Pick the model for a team member or a direct message, like any other model. It loads at the first message, and its name shows with a green dot while it is in memory.</p>
 <ul><li>A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message</li><li><strong>Unload</strong> frees the memory at once</li><li>One model is in memory at a time</li></ul>
-<h2 id="model-settings">Model settings</h2>
+<h2 id="model-settings"><a class="anchor" href="#model-settings">Model settings</a></h2>
 <p>Click a model's settings for:</p>
 <div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Context length</strong></td><td>64K</td><td>How much the model can keep in mind. More needs more memory</td></tr><tr><td><strong>KV cache</strong></td><td>8-bit</td><td>How finely that memory is stored. Fewer bits need less memory</td></tr><tr><td><strong>Allow subagents</strong></td><td>On</td><td>Lets the model hand work to subagents in direct messages</td></tr></tbody></table></div>
 <p>The dialog shows how much memory the model needs as you change them. Changes apply the next time the model starts.</p>
-<h2 id="the-engine">The engine</h2>
+<h2 id="the-engine"><a class="anchor" href="#the-engine">The engine</a></h2>
 <p>Models run on <strong>Splash</strong> on a Mac and <strong>llama.cpp</strong> on Windows. Its row shows the version, with <strong>Check for updates</strong>.</p>
-<h2 id="internet-access">Internet access</h2>
+<h2 id="internet-access"><a class="anchor" href="#internet-access">Internet access</a></h2>
 <p>On a Mac, agents on a local model reach only their model and Umbratic's own tools. To let them use the internet, turn on <strong>Internet access</strong> in <strong>Settings › Local models</strong>. It starts off.</p>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/agents">Your AI CLIs</a><a class="doc-next" href="/docs/remote-control">Remote control</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/board"><span>Board and automations</span></a><a class="doc-next" href="/docs/keyboard"><span>Keyboard shortcuts</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-need">What you need</a><a class="toc-2" href="#download-a-model">Download a model</a><a class="toc-2" href="#use-it">Use it</a><a class="toc-2" href="#model-settings">Model settings</a><a class="toc-2" href="#the-engine">The engine</a><a class="toc-2" href="#internet-access">Internet access</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>

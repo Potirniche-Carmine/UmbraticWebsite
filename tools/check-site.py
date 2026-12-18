@@ -101,6 +101,36 @@ for path, page in pages.items():
             page.errors.append(f"Missing anchor: {reference}")
     errors.extend(f"{path.relative_to(ROOT)}: {error}" for error in page.errors)
 
+# Each Docs page has the sidebar with every page in it, its own marked as current, and each redirect leads to a page.
+docs_pages = sorted(path for path in pages if path.parent.name == "docs")
+sidebar_of = {}
+for path in docs_pages:
+    text = path.read_text(encoding="utf-8")
+    nav = re.search(r'<nav class="docs-nav" id="docs-nav" aria-label="Docs">(.*?)</nav>', text)
+    if not nav:
+        errors.append(f"{path.relative_to(ROOT)}: no Docs sidebar")
+        continue
+    links = re.findall(r'<a href="([^"]+)"', nav.group(1))
+    sidebar_of[path] = links
+    current = re.findall(r'<a href="([^"]+)" aria-current="page"', nav.group(1))
+    own = "/docs/" if path.stem == "index" else f"/docs/{path.stem}"
+    if current != [own]:
+        errors.append(f"{path.relative_to(ROOT)}: the sidebar should mark {own} as current, not {current}")
+if sidebar_of:
+    expected = {("/docs/" if path.stem == "index" else f"/docs/{path.stem}") for path in docs_pages}
+    for path, links in sidebar_of.items():
+        if sorted(links) != sorted(expected):
+            errors.append(f"{path.relative_to(ROOT)}: the sidebar and the Docs pages differ: {sorted(set(links) ^ expected)}")
+for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
+    if not line.strip():
+        continue
+    source, target = line.split()[:2]
+    local = ROOT / target.lstrip("/")
+    if not (local.is_dir() and (local / "index.html").exists()) and not local.exists() and not local.with_name(local.name + ".html").exists():
+        errors.append(f"_redirects sends {source} to {target}, which is not a page")
+    if (ROOT / source.lstrip("/")).exists() or (ROOT / (source.lstrip("/") + ".html")).exists():
+        errors.append(f"_redirects sends {source} away, but it is still a page")
+
 for script in (ROOT / "assets").glob("*.js"):
     result = subprocess.run(["node", "--check", str(script)], capture_output=True, text=True)
     if result.returncode:
@@ -108,4 +138,4 @@ for script in (ROOT / "assets").glob("*.js"):
 
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"PASS: {len(pages)} pages; local links, assets, IDs, image text, sitemap, structured data, and JavaScript syntax.")
+print(f"PASS: {len(pages)} pages; local links, assets, IDs, image text, sitemap, Docs sidebar, redirects, structured data, and JavaScript syntax.")

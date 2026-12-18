@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,40 +40,43 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings" aria-current="page">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Reference<span aria-hidden="true">›</span><strong>Settings</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings" aria-current="page">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Settings</h1>
   <p class="lead">Every setting in Umbratic, what it does, and what it starts as. Open Settings with <code>⌘,</code> on a Mac or <code>Ctrl+,</code> on Windows. Each change is saved at once.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/settings.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#general">General</a><a href="#direct-messages">Direct Messages</a><a href="#connections">Connections</a><a href="#local-models">Local models</a><a href="#remote">Remote</a><a href="#keyboard">Keyboard</a><a href="#updates">Updates</a><a href="#about">About</a><a href="#set-outside-settings">Set outside Settings</a></nav>
-<h2 id="general">General</h2>
+<h2 id="general"><a class="anchor" href="#general">General</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Starts as</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Your name</strong></td><td>You</td><td>Shown on your messages and at the foot of the sidebar</td></tr><tr><td><strong>Theme</strong></td><td>System</td><td><strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong>. System follows your computer</td></tr><tr><td><strong>Send with Enter</strong></td><td>On</td><td>On: Enter sends and Shift+Enter starts a new line. Off: Enter starts a new line and ⌘Enter or Ctrl+Enter sends</td></tr><tr><td><strong>Dictate with Cohere Transcribe</strong></td><td>Off</td><td>Writes what you say with a speech model on this computer, in place of the system's dictation</td></tr><tr><td><strong>Keep computer awake</strong></td><td>Off</td><td>Keeps the computer and its screen on while Umbratic is open</td></tr><tr><td><strong>Also when lid is closed</strong></td><td>Off</td><td>On a Mac, with Keep computer awake on. Asks for administrator permission, and lets the Mac sleep again if Umbratic quits or the battery drops to 15%</td></tr><tr><td><strong>Launch at login</strong></td><td>Your system's setting</td><td>Starts Umbratic with your computer</td></tr><tr><td><strong>Browser access</strong></td><td>Off</td><td>Lets coding agents browse web pages with Playwright, with a switch for each CLI</td></tr><tr><td><strong>Browser</strong></td><td>Chrome, else Edge, else Chromium</td><td>The browser agents use, of those you have</td></tr><tr><td><strong>Queue messages while the team works</strong></td><td>Off</td><td>What you send during a run waits for its answer instead of steering it</td></tr><tr><td><strong>Local files to copy</strong></td><td>.env, .env.local, .env.development</td><td>Files copied into each new worktree, so a worker has what your project needs to run</td></tr></tbody></table></div>
-<h3 id="dictation">Dictation</h3>
+<h3 id="dictation"><a class="anchor" href="#dictation">Dictation</a></h3>
 <p>With <strong>Dictate with Cohere Transcribe</strong> on, Umbratic downloads a small speech model, about 450 MB, and the microphone in the message box writes with it. It runs on your computer, in 14 languages, and nothing you say leaves it.</p>
 <ul><li>Click the microphone and speak. Your words appear in gray as you say them</li><li>Click the microphone again or press Esc, and they stay as ordinary text</li><li>Dictation also ends when you type, click away, switch apps, or after 10 minutes</li></ul>
 <p>Turning the switch off deletes the model.</p>
-<h2 id="direct-messages">Direct Messages</h2>
+<h2 id="direct-messages"><a class="anchor" href="#direct-messages">Direct Messages</a></h2>
 <p>The models listed under <strong>Direct Messages</strong> in the sidebar. <strong>Add</strong> adds one, and the × beside a model removes it. It starts empty.</p>
-<h2 id="connections">Connections</h2>
+<h2 id="connections"><a class="anchor" href="#connections">Connections</a></h2>
 <p>The coding CLIs Umbratic can run, each with its own page for plugins, connectors, skills and sign-in. See <a href="/docs/agents">Your AI CLIs</a>.</p>
-<h2 id="local-models">Local models</h2>
+<h2 id="local-models"><a class="anchor" href="#local-models">Local models</a></h2>
 <p>Models that run on your computer. See <a href="/docs/local-models">Local models</a>.</p>
 <div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Starts as</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Internet access</strong></td><td>Off</td><td>On a Mac, lets agents on local models use the internet</td></tr></tbody></table></div>
-<h2 id="remote">Remote</h2>
+<h2 id="remote"><a class="anchor" href="#remote">Remote</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Starts as</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Remote control</strong></td><td>Off</td><td>Lets your iPhone reach this computer</td></tr></tbody></table></div>
-<p>With it on, choose <strong>Tailscale</strong> or a <strong>Relay address</strong>. See <a href="/docs/remote-control">Remote control</a>.</p>
-<h2 id="keyboard">Keyboard</h2>
+<p>With it on, choose how your iPhone reaches this computer: <strong>Tailscale</strong>, <strong>Cloudflare</strong>, or <strong>Your own server</strong>. See <a href="/docs/remote-control">Remote control</a>.</p>
+<h2 id="keyboard"><a class="anchor" href="#keyboard">Keyboard</a></h2>
 <p>Every shortcut, and a way to change each. See <a href="/docs/keyboard">Keyboard shortcuts</a>.</p>
-<h2 id="updates">Updates</h2>
+<h2 id="updates"><a class="anchor" href="#updates">Updates</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Starts as</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Check for updates automatically</strong></td><td>On</td><td>Umbratic looks for a new version of itself and of your CLIs when it opens, then every ten hours</td></tr></tbody></table></div>
-<h2 id="about">About</h2>
-<p>The version you have, and <strong>Data</strong>: the folder everything is kept in, with <strong>Open folder</strong>. See <a href="/docs/data">Data and privacy</a>.</p>
-<h2 id="set-outside-settings">Set outside Settings</h2>
+<h2 id="about"><a class="anchor" href="#about">About</a></h2>
+<p>The version you have, <strong>Data</strong>: the folder everything is kept in, with <strong>Open folder</strong>, and <strong>Logs</strong>, with <strong>Copy</strong> and <strong>Open folder</strong>. See <a href="/docs/data">Data and privacy</a>.</p>
+<h2 id="set-outside-settings"><a class="anchor" href="#set-outside-settings">Set outside Settings</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Where</th><th scope="col">Setting</th><th scope="col">Starts as</th></tr></thead><tbody><tr><td>The message box</td><td><strong>Access</strong></td><td>Auto</td></tr><tr><td>A new team</td><td>Lead, one worker and a reviewer</td><td>All on Auto</td></tr><tr><td>The Board</td><td><strong>Workers</strong></td><td>On</td></tr><tr><td>The Board</td><td>How far back <strong>Done</strong> goes</td><td>24 hours</td></tr></tbody></table></div>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/relay">Run your own relay</a><a class="doc-next" href="/docs/keyboard">Keyboard shortcuts</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/remote-server"><span>Your own server</span></a><a class="doc-next" href="/docs/data"><span>Data and privacy</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#general">General</a><a class="toc-3" href="#dictation">Dictation</a><a class="toc-2" href="#direct-messages">Direct Messages</a><a class="toc-2" href="#connections">Connections</a><a class="toc-2" href="#local-models">Local models</a><a class="toc-2" href="#remote">Remote</a><a class="toc-2" href="#keyboard">Keyboard</a><a class="toc-2" href="#updates">Updates</a><a class="toc-2" href="#about">About</a><a class="toc-2" href="#set-outside-settings">Set outside Settings</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -131,7 +134,7 @@ Models that run on your computer. See [Local models](/docs/local-models).
 | --- | --- | --- |
 | **Remote control** | Off | Lets your iPhone reach this computer |
 
-With it on, choose **Tailscale** or a **Relay address**. See [Remote control](/docs/remote-control).
+With it on, choose how your iPhone reaches this computer: **Tailscale**, **Cloudflare**, or **Your own server**. See [Remote control](/docs/remote-control).
 
 ## Keyboard
 
@@ -145,7 +148,7 @@ Every shortcut, and a way to change each. See [Keyboard shortcuts](/docs/keyboar
 
 ## About
 
-The version you have, and **Data**: the folder everything is kept in, with **Open folder**. See [Data and privacy](/docs/data).
+The version you have, **Data**: the folder everything is kept in, with **Open folder**, and **Logs**, with **Copy** and **Open folder**. See [Data and privacy](/docs/data).
 
 ## Set outside Settings
 

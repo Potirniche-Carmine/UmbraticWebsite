@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,31 +40,34 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board" aria-current="page">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Board and automations</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board" aria-current="page">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Board and automations</h1>
   <p class="lead">The Board shows every task across all your channels in one place, and automations run work on a schedule.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/board.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#the-board">The Board</a><a href="#automations">Automations</a><a href="#notifications">Notifications</a></nav>
-<h2 id="the-board">The Board</h2>
+<h2 id="the-board"><a class="anchor" href="#the-board">The Board</a></h2>
 <p>Open it from the top of the sidebar, or press <code>⌘⇧H</code> on a Mac or <code>Ctrl+Shift+H</code> on Windows.</p>
 <div class="table"><table><thead><tr><th scope="col">Column</th><th scope="col">What is in it</th></tr></thead><tbody><tr><td><strong>Needs you</strong></td><td>Tasks and chats waiting on you: a question from a lead, a permission to give, changes git could not apply</td></tr><tr><td><strong>Working</strong></td><td>Tasks at work, and tasks paused at a usage limit</td></tr><tr><td><strong>Scheduled</strong></td><td>Your automations and when each runs next</td></tr><tr><td><strong>Done</strong></td><td>What finished lately</td></tr></tbody></table></div>
 <p>Click a card to go to it.</p>
 <p>At the top right:</p>
 <ul><li><strong>Workers</strong> shows or hides the workers' tasks. It starts on. A task that needs you stays either way</li><li><strong>12 hours</strong>, <strong>24 hours</strong> and <strong>7 days</strong> choose how far back <strong>Done</strong> goes. It starts at <strong>24 hours</strong></li></ul>
-<h2 id="automations">Automations</h2>
+<h2 id="automations"><a class="anchor" href="#automations">Automations</a></h2>
 <p>An automation is work a lead does on a schedule. You make one by asking.</p>
 <ol><li>In a channel, tell the lead what and when, such as "every Friday at 9, write the weekly update"</li><li>The chat shows <strong>Scheduled</strong> with its name and time</li><li>It appears in the Board's <strong>Scheduled</strong> column</li></ol>
 <p>An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. One that comes due while Umbratic is closed runs once when you open it.</p>
 <p>On an automation's card, open <strong>⋯</strong> for:</p>
 <ul><li><strong>Run now</strong></li><li><strong>Pause</strong> and <strong>Resume</strong></li><li><strong>Edit…</strong> to change its title, what it does, and its schedule</li><li><strong>Delete…</strong></li></ul>
 <p>Removing a channel removes its automations.</p>
-<h2 id="notifications">Notifications</h2>
+<h2 id="notifications"><a class="anchor" href="#notifications">Notifications</a></h2>
 <p>Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the channel you are looking at.</p>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/direct-messages">Direct Messages</a><a class="doc-next" href="/docs/agents">Your AI CLIs</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/agents"><span>Your AI CLIs</span></a><a class="doc-next" href="/docs/local-models"><span>Local models</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#the-board">The Board</a><a class="toc-2" href="#automations">Automations</a><a class="toc-2" href="#notifications">Notifications</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>

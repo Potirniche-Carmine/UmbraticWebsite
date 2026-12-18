@@ -7,8 +7,8 @@ address with .md, which a person can copy and give to an AI. The page carries it
     python3 tools/build-docs.py --check   fails if a page is not what its Markdown makes
 
 Only Python's own library is used, so the Markdown it reads is a small part of the language: headings (#, ##, ###),
-paragraphs, lists (- and 1.) with indented lines continuing an item, tables, fenced code, `code`, **bold** and
-[links](address).
+paragraphs, lists (- and 1.) with indented lines continuing an item, tables, fenced code, notes (> lines), `code`,
+**bold** and [links](address).
 """
 
 from html import escape
@@ -20,22 +20,34 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = "https://umbratic.ai"
-# The pages, in the order the menu lists them: the file's name without .md, and its name in the menu.
-PAGES = [
-    ("index", "Overview"),
-    ("install", "Install"),
-    ("channels", "Channels and your team"),
-    ("direct-messages", "Direct Messages"),
-    ("board", "Board and automations"),
-    ("agents", "Your AI CLIs"),
-    ("local-models", "Local models"),
-    ("remote-control", "Remote control"),
-    ("relay", "Run your own relay"),
-    ("settings", "Settings"),
-    ("keyboard", "Keyboard shortcuts"),
-    ("data", "Data and privacy"),
+# The sidebar, in order: each section's name and its pages, as the file's name without .md and its name in the sidebar.
+# Previous and next follow this order too.
+SECTIONS = [
+    ("Getting started", [
+        ("index", "Introduction"),
+        ("install", "Install"),
+    ]),
+    ("Using Umbratic", [
+        ("channels", "Channels"),
+        ("direct-messages", "Direct messages"),
+        ("agents", "Your AI CLIs"),
+        ("board", "Board and automations"),
+        ("local-models", "Local models"),
+        ("keyboard", "Keyboard shortcuts"),
+    ]),
+    ("Remote control", [
+        ("remote-control", "Overview"),
+        ("remote-tailscale", "Tailscale"),
+        ("remote-cloudflare", "Cloudflare"),
+        ("remote-server", "Your own server"),
+    ]),
+    ("Reference", [
+        ("settings", "Settings"),
+        ("data", "Data and privacy"),
+    ]),
 ]
-
+PAGES = [page for _, pages in SECTIONS for page in pages]
+SECTION_OF = {name: section for section, pages in SECTIONS for name, _ in pages}
 
 def address(name):
     return "/docs/" if name == "index" else f"/docs/{name}"
@@ -75,7 +87,7 @@ def inline(text):
 
 
 def render(lines):
-    """The body's blocks as HTML, and the ## headings as (id, text) for the page's own contents."""
+    """The body's blocks as HTML, and the ## and ### headings as (level, id, text) for On this page."""
     html, headings, used = [], [], set()
     index = 0
 
@@ -93,22 +105,29 @@ def render(lines):
         if not line.strip():
             index += 1
         elif line.startswith("```"):
+            language = line[3:].strip()
             index += 1
             code = []
             while index < len(lines) and not lines[index].startswith("```"):
                 code.append(lines[index])
                 index += 1
             index += 1
-            html.append("<pre><code>" + escape("\n".join(code), quote=False) + "</code></pre>")
+            kind = f' data-language="{escape(language)}"' if language else ""
+            html.append(f"<pre{kind}><code>" + escape("\n".join(code), quote=False) + "</code></pre>")
+        elif line.startswith(">"):
+            note = []
+            while index < len(lines) and lines[index].startswith(">"):
+                note.append(lines[index][1:].strip())
+                index += 1
+            html.append(f'<div class="note"><p>{inline(" ".join(note))}</p></div>')
         elif match := re.match(r"(#{2,3}) (.+)", line):
             level, text = len(match.group(1)), match.group(2).strip()
             mark = slug(text)
             if mark in used:
                 raise SystemExit(f"Two headings would share the id {mark}")
             used.add(mark)
-            if level == 2:
-                headings.append((mark, plain(text)))
-            html.append(f'<h{level} id="{mark}">{inline(text)}</h{level}>')
+            headings.append((level, mark, plain(text)))
+            html.append(f'<h{level} id="{mark}"><a class="anchor" href="#{mark}">{inline(text)}</a></h{level}>')
             index += 1
         elif line.startswith("#"):
             raise SystemExit(f"Only the first line is a # heading; use ## or ###: {line}")
@@ -125,16 +144,18 @@ def render(lines):
         elif re.match(r"(\d+\.|-) ", line):
             ordered = line[0].isdigit()
             marker = r"\d+\. " if ordered else r"- "
+            start = int(line.split(".")[0]) if ordered else 1
             items = []
             while index < len(lines) and re.match(marker, lines[index]):
                 first = re.sub(f"^{marker}", "", lines[index])
                 index += 1
                 items.append(f"<li>{inline(item_lines(first))}</li>")
             tag = "ol" if ordered else "ul"
-            html.append(f"<{tag}>" + "".join(items) + f"</{tag}>")
+            begin = f' start="{start}"' if start != 1 else ""
+            html.append(f"<{tag}{begin}>" + "".join(items) + f"</{tag}>")
         else:
             text = []
-            while index < len(lines) and lines[index].strip() and not re.match(r"(#|\||```|\d+\. |- )", lines[index]):
+            while index < len(lines) and lines[index].strip() and not re.match(r"(#|\||```|>|\d+\. |- )", lines[index]):
                 text.append(lines[index].strip())
                 index += 1
             html.append(f"<p>{inline(' '.join(text))}</p>")
@@ -154,7 +175,7 @@ def read(name):
     while rest and not rest[0].strip():
         rest = rest[1:]
     lead = []
-    while rest and rest[0].strip() and not re.match(r"(#|\||```|\d+\. |- )", rest[0]):
+    while rest and rest[0].strip() and not re.match(r"(#|\||```|>|\d+\. |- )", rest[0]):
         lead.append(rest[0].strip())
         rest = rest[1:]
     if not lead:
@@ -167,17 +188,31 @@ def page(name, label):
     body, headings = render(rest)
     names = [each for each, _ in PAGES]
     at = names.index(name)
+
+    def entry(each, text):
+        current = ' aria-current="page"' if each == name else ""
+        return f'<a href="{address(each)}"{current}>{escape(text)}</a>'
+
     menu = "".join(
-        f'<a href="{address(each)}"{" aria-current=" + chr(34) + "page" + chr(34) if each == name else ""}>{escape(text)}</a>' for each, text in PAGES
+        f'<div class="docs-group"><p>{escape(section)}</p>' + "".join(entry(each, text) for each, text in pages) + "</div>"
+        for section, pages in SECTIONS
     )
     contents = ""
     if len(headings) > 1:
-        contents = '<nav class="doc-contents" aria-label="On this page">' + "".join(f'<a href="#{mark}">{escape(text)}</a>' for mark, text in headings) + "</nav>"
+        contents = (
+            '<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p>'
+            + "".join(f'<a class="toc-{level}" href="#{mark}">{escape(text)}</a>' for level, mark, text in headings)
+            + "</nav></aside>"
+        )
+
+    def neighbour(each, kind):
+        return f'<a class="doc-{kind}" href="{address(each)}"><span>{escape(plain(read(each)[1]))}</span></a>'
+
     turn = ""
     if at > 0:
-        turn += f'<a class="doc-previous" href="{address(names[at - 1])}">{escape(PAGES[at - 1][1])}</a>'
+        turn += neighbour(names[at - 1], "previous")
     if at + 1 < len(PAGES):
-        turn += f'<a class="doc-next" href="{address(names[at + 1])}">{escape(PAGES[at + 1][1])}</a>'
+        turn += neighbour(names[at + 1], "next")
     described = escape(plain(lead).rstrip("."))
     heading = escape(plain(title))
     full = f"{heading} | Umbratic Docs" if name != "index" else "Docs | Umbratic"
@@ -215,9 +250,9 @@ def page(name, label):
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/site.css?v={STYLE}">
   <script src="/assets/site.js?v={SCRIPT}" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -225,17 +260,20 @@ def page(name, label):
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs">{menu}</nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">{escape(SECTION_OF[name])}<span aria-hidden="true">›</span><strong>{escape(label)}</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs">{menu}</nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>{inline(title)}</h1>
   <p class="lead">{inline(lead)}</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="{markdown}">View as Markdown</a></div>
 </div>
-{contents}
 {body}
-<nav class="doc-turn" aria-label="More docs">{turn}</nav>
+<nav class="doc-turn" aria-label="Previous and next">{turn}</nav>
 </main>
+{contents}
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -276,10 +314,16 @@ def main():
                 stale.append(path)
         else:
             target.write_text(text, encoding="utf-8")
+    made = {f"{name}.html" for name, _ in PAGES}
+    for left in sorted(path for path in DOCS.glob("*.html") if path.name not in made):
+        if check:
+            stale.append(f"docs/{left.name} (no page makes it now)")
+        else:
+            left.unlink()
     listed = {f"{name}.md" for name, _ in PAGES}
     extra = sorted(path.name for path in DOCS.glob("*.md") if path.name not in listed)
     if extra:
-        raise SystemExit(f"docs/ has Markdown the menu does not list (tools/build-docs.py PAGES): {', '.join(extra)}")
+        raise SystemExit(f"docs/ has Markdown the menu does not list (tools/build-docs.py SECTIONS): {', '.join(extra)}")
     if stale:
         raise SystemExit("Run python3 tools/build-docs.py: these are not what their Markdown makes: " + ", ".join(stale))
     print(f"{'Checked' if check else 'Built'} {len(PAGES)} Docs pages and llms-full.txt.")
