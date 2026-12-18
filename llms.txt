@@ -2,7 +2,7 @@
 
 > Umbratic is a free, open-source (MIT) desktop app for Mac and Windows that runs Claude Code, Codex, Antigravity, Grok Build, and OpenCode as one team. You write to a lead in a channel, workers build in parallel, and another AI checks every result blind before it lands on your branch. Direct messages are a plain chat with one model.
 
-- Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no account, no cloud, and no telemetry
+- Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no telemetry and no account needed. Optional remote control from an iPhone uses an account and an end-to-end encrypted relay
 - Runs locally on macOS 14 or later (Apple silicon and Intel) and Windows 10 or later (x64 and ARM64)
 - Uses the plans you already have, alone or mixed on one team, and OpenCode runs the providers you set up in it
 - Each channel has a lead that plans and reports back, workers that build in parallel with a thread for each task, and a reviewer that checks each result without knowing who wrote it
