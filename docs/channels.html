@@ -55,7 +55,7 @@
 <ul><li>The first folder is where the team works and commits</li><li>You can add more folders later from the folder button in the channel's header. The team can read and write those too</li><li>A channel with no folder works in a folder of its own that Umbratic keeps</li></ul>
 <h2 id="the-team"><a class="anchor" href="#the-team">The team</a></h2>
 <p>Every channel has a team, listed in the <strong>Members</strong> panel on the right.</p>
-<div class="table"><table><thead><tr><th scope="col">Member</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Lead</strong></td><td>Reads everything you write. It answers, asks you a question, or splits the work into tasks</td></tr><tr><td><strong>Workers</strong></td><td>Do the tasks, in parallel. One to eight of them</td></tr><tr><td><strong>Reviewer</strong></td><td>Checks each finished task without knowing who wrote it, and passes it or sends it back</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Member</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Lead</strong></td><td>Reads everything you write. Can read, edit files, and run commands directly per <strong>Access</strong>, and spawns workers as background subagents for parallel work</td></tr><tr><td><strong>Workers</strong></td><td>Do the tasks, in parallel. One to eight of them</td></tr><tr><td><strong>Reviewer</strong></td><td>Checks each finished task without knowing who wrote it, and passes it or sends it back</td></tr></tbody></table></div>
 <p>A new team is one lead, one worker and a reviewer, all on <strong>Auto</strong>.</p>
 <ul><li>Click the ⇄ on a member's picture to choose its model, or leave it on <strong>Auto</strong></li><li><strong>Add a worker</strong> and <strong>Remove a worker</strong> change how many work at once</li><li>The reviewer can be turned off from its picker</li><li>Each channel keeps its own team</li></ul>
 <p>Press <code>⌘⇧T</code> on a Mac or <code>Ctrl+Shift+T</code> on Windows to show or hide the panel.</p>
@@ -81,7 +81,7 @@
 <h2 id="skills"><a class="anchor" href="#skills">Skills</a></h2>
 <p>A skill is a set of instructions any CLI can read. Ask the lead to save how something is done, and it writes a skill; the chat shows <strong>Saved skill</strong> with its name. Add one to a message from the <strong>+</strong> menu in the message box, or with <code>@</code>.</p>
 <h2 id="the-message-box"><a class="anchor" href="#the-message-box">The message box</a></h2>
-<ul><li><strong>+</strong> adds <strong>Files</strong>, a <strong>Folder</strong>, a <strong>Goal</strong> or <strong>Skills</strong></li><li><code>@</code> mentions a file, a subagent, a skill or a connector</li><li>The microphone dictates</li><li>While the team works, what you send steers the run. To have it wait for the answer instead, turn on <strong>Queue messages while the team works</strong> in <strong>Settings › General</strong></li><li>A waiting message shows in a bar above the box with <strong>Send now</strong>, <strong>Edit</strong> and <strong>Remove</strong></li></ul>
+<ul><li><strong>+</strong> adds <strong>Files</strong>, a <strong>Folder</strong>, a <strong>Goal</strong> or <strong>Skills</strong></li><li><code>@</code> mentions a file, a subagent, a skill or a connector</li><li>The microphone dictates. The dropdown beside it switches between <strong>Cohere Transcribe</strong> and <strong>System dictation</strong>, or chooses a microphone</li><li>While the team works, what you send steers the run. To have it wait for the answer instead, turn on <strong>Queue messages while the team works</strong> in <strong>Settings › General</strong></li><li>A waiting message shows in a bar above the box with <strong>Send now</strong>, <strong>Edit</strong> and <strong>Remove</strong></li></ul>
 <h2 id="rename-clear-remove"><a class="anchor" href="#rename-clear-remove">Rename, clear, remove</a></h2>
 <p>Open a channel's <strong>⋯</strong> menu in the sidebar:</p>
 <ul><li><strong>Rename…</strong></li><li><strong>Mark as read</strong></li><li><strong>Clear history…</strong> empties the channel: its team stops, and its messages and tasks are deleted, with any changes not applied yet. Its folders, team, Notes and automations stay. It cannot be undone</li><li><strong>Remove…</strong> deletes the channel and its automations</li></ul>
@@ -114,7 +114,7 @@ Every channel has a team, listed in the **Members** panel on the right.
 
 | Member | What it does |
 | --- | --- |
-| **Lead** | Reads everything you write. It answers, asks you a question, or splits the work into tasks |
+| **Lead** | Reads everything you write. Can read, edit files, and run commands directly per **Access**, and spawns workers as background subagents for parallel work |
 | **Workers** | Do the tasks, in parallel. One to eight of them |
 | **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
 
@@ -186,7 +186,7 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 
 - **+** adds **Files**, a **Folder**, a **Goal** or **Skills**
 - `@` mentions a file, a subagent, a skill or a connector
-- The microphone dictates
+- The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
 - While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
 - A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
 

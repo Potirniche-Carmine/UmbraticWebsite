@@ -22,9 +22,11 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 
 With **Dictate with Cohere Transcribe** on, Umbratic downloads a small speech model, about 450 MB, and the microphone in the message box writes with it. It runs on your computer, in 14 languages, and nothing you say leaves it.
 
-- Click the microphone and speak. Your words appear in gray as you say them
+- Click the microphone and speak. It shows **Loading dictation…** while the model starts, then your words appear in gray as you say them
 - Click the microphone again or press Esc, and they stay as ordinary text
+- Use the dropdown beside the microphone to switch between **Cohere Transcribe** and **System dictation**, or choose a microphone
 - Dictation also ends when you type, click away, switch apps, or after 10 minutes
+- The model unloads after 3 minutes of idle time to free memory
 
 Turning the switch off deletes the model.
 

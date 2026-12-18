@@ -54,7 +54,7 @@
 <div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Starts as</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Your name</strong></td><td>You</td><td>Shown on your messages and at the foot of the sidebar</td></tr><tr><td><strong>Theme</strong></td><td>System</td><td><strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong>. System follows your computer</td></tr><tr><td><strong>Send with Enter</strong></td><td>On</td><td>On: Enter sends and Shift+Enter starts a new line. Off: Enter starts a new line and ⌘Enter or Ctrl+Enter sends</td></tr><tr><td><strong>Dictate with Cohere Transcribe</strong></td><td>Off</td><td>Writes what you say with a speech model on this computer, in place of the system's dictation</td></tr><tr><td><strong>Keep computer awake</strong></td><td>Off</td><td>Keeps the computer and its screen on while Umbratic is open</td></tr><tr><td><strong>Also when lid is closed</strong></td><td>Off</td><td>On a Mac, with Keep computer awake on. Asks for administrator permission, and lets the Mac sleep again if Umbratic quits or the battery drops to 15%</td></tr><tr><td><strong>Launch at login</strong></td><td>Your system's setting</td><td>Starts Umbratic with your computer</td></tr><tr><td><strong>Browser access</strong></td><td>Off</td><td>Lets coding agents browse web pages with Playwright, with a switch for each CLI</td></tr><tr><td><strong>Browser</strong></td><td>Chrome, else Edge, else Chromium</td><td>The browser agents use, of those you have</td></tr><tr><td><strong>Queue messages while the team works</strong></td><td>Off</td><td>What you send during a run waits for its answer instead of steering it</td></tr><tr><td><strong>Local files to copy</strong></td><td>.env, .env.local, .env.development</td><td>Files copied into each new worktree, so a worker has what your project needs to run</td></tr></tbody></table></div>
 <h3 id="dictation"><a class="anchor" href="#dictation">Dictation</a></h3>
 <p>With <strong>Dictate with Cohere Transcribe</strong> on, Umbratic downloads a small speech model, about 450 MB, and the microphone in the message box writes with it. It runs on your computer, in 14 languages, and nothing you say leaves it.</p>
-<ul><li>Click the microphone and speak. Your words appear in gray as you say them</li><li>Click the microphone again or press Esc, and they stay as ordinary text</li><li>Dictation also ends when you type, click away, switch apps, or after 10 minutes</li></ul>
+<ul><li>Click the microphone and speak. It shows <strong>Loading dictation…</strong> while the model starts, then your words appear in gray as you say them</li><li>Click the microphone again or press Esc, and they stay as ordinary text</li><li>Use the dropdown beside the microphone to switch between <strong>Cohere Transcribe</strong> and <strong>System dictation</strong>, or choose a microphone</li><li>Dictation also ends when you type, click away, switch apps, or after 10 minutes</li><li>The model unloads after 3 minutes of idle time to free memory</li></ul>
 <p>Turning the switch off deletes the model.</p>
 <h2 id="direct-messages"><a class="anchor" href="#direct-messages">Direct Messages</a></h2>
 <p>The models listed under <strong>Direct Messages</strong> in the sidebar. <strong>Add</strong> adds one, and the × beside a model removes it. It starts empty.</p>
@@ -106,9 +106,11 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 
 With **Dictate with Cohere Transcribe** on, Umbratic downloads a small speech model, about 450 MB, and the microphone in the message box writes with it. It runs on your computer, in 14 languages, and nothing you say leaves it.
 
-- Click the microphone and speak. Your words appear in gray as you say them
+- Click the microphone and speak. It shows **Loading dictation…** while the model starts, then your words appear in gray as you say them
 - Click the microphone again or press Esc, and they stay as ordinary text
+- Use the dropdown beside the microphone to switch between **Cohere Transcribe** and **System dictation**, or choose a microphone
 - Dictation also ends when you type, click away, switch apps, or after 10 minutes
+- The model unloads after 3 minutes of idle time to free memory
 
 Turning the switch off deletes the model.
 

@@ -19,7 +19,7 @@ Every channel has a team, listed in the **Members** panel on the right.
 
 | Member | What it does |
 | --- | --- |
-| **Lead** | Reads everything you write. It answers, asks you a question, or splits the work into tasks |
+| **Lead** | Reads everything you write. Can read, edit files, and run commands directly per **Access**, and spawns workers as background subagents for parallel work |
 | **Workers** | Do the tasks, in parallel. One to eight of them |
 | **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
 
@@ -91,7 +91,7 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 
 - **+** adds **Files**, a **Folder**, a **Goal** or **Skills**
 - `@` mentions a file, a subagent, a skill or a connector
-- The microphone dictates
+- The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
 - While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
 - A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
 

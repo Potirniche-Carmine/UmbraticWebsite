@@ -7,7 +7,7 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 ## What you can do from your iPhone
 
 - Read your channels and direct messages
-- Send messages and start new chats
+- Send messages, dictate with the microphone, and start new chats
 - Answer what your agents ask, such as allowing a command
 - See the Board and what each task changed
 - Stop a task

@@ -153,7 +153,7 @@ Every channel has a team, listed in the **Members** panel on the right.
 
 | Member | What it does |
 | --- | --- |
-| **Lead** | Reads everything you write. It answers, asks you a question, or splits the work into tasks |
+| **Lead** | Reads everything you write. Can read, edit files, and run commands directly per **Access**, and spawns workers as background subagents for parallel work |
 | **Workers** | Do the tasks, in parallel. One to eight of them |
 | **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
 
@@ -225,7 +225,7 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 
 - **+** adds **Files**, a **Folder**, a **Goal** or **Skills**
 - `@` mentions a file, a subagent, a skill or a connector
-- The microphone dictates
+- The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
 - While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
 - A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
 
@@ -409,13 +409,15 @@ Run a model on your own computer. Nothing you write to it leaves the computer, a
 | **Qwen4 35B A3B Uncensored** | About 24 GB |
 | **Qwen3.6 27B** | About 36 GB |
 
+On Windows PCs with a supported NVIDIA or AMD graphics card, **Strata** offers **Qwen4 35B A3B** in three packs: **Compact** (12 GB), **Balanced** (22 GB), and **Ultra** (30 GB). Each pack is marked **Recommended** for its card size and starts, more slowly, on a 6 GB card.
+
 Each model carries a mark for your computer:
 
 - **Recommended**: it runs well here
 - **Not recommended**: it may run slowly, or not load at all
 - **Too large**: it needs more memory than this computer has, and cannot be downloaded
 
-**Import…** adds a model file of your own in GGUF format.
+**Import…** adds a model file of your own in GGUF format (available with **Splash** and **llama.cpp**).
 
 ## Use it
 
@@ -424,6 +426,7 @@ Pick the model for a team member or a direct message, like any other model. It l
 - A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message
 - **Unload** frees the memory at once
 - One model is in memory at a time
+- Worker and subagent headers show live **tok/s** generation speed while running
 
 ## Model settings
 
@@ -431,7 +434,7 @@ Click a model's settings for:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Context length** | 64K | How much the model can keep in mind. More needs more memory |
+| **Context length** | 128K when it fits cleanly, else 64K | How much the model can keep in mind. More needs more memory |
 | **KV cache** | 8-bit | How finely that memory is stored. Fewer bits need less memory |
 | **Allow subagents** | On | Lets the model hand work to subagents in direct messages |
 
@@ -439,7 +442,7 @@ The dialog shows how much memory the model needs as you change them. Changes app
 
 ## The engine
 
-Models run on **Splash** on a Mac and **llama.cpp** on Windows. Its row shows the version, with **Check for updates**.
+Models run on **Splash** on a Mac, **Strata** on Windows PCs with a supported NVIDIA or AMD graphics card, and **llama.cpp** on other Windows PCs and Windows on Arm. The engine row shows the version with **Check for updates** and one-click updates.
 
 ## Internet access
 
@@ -513,7 +516,7 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 ## What you can do from your iPhone
 
 - Read your channels and direct messages
-- Send messages and start new chats
+- Send messages, dictate with the microphone, and start new chats
 - Answer what your agents ask, such as allowing a command
 - See the Board and what each task changed
 - Stop a task
@@ -885,9 +888,11 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 
 With **Dictate with Cohere Transcribe** on, Umbratic downloads a small speech model, about 450 MB, and the microphone in the message box writes with it. It runs on your computer, in 14 languages, and nothing you say leaves it.
 
-- Click the microphone and speak. Your words appear in gray as you say them
+- Click the microphone and speak. It shows **Loading dictation…** while the model starts, then your words appear in gray as you say them
 - Click the microphone again or press Esc, and they stay as ordinary text
+- Use the dropdown beside the microphone to switch between **Cohere Transcribe** and **System dictation**, or choose a microphone
 - Dictation also ends when you type, click away, switch apps, or after 10 minutes
+- The model unloads after 3 minutes of idle time to free memory
 
 Turning the switch off deletes the model.
 

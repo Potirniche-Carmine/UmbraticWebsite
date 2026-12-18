@@ -55,18 +55,19 @@
 <h2 id="download-a-model"><a class="anchor" href="#download-a-model">Download a model</a></h2>
 <ol><li>Open <strong>Settings › Local models</strong></li><li>Click <strong>Download</strong> beside a model, and confirm</li></ol>
 <div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Memory it needs</th></tr></thead><tbody><tr><td><strong>Qwen4 35B A3B</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen4 35B A3B Uncensored</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen3.6 27B</strong></td><td>About 36 GB</td></tr></tbody></table></div>
+<p>On Windows PCs with a supported NVIDIA or AMD graphics card, <strong>Strata</strong> offers <strong>Qwen4 35B A3B</strong> in three packs: <strong>Compact</strong> (12 GB), <strong>Balanced</strong> (22 GB), and <strong>Ultra</strong> (30 GB). Each pack is marked <strong>Recommended</strong> for its card size and starts, more slowly, on a 6 GB card.</p>
 <p>Each model carries a mark for your computer:</p>
 <ul><li><strong>Recommended</strong>: it runs well here</li><li><strong>Not recommended</strong>: it may run slowly, or not load at all</li><li><strong>Too large</strong>: it needs more memory than this computer has, and cannot be downloaded</li></ul>
-<p><strong>Import…</strong> adds a model file of your own in GGUF format.</p>
+<p><strong>Import…</strong> adds a model file of your own in GGUF format (available with <strong>Splash</strong> and <strong>llama.cpp</strong>).</p>
 <h2 id="use-it"><a class="anchor" href="#use-it">Use it</a></h2>
 <p>Pick the model for a team member or a direct message, like any other model. It loads at the first message, and its name shows with a green dot while it is in memory.</p>
-<ul><li>A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message</li><li><strong>Unload</strong> frees the memory at once</li><li>One model is in memory at a time</li></ul>
+<ul><li>A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message</li><li><strong>Unload</strong> frees the memory at once</li><li>One model is in memory at a time</li><li>Worker and subagent headers show live <strong>tok/s</strong> generation speed while running</li></ul>
 <h2 id="model-settings"><a class="anchor" href="#model-settings">Model settings</a></h2>
 <p>Click a model's settings for:</p>
-<div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Context length</strong></td><td>64K</td><td>How much the model can keep in mind. More needs more memory</td></tr><tr><td><strong>KV cache</strong></td><td>8-bit</td><td>How finely that memory is stored. Fewer bits need less memory</td></tr><tr><td><strong>Allow subagents</strong></td><td>On</td><td>Lets the model hand work to subagents in direct messages</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Context length</strong></td><td>128K when it fits cleanly, else 64K</td><td>How much the model can keep in mind. More needs more memory</td></tr><tr><td><strong>KV cache</strong></td><td>8-bit</td><td>How finely that memory is stored. Fewer bits need less memory</td></tr><tr><td><strong>Allow subagents</strong></td><td>On</td><td>Lets the model hand work to subagents in direct messages</td></tr></tbody></table></div>
 <p>The dialog shows how much memory the model needs as you change them. Changes apply the next time the model starts.</p>
 <h2 id="the-engine"><a class="anchor" href="#the-engine">The engine</a></h2>
-<p>Models run on <strong>Splash</strong> on a Mac and <strong>llama.cpp</strong> on Windows. Its row shows the version, with <strong>Check for updates</strong>.</p>
+<p>Models run on <strong>Splash</strong> on a Mac, <strong>Strata</strong> on Windows PCs with a supported NVIDIA or AMD graphics card, and <strong>llama.cpp</strong> on other Windows PCs and Windows on Arm. The engine row shows the version with <strong>Check for updates</strong> and one-click updates.</p>
 <h2 id="internet-access"><a class="anchor" href="#internet-access">Internet access</a></h2>
 <p>On a Mac, agents on a local model reach only their model and Umbratic's own tools. To let them use the internet, turn on <strong>Internet access</strong> in <strong>Settings › Local models</strong>. It starts off.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/board"><span>Board and automations</span></a><a class="doc-next" href="/docs/keyboard"><span>Keyboard shortcuts</span></a></nav>
@@ -98,13 +99,15 @@ Run a model on your own computer. Nothing you write to it leaves the computer, a
 | **Qwen4 35B A3B Uncensored** | About 24 GB |
 | **Qwen3.6 27B** | About 36 GB |
 
+On Windows PCs with a supported NVIDIA or AMD graphics card, **Strata** offers **Qwen4 35B A3B** in three packs: **Compact** (12 GB), **Balanced** (22 GB), and **Ultra** (30 GB). Each pack is marked **Recommended** for its card size and starts, more slowly, on a 6 GB card.
+
 Each model carries a mark for your computer:
 
 - **Recommended**: it runs well here
 - **Not recommended**: it may run slowly, or not load at all
 - **Too large**: it needs more memory than this computer has, and cannot be downloaded
 
-**Import…** adds a model file of your own in GGUF format.
+**Import…** adds a model file of your own in GGUF format (available with **Splash** and **llama.cpp**).
 
 ## Use it
 
@@ -113,6 +116,7 @@ Pick the model for a team member or a direct message, like any other model. It l
 - A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message
 - **Unload** frees the memory at once
 - One model is in memory at a time
+- Worker and subagent headers show live **tok/s** generation speed while running
 
 ## Model settings
 
@@ -120,7 +124,7 @@ Click a model's settings for:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Context length** | 64K | How much the model can keep in mind. More needs more memory |
+| **Context length** | 128K when it fits cleanly, else 64K | How much the model can keep in mind. More needs more memory |
 | **KV cache** | 8-bit | How finely that memory is stored. Fewer bits need less memory |
 | **Allow subagents** | On | Lets the model hand work to subagents in direct messages |
 
@@ -128,7 +132,7 @@ The dialog shows how much memory the model needs as you change them. Changes app
 
 ## The engine
 
-Models run on **Splash** on a Mac and **llama.cpp** on Windows. Its row shows the version, with **Check for updates**.
+Models run on **Splash** on a Mac, **Strata** on Windows PCs with a supported NVIDIA or AMD graphics card, and **llama.cpp** on other Windows PCs and Windows on Arm. The engine row shows the version with **Check for updates** and one-click updates.
 
 ## Internet access
 

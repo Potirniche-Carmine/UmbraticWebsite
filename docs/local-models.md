@@ -19,13 +19,15 @@ Run a model on your own computer. Nothing you write to it leaves the computer, a
 | **Qwen4 35B A3B Uncensored** | About 24 GB |
 | **Qwen3.6 27B** | About 36 GB |
 
+On Windows PCs with a supported NVIDIA or AMD graphics card, **Strata** offers **Qwen4 35B A3B** in three packs: **Compact** (12 GB), **Balanced** (22 GB), and **Ultra** (30 GB). Each pack is marked **Recommended** for its card size and starts, more slowly, on a 6 GB card.
+
 Each model carries a mark for your computer:
 
 - **Recommended**: it runs well here
 - **Not recommended**: it may run slowly, or not load at all
 - **Too large**: it needs more memory than this computer has, and cannot be downloaded
 
-**Import…** adds a model file of your own in GGUF format.
+**Import…** adds a model file of your own in GGUF format (available with **Splash** and **llama.cpp**).
 
 ## Use it
 
@@ -34,6 +36,7 @@ Pick the model for a team member or a direct message, like any other model. It l
 - A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message
 - **Unload** frees the memory at once
 - One model is in memory at a time
+- Worker and subagent headers show live **tok/s** generation speed while running
 
 ## Model settings
 
@@ -41,7 +44,7 @@ Click a model's settings for:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Context length** | 64K | How much the model can keep in mind. More needs more memory |
+| **Context length** | 128K when it fits cleanly, else 64K | How much the model can keep in mind. More needs more memory |
 | **KV cache** | 8-bit | How finely that memory is stored. Fewer bits need less memory |
 | **Allow subagents** | On | Lets the model hand work to subagents in direct messages |
 
@@ -49,7 +52,7 @@ The dialog shows how much memory the model needs as you change them. Changes app
 
 ## The engine
 
-Models run on **Splash** on a Mac and **llama.cpp** on Windows. Its row shows the version, with **Check for updates**.
+Models run on **Splash** on a Mac, **Strata** on Windows PCs with a supported NVIDIA or AMD graphics card, and **llama.cpp** on other Windows PCs and Windows on Arm. The engine row shows the version with **Check for updates** and one-click updates.
 
 ## Internet access
 
