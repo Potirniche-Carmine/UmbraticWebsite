@@ -28,7 +28,7 @@ EVERY_PAGE = every_page()
 
 
 class Pages(SimpleHTTPRequestHandler):
-    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".json": "application/speculationrules+json"}
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".json": "application/speculationrules+json", ".md": "text/markdown; charset=utf-8"}
 
     def translate_path(self, path):
         file = Path(super().translate_path(path))

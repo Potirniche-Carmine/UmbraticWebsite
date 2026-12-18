@@ -1,4 +1,4 @@
-"""Check local page links, assets, duplicate IDs, the sitemap, structured data, and JavaScript syntax."""
+"""Check local page links, assets, duplicate IDs, the sitemap, structured data, JavaScript syntax, and that the Docs are what their Markdown makes."""
 
 from html.parser import HTMLParser
 import json
@@ -53,20 +53,31 @@ class Page(HTMLParser):
             self.data = None
 
 
-pages = {path: Page(path) for path in ROOT.glob("*.html")}
 errors = []
+# The Docs pages are built from docs/*.md (tools/build-docs.py): each must be what its Markdown makes now.
+docs = subprocess.run(["python3", str(ROOT / "tools" / "build-docs.py"), "--check"], capture_output=True, text=True)
+if docs.returncode:
+    errors.append((docs.stderr or docs.stdout).strip())
+pages = {path: Page(path) for path in [*ROOT.glob("*.html"), *(ROOT / "docs").glob("*.html")]}
+
+
+def address_of(path):
+    """The address a page is served at."""
+    name = "" if path.stem == "index" else path.stem
+    return "https://umbratic.ai/" + (f"docs/{name}" if path.parent.name == "docs" else name)
+
 
 # Every page but 404.html names its own address, and the sitemap lists exactly those.
 canonicals = {page.canonical for path, page in pages.items() if path.name != "404.html"}
 for path, page in pages.items():
-    address = "https://umbratic.ai/" + ("" if path.stem == "index" else path.stem)
+    address = address_of(path)
     if path.name != "404.html" and page.canonical != address:
         page.errors.append(f"Canonical should be {address}")
 listed = set(re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
 if listed != canonicals:
     errors.append(f"sitemap.xml and the pages differ: {sorted(listed ^ canonicals)}")
 redirects = {line.split()[0] for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines() if line.strip()}
-errors.extend(f"_redirects sends {path.name} away" for path in pages if redirects & {f"/{path.stem}", f"/{path.name}"})
+errors.extend(f"_redirects sends {path.name} away" for path in pages if path.parent == ROOT and redirects & {f"/{path.stem}", f"/{path.name}"})
 for path, page in pages.items():
     if page.headings != 1:
         page.errors.append(f"Expected one h1; found {page.headings}")
@@ -88,7 +99,7 @@ for path, page in pages.items():
             page.errors.append(f"Missing local target: {reference}")
         elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
             page.errors.append(f"Missing anchor: {reference}")
-    errors.extend(f"{path.name}: {error}" for error in page.errors)
+    errors.extend(f"{path.relative_to(ROOT)}: {error}" for error in page.errors)
 
 for script in (ROOT / "assets").glob("*.js"):
     result = subprocess.run(["node", "--check", str(script)], capture_output=True, text=True)

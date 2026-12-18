@@ -1,0 +1,834 @@
+# Umbratic Docs
+
+Every page of https://umbratic.ai/docs/ as Markdown, one after another.
+
+<!-- https://umbratic.ai/docs/ -->
+
+# Umbratic Docs
+
+Umbratic is a free, open-source desktop app that runs your coding agents as one team. These pages cover everything it does.
+
+You write to a lead in a channel. The lead hands the work to workers, a reviewer checks each result, and the changes land in your folder. Every agent is a coding CLI you already have: Claude Code, Codex, Antigravity, Grok Build, or OpenCode, on the plans you already pay for.
+
+## What you can do
+
+- **Run a team in a channel.** One lead, up to eight workers building in parallel, and a reviewer that checks every result. See [Channels and your team](/docs/channels)
+- **Chat with one model.** A plain chat, as in the model's own app. See [Direct Messages](/docs/direct-messages)
+- **See everything at once.** The Board shows every task across channels, and automations run work on a schedule. See [Board and automations](/docs/board)
+- **Mix your subscriptions.** Auto seats each member where your usage limits have the most room. See [Your AI CLIs](/docs/agents)
+- **Run models on your own computer.** See [Local models](/docs/local-models)
+- **Steer it from your iPhone.** See [Remote control](/docs/remote-control)
+
+## Start here
+
+1. [Install Umbratic](/docs/install) and connect at least one CLI
+2. Make a channel and tie it to a project folder
+3. Tell the lead what you want
+
+## Reference
+
+- [Settings](/docs/settings): every setting and its default
+- [Keyboard shortcuts](/docs/keyboard)
+- [Data and privacy](/docs/data): where your work is kept and what Umbratic connects to
+
+## These pages as Markdown
+
+Every page has **Copy as Markdown** at the top, and is also served as plain Markdown at its own address with `.md` added, such as `/docs/channels.md`. All of the Docs in one file are at [/llms-full.txt](/llms-full.txt). Give either to an AI to ask it about Umbratic.
+
+## Open source
+
+Umbratic is MIT-licensed. The source, releases and issue tracker are on [GitHub](https://github.com/Potirniche-Carmine/Umbratic).
+
+<!-- https://umbratic.ai/docs/install -->
+
+# Install
+
+Download Umbratic, connect at least one coding CLI, and make your first channel.
+
+## What you need
+
+- A Mac with macOS 14 or later, Apple silicon or Intel, or a PC with Windows 10 or later, x64 or ARM64
+- At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode
+
+Umbratic itself has no account and costs nothing.
+
+## Download
+
+1. Get the installer for your computer from the [Download page](/download)
+2. Open it and install Umbratic
+3. Open Umbratic
+
+## Connect a CLI
+
+Umbratic finds the CLIs you already have. On the first start it shows **Connect at least one**.
+
+1. Beside a CLI, click **Install** if it is not installed. Umbratic uses the CLI's own official installer
+2. Click **Sign in** and finish in your browser
+3. When it shows **Connected**, click **Continue**
+
+You can add more later in **Settings › Connections**. A team can mix them.
+
+To install or sign in by hand, these are each CLI's own commands.
+
+Claude Code:
+
+```
+curl -fsSL https://claude.ai/install.sh | bash
+claude auth login
+```
+
+Codex:
+
+```
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex login
+```
+
+Antigravity (run `agy` once to sign in):
+
+```
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+agy
+```
+
+Grok Build:
+
+```
+curl -fsSL https://x.ai/cli/install.sh | bash
+grok login
+```
+
+OpenCode:
+
+```
+curl -fsSL https://opencode.ai/v2/install | bash
+opencode auth login
+```
+
+## Your first channel
+
+1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
+2. Give the channel a name
+3. Click **Add folder…** and choose your project folder
+4. Click **Create**
+5. Write what you want in the message box and send it
+
+The lead answers, asks you a question, or starts tasks. More in [Channels and your team](/docs/channels).
+
+## Updates
+
+Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, **Update available** shows in the title bar.
+
+1. Open **Settings › Updates**
+2. Click **Update**, then **Restart to update**
+
+Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
+
+## It keeps running
+
+Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
+
+To quit, choose **Quit Umbratic** from that icon. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
+
+<!-- https://umbratic.ai/docs/channels -->
+
+# Channels and your team
+
+A channel is a room for one piece of work. You write to its lead, and its team does the work in your project folder.
+
+## Make a channel
+
+1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
+2. Give it a name
+3. Click **Add folder…** to tie it to a project folder
+4. Click **Create**
+
+- The first folder is where the team works and commits
+- You can add more folders later from the folder button in the channel's header. The team can read and write those too
+- A channel with no folder works in a folder of its own that Umbratic keeps
+
+## The team
+
+Every channel has a team, listed in the **Members** panel on the right.
+
+| Member | What it does |
+| --- | --- |
+| **Lead** | Reads everything you write. It answers, asks you a question, or splits the work into tasks |
+| **Workers** | Do the tasks, in parallel. One to eight of them |
+| **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
+
+A new team is one lead, one worker and a reviewer, all on **Auto**.
+
+- Click the ⇄ on a member's picture to choose its model, or leave it on **Auto**
+- **Add a worker** and **Remove a worker** change how many work at once
+- The reviewer can be turned off from its picker
+- Each channel keeps its own team
+
+Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows to show or hide the panel.
+
+## Auto
+
+A member on **Auto** runs on its CLI's own default model, and Umbratic chooses the CLI:
+
+- The lead takes the first CLI with room in your usage limits
+- Workers are spread over the CLIs with the most room
+- The reviewer is put on a different CLI than the workers, so one AI's work is checked by another
+
+When a CLI reaches its limit partway through a task, the work moves to another CLI, with a line such as "Moved to Codex: Claude Code is at its limit until 3:40 PM". If none has room, the work pauses and goes on by itself when the limit resets.
+
+Auto never seats OpenCode. Pick it by hand for a member if you want it.
+
+## Tasks
+
+When the lead starts a task, it appears as a row under the lead's message, with the worker, its model, and where the task stands: **Working**, **Waiting**, **Done**, **Failed** or **Stopped**.
+
+- Click a task to open its thread, follow the worker, or reply to it. You never have to
+- The thread shows the reviewer's verdict: **Passed** or **Sent back**
+- **Stop** in a thread stops that task. `⌘.` on a Mac or `Ctrl+.` on Windows stops the whole team
+- A yellow dot on a channel in the sidebar means something there waits on you
+
+When the last task is back, the lead answers what you asked, from everything its workers found.
+
+## Changes land by themselves
+
+Workers that write work in their own git worktrees, so they never trip over each other or your open files. Once the reviewer passes a task, its changes are applied to your folder's branch as one commit, with a line like:
+
+```
+Changed 4 files · +120 −8 · View · Undo · Push · Open PR
+```
+
+- **View** shows what changed
+- **Undo** takes the commit back
+- **Push** and **Open PR** appear when your folder has a remote
+
+## Access: what agents may do
+
+The **Access** control at the foot of the message box sets what your agents may do without asking. It applies to the whole team and to every direct message.
+
+| Access | What it means |
+| --- | --- |
+| **Read** | Agents only read. No edits and no commands |
+| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Allow** and **Don't allow**. This is the default |
+| **Full** | Agents ask nothing |
+
+## Notes
+
+**Notes**, in the channel's header, hold what the team should keep in mind there. The lead keeps them current, and you can edit them. They are written in Markdown and saved when you click away or press `⌘S` or `Ctrl+S`.
+
+In a long chat, the lead starts afresh from the Notes, so the channel never runs out of memory of what matters.
+
+## Skills
+
+A skill is a set of instructions any CLI can read. Ask the lead to save how something is done, and it writes a skill; the chat shows **Saved skill** with its name. Add one to a message from the **+** menu in the message box, or with `@`.
+
+## The message box
+
+- **+** adds **Files**, a **Folder**, a **Goal** or **Skills**
+- `@` mentions a file, a subagent, a skill or a connector
+- The microphone dictates
+- While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
+- A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
+
+## Rename, clear, remove
+
+Open a channel's **⋯** menu in the sidebar:
+
+- **Rename…**
+- **Mark as read**
+- **Clear history…** empties the channel: its team stops, and its messages and tasks are deleted, with any changes not applied yet. Its folders, team, Notes and automations stay. It cannot be undone
+- **Remove…** deletes the channel and its automations
+
+<!-- https://umbratic.ai/docs/direct-messages -->
+
+# Direct Messages
+
+A direct message is a plain chat with one model, as in the model's own app, with your folder and tools at hand.
+
+## Start a chat
+
+1. Click a model under **Direct Messages** in the sidebar
+2. Before the first message, choose what it works with in the header
+3. Write and send
+
+To choose which models are listed, click the gear beside **Direct Messages**, or open **Settings › Direct Messages** and click **Add**.
+
+## The header
+
+| Control | What it does |
+| --- | --- |
+| The model's picture | Changes the model |
+| **Add folder** | The folder the chat works in. Without one, it has no folder |
+| **Worktree** | Has the chat work in a git worktree of its own, apart from your open files. Set before the first message |
+| Effort | How hard the model thinks, where the model offers a choice |
+| **Fast** | The CLI's fast mode, where it has one |
+| The context ring | How full the chat's memory is. Click it for **Compact** and **New session** |
+
+## Past chats
+
+The panel on the right, **Chats**, lists your earlier chats with that model, grouped by folder.
+
+- **New chat** starts another
+- A chat's menu has **Rename…**, **Archive** and **Delete…**
+- A folder's menu has **Archive all** and **Delete all…**
+
+In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.
+
+## Subagents
+
+A model in a direct message can hand parts of a job to subagents, which run on the same CLI and model unless you ask for another. When they are back, it answers you from everything they found.
+
+## Access
+
+The **Access** control at the foot of the message box is the same one channels use: **Read**, **Auto** or **Full**. See [Channels and your team](/docs/channels#access-what-agents-may-do).
+
+<!-- https://umbratic.ai/docs/board -->
+
+# Board and automations
+
+The Board shows every task across all your channels in one place, and automations run work on a schedule.
+
+## The Board
+
+Open it from the top of the sidebar, or press `⌘⇧H` on a Mac or `Ctrl+Shift+H` on Windows.
+
+| Column | What is in it |
+| --- | --- |
+| **Needs you** | Tasks and chats waiting on you: a question from a lead, a permission to give, changes git could not apply |
+| **Working** | Tasks at work, and tasks paused at a usage limit |
+| **Scheduled** | Your automations and when each runs next |
+| **Done** | What finished lately |
+
+Click a card to go to it.
+
+At the top right:
+
+- **Workers** shows or hides the workers' tasks. It starts on. A task that needs you stays either way
+- **12 hours**, **24 hours** and **7 days** choose how far back **Done** goes. It starts at **24 hours**
+
+## Automations
+
+An automation is work a lead does on a schedule. You make one by asking.
+
+1. In a channel, tell the lead what and when, such as "every Friday at 9, write the weekly update"
+2. The chat shows **Scheduled** with its name and time
+3. It appears in the Board's **Scheduled** column
+
+An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. One that comes due while Umbratic is closed runs once when you open it.
+
+On an automation's card, open **⋯** for:
+
+- **Run now**
+- **Pause** and **Resume**
+- **Edit…** to change its title, what it does, and its schedule
+- **Delete…**
+
+Removing a channel removes its automations.
+
+## Notifications
+
+Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the channel you are looking at.
+
+<!-- https://umbratic.ai/docs/agents -->
+
+# Your AI CLIs
+
+Every agent in Umbratic is a coding CLI you already have, signed in with your own account and running with its own tools on the plan you already pay for.
+
+## The five CLIs
+
+- **Claude Code**
+- **Codex**
+- **Antigravity**
+- **Grok Build**
+- **OpenCode**, which runs the providers you set up in it, and [local models](/docs/local-models)
+
+You need at least one. A team can mix them, and that is where Umbratic helps most: work spread over several subscriptions, and one AI checking another's.
+
+## Connections
+
+**Settings › Connections** lists them. Click a CLI to open its page.
+
+- **Install**, **Sign in** and **Sign out** use the CLI's own commands
+- Umbratic tells you when a CLI has an update
+- **Manage plan** opens the CLI's own plan page
+
+Each CLI's page has three tabs:
+
+| Tab | What it holds |
+| --- | --- |
+| **Plugins** | The CLI's plugins: install, enable, disable, remove |
+| **Connectors** | MCP servers the CLI can use. **Add connector…** adds one |
+| **Skills** | The skills that CLI can read |
+
+## Usage limits
+
+The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Click one for each limit, how full it is, and when it resets.
+
+With members on **Auto**, Umbratic keeps the team where there is room and moves work when a CLI reaches its limit. See [Auto](/docs/channels#auto).
+
+## Models
+
+Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model. **Auto** is first, and your current model is listed right under it so changing its effort takes one click.
+
+## Browser access
+
+Agents can browse web pages with Playwright.
+
+1. Open **Settings › General** and turn on **Browser access**
+2. If Umbratic asks to download Chromium, click **Download**
+3. Choose which CLIs may browse with the switch beside each
+
+**Browser** chooses which browser they use: Chromium, Google Chrome or Microsoft Edge, of those you have.
+
+When an agent opens a browser, a **Browser** row appears in the **Running** card at the right of the chat. Click it to watch the page live.
+
+## What agents may do
+
+The **Access** control at the foot of the message box sets it for every agent: **Read**, **Auto** or **Full**. See [Access](/docs/channels#access-what-agents-may-do).
+
+<!-- https://umbratic.ai/docs/local-models -->
+
+# Local models
+
+Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use.
+
+## What you need
+
+- A Mac with Apple silicon and macOS 26.4 or later, or a PC with Windows
+- At least 24 GB of memory. On Windows, a graphics card's memory counts together with the computer's
+- OpenCode, which runs the model as an agent
+
+## Download a model
+
+1. Open **Settings › Local models**
+2. Click **Download** beside a model, and confirm
+
+| Model | Memory it needs |
+| --- | --- |
+| **Qwen4 35B A3B** | About 24 GB |
+| **Qwen4 35B A3B Uncensored** | About 24 GB |
+| **Qwen3.6 27B** | About 36 GB |
+
+Each model carries a mark for your computer:
+
+- **Recommended**: it runs well here
+- **Not recommended**: it may run slowly, or not load at all
+- **Too large**: it needs more memory than this computer has, and cannot be downloaded
+
+**Import…** adds a model file of your own in GGUF format.
+
+## Use it
+
+Pick the model for a team member or a direct message, like any other model. It loads at the first message, and its name shows with a green dot while it is in memory.
+
+- A model stays loaded for 15 minutes after its last use, then makes room. It loads again at the next message
+- **Unload** frees the memory at once
+- One model is in memory at a time
+
+## Model settings
+
+Click a model's settings for:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Context length** | 64K | How much the model can keep in mind. More needs more memory |
+| **KV cache** | 8-bit | How finely that memory is stored. Fewer bits need less memory |
+| **Allow subagents** | On | Lets the model hand work to subagents in direct messages |
+
+The dialog shows how much memory the model needs as you change them. Changes apply the next time the model starts.
+
+## The engine
+
+Models run on **Splash** on a Mac and **llama.cpp** on Windows. Its row shows the version, with **Check for updates**.
+
+## Internet access
+
+On a Mac, agents on a local model reach only their model and Umbratic's own tools. To let them use the internet, turn on **Internet access** in **Settings › Local models**. It starts off.
+
+<!-- https://umbratic.ai/docs/remote-control -->
+
+# Remote control
+
+Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer over your own Tailscale network, or through a relay you run yourself.
+
+Remote control is off until you turn it on. Umbratic has no account and runs no server: nothing of yours passes through us. Everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it.
+
+## What you can do from your iPhone
+
+- Read your channels and direct messages
+- Send messages and start new chats
+- Answer what your agents ask, such as allowing a command
+- See the Board and what each task changed
+- Stop a task
+
+Settings, sign-ins, installs, files on your computer, and applying or pushing changes stay on the computer. The phone cannot reach them.
+
+Your computer has to be on, with Umbratic open.
+
+## Set up with Tailscale
+
+Tailscale is the simple way. It is a free app that puts your own devices on a private network, so your iPhone can reach your computer from anywhere.
+
+1. Install [Tailscale](https://tailscale.com/download) on your computer and on your iPhone
+2. Sign in to the same Tailscale account on both
+3. In Umbratic on your computer, open **Settings › Remote** and turn on **Remote control**
+4. Click **Use** beside **Tailscale**
+5. Click **Pair a phone**
+6. Open Umbratic on your iPhone and scan the code
+
+Your iPhone now reaches your computer directly. Keep Tailscale on, on both.
+
+If Umbratic says **Not running on this computer**, open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks.
+
+## Set up with your own relay
+
+If you would rather not use Tailscale, run the small open-source relay yourself. It passes on encrypted messages it cannot read, and it answers to your computer alone.
+
+1. In **Settings › Remote**, turn on **Remote control**
+2. Click **Add** beside **Relay address**
+3. Click **Copy** to copy this computer's key. The relay needs it
+4. Set the relay up: see [Run your own relay](/docs/relay)
+5. Paste the relay's address into the same dialog and click **Use**
+6. Click **Pair a phone**, then open Umbratic on your iPhone and scan the code
+
+## Pair, remove, and turn off
+
+- **Pair a phone** shows a code for five minutes. One code pairs one phone
+- A computer can have up to 3 phones
+- **Remove** beside a phone shuts it out at once. To use it again, pair it again
+- **Remove** beside Tailscale or the relay removes every phone
+- Turning **Remote control** off closes every connection at once. Your phones stay paired and return when you turn it on again
+
+## How it stays private
+
+- Your iPhone and your computer agree on keys when you scan the code. From then on every message between them is sealed with AES-256, and only those two can open it
+- A phone is let in only if it holds the key your computer took from it when you paired
+- Your phone's keys are kept in the iPhone's Keychain, behind Face ID
+- With Tailscale, Umbratic listens only on your computer's Tailscale address. Other devices on your Tailscale network get nothing from it without a pairing
+- A relay sees which devices connect and how much they send, and nothing of what they say
+
+More in [Data and privacy](/docs/data).
+
+<!-- https://umbratic.ai/docs/relay -->
+
+# Run your own relay
+
+A relay lets your iPhone reach your computer without Tailscale. Here are three places to run one, easiest first.
+
+You only need this if you are not using Tailscale. With Tailscale there is nothing to run: see [Remote control](/docs/remote-control).
+
+The relay is one small open-source program in the `relay` folder of [Umbratic on GitHub](https://github.com/Potirniche-Carmine/Umbratic). It passes on encrypted messages it cannot read, and answers only to your computer.
+
+## Before you start
+
+Each way below needs **this computer's key**:
+
+1. In Umbratic, open **Settings › Remote** and turn on **Remote control**
+2. Click **Add** beside **Relay address**
+3. Click **Copy**
+
+Leave that dialog open. When your relay has an address, paste it there and click **Use**.
+
+## 1. Cloudflare
+
+The easiest. Cloudflare's free plan is enough, and the relay keeps itself inside it.
+
+1. Make a [Cloudflare](https://dash.cloudflare.com/sign-up) account and install [Node](https://nodejs.org)
+2. Download [Umbratic from GitHub](https://github.com/Potirniche-Carmine/Umbratic) and open a terminal in its `relay` folder
+3. Run `npm ci`
+4. Run `npx wrangler login` and approve it in your browser
+5. Run the deploy, with your key in place of `YOUR-KEY`:
+
+```
+npx wrangler deploy --var OWNER:YOUR-KEY
+```
+
+6. It prints an address ending in `workers.dev`. That is your relay's address
+
+## 2. Your own server
+
+Any small Linux server with a domain name pointed at it.
+
+1. Install [Node](https://nodejs.org) and [Caddy](https://caddyserver.com) on the server
+2. Download [Umbratic from GitHub](https://github.com/Potirniche-Carmine/Umbratic) and open a terminal in its `relay` folder
+3. Run `npm ci`
+4. Start the relay, with your key in place of `YOUR-KEY`, and leave it running:
+
+```
+npm start -- --owner YOUR-KEY
+```
+
+5. In another terminal, give it HTTPS, with your own domain in place of `relay.example.com`:
+
+```
+caddy reverse-proxy --from relay.example.com --to 127.0.0.1:8787
+```
+
+6. Your relay's address is `https://relay.example.com`
+
+To keep both running after you log out, run them as services, for example with systemd.
+
+## 3. A computer at home, through a tunnel
+
+No server to rent: the relay runs on a computer that stays on, and a tunnel gives it a public address.
+
+1. Install [Node](https://nodejs.org) on that computer
+2. Download [Umbratic from GitHub](https://github.com/Potirniche-Carmine/Umbratic) and open a terminal in its `relay` folder
+3. Run `npm ci`
+4. Start the relay, with your key in place of `YOUR-KEY`, and leave it running:
+
+```
+npm start -- --owner YOUR-KEY
+```
+
+5. Open a tunnel to port 8787. With Tailscale installed, this prints an address ending in `ts.net`:
+
+```
+tailscale funnel 8787
+```
+
+6. The `https://` address the tunnel prints is your relay's address
+
+Cloudflare Tunnel and ngrok work the same way.
+
+## Check that a relay is yours
+
+Your relay's row in **Settings › Remote** shows a **Code** of twelve digits. Open the relay's address followed by `/` and that code in a browser:
+
+```
+https://your-relay-address/0000-0000-0000
+```
+
+A page with the same code means the relay answers to this computer.
+
+## What a stranger sees
+
+Nothing. To anyone who has only the relay's address, every request is answered as not found, unless it is signed by your computer or belongs to a pairing the relay itself made.
+
+## Limits
+
+The relay counts the messages your devices send it each day, and slows your computer's updates before a day's use could pass Cloudflare's free plan.
+
+| Each day | What happens |
+| --- | --- |
+| Up to 800,000 messages | Your computer sends updates up to four times a second |
+| Up to 1,400,000 | Once a second |
+| Up to 1,600,000 | Every five seconds |
+| 1,600,000 | Your phone waits until midnight UTC |
+
+A phone connected all day uses about a fifth of that. A phone left open and untouched for two minutes is sent less, and after ten minutes it waits for a touch.
+
+## More than one computer
+
+A relay can answer to several computers. Give it each computer's key, separated by commas:
+
+```
+npx wrangler deploy --var OWNER:FIRST-KEY,SECOND-KEY
+```
+
+Each computer sees only its own phones.
+
+## Remove a relay
+
+- On Cloudflare, delete the Worker: **Workers › your relay › Settings › Delete**
+- On your own server, stop it and delete the `relay/state` folder
+
+**Remove** in **Settings › Remote** only makes Umbratic forget the relay. It does not delete it.
+
+<!-- https://umbratic.ai/docs/settings -->
+
+# Settings
+
+Every setting in Umbratic, what it does, and what it starts as. Open Settings with `⌘,` on a Mac or `Ctrl+,` on Windows. Each change is saved at once.
+
+## General
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Your name** | You | Shown on your messages and at the foot of the sidebar |
+| **Theme** | System | **System**, **Light** or **Dark**. System follows your computer |
+| **Send with Enter** | On | On: Enter sends and Shift+Enter starts a new line. Off: Enter starts a new line and ⌘Enter or Ctrl+Enter sends |
+| **Dictate with Cohere Transcribe** | Off | Writes what you say with a speech model on this computer, in place of the system's dictation |
+| **Keep computer awake** | Off | Keeps the computer and its screen on while Umbratic is open |
+| **Also when lid is closed** | Off | On a Mac, with Keep computer awake on. Asks for administrator permission, and lets the Mac sleep again if Umbratic quits or the battery drops to 15% |
+| **Launch at login** | Your system's setting | Starts Umbratic with your computer |
+| **Browser access** | Off | Lets coding agents browse web pages with Playwright, with a switch for each CLI |
+| **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
+| **Queue messages while the team works** | Off | What you send during a run waits for its answer instead of steering it |
+| **Local files to copy** | .env, .env.local, .env.development | Files copied into each new worktree, so a worker has what your project needs to run |
+
+### Dictation
+
+With **Dictate with Cohere Transcribe** on, Umbratic downloads a small speech model, about 450 MB, and the microphone in the message box writes with it. It runs on your computer, in 14 languages, and nothing you say leaves it.
+
+- Click the microphone and speak. Your words appear in gray as you say them
+- Click the microphone again or press Esc, and they stay as ordinary text
+- Dictation also ends when you type, click away, switch apps, or after 10 minutes
+
+Turning the switch off deletes the model.
+
+## Direct Messages
+
+The models listed under **Direct Messages** in the sidebar. **Add** adds one, and the × beside a model removes it. It starts empty.
+
+## Connections
+
+The coding CLIs Umbratic can run, each with its own page for plugins, connectors, skills and sign-in. See [Your AI CLIs](/docs/agents).
+
+## Local models
+
+Models that run on your computer. See [Local models](/docs/local-models).
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Internet access** | Off | On a Mac, lets agents on local models use the internet |
+
+## Remote
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Remote control** | Off | Lets your iPhone reach this computer |
+
+With it on, choose **Tailscale** or a **Relay address**. See [Remote control](/docs/remote-control).
+
+## Keyboard
+
+Every shortcut, and a way to change each. See [Keyboard shortcuts](/docs/keyboard).
+
+## Updates
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Check for updates automatically** | On | Umbratic looks for a new version of itself and of your CLIs when it opens, then every ten hours |
+
+## About
+
+The version you have, and **Data**: the folder everything is kept in, with **Open folder**. See [Data and privacy](/docs/data).
+
+## Set outside Settings
+
+| Where | Setting | Starts as |
+| --- | --- | --- |
+| The message box | **Access** | Auto |
+| A new team | Lead, one worker and a reviewer | All on Auto |
+| The Board | **Workers** | On |
+| The Board | How far back **Done** goes | 24 hours |
+
+<!-- https://umbratic.ai/docs/keyboard -->
+
+# Keyboard shortcuts
+
+Every shortcut in Umbratic. You can change most of them in Settings › Keyboard.
+
+## Channels
+
+| Action | Mac | Windows |
+| --- | --- | --- |
+| Board | `⌘⇧H` | `Ctrl+Shift+H` |
+| Jump to a channel | `⌘K` | `Ctrl+K` |
+| Next channel waiting on you | `⌥⇧↓` | `Alt+Shift+↓` |
+| Previous channel waiting on you | `⌥⇧↑` | `Alt+Shift+↑` |
+| New channel | `⌘N` | `Ctrl+N` |
+| Go to channel 1 to 9 | `⌘1` to `⌘9` | `Ctrl+1` to `Ctrl+9` |
+| Remove channel | `⌘⇧⌫` | `Ctrl+Shift+Backspace` |
+
+## Team
+
+| Action | Mac | Windows |
+| --- | --- | --- |
+| Show or hide members | `⌘⇧T` | `Ctrl+Shift+T` |
+| Write to the team | `⌘L` | `Ctrl+L` |
+| Stop the team | `⌘.` | `Ctrl+.` |
+
+## App
+
+| Action | Mac | Windows |
+| --- | --- | --- |
+| Open Settings | `⌘,` | `Ctrl+,` |
+| Keyboard shortcuts | `⌘/` | `Ctrl+/` |
+
+## Writing
+
+These follow **Send with Enter** in Settings › General, which starts on.
+
+| Action | Send with Enter on | Send with Enter off |
+| --- | --- | --- |
+| Send | `Enter` | `⌘Enter` or `Ctrl+Enter` |
+| Send the other way: queue or steer | `⌘Enter` or `Ctrl+Enter` | `⌘⇧Enter` or `Ctrl+Shift+Enter` |
+| New line | `Shift+Enter` | `Enter` |
+
+- `@` mentions a file, a subagent, a skill or a connector
+- `Esc` closes what is open
+- `⌘S` or `Ctrl+S` saves a channel's Notes
+
+## Change a shortcut
+
+1. Open **Settings › Keyboard**
+2. Click a shortcut
+3. Press the keys you want. `Esc` stops
+
+A shortcut has to include `⌘` or `⌥` on a Mac, or `Ctrl` or `Alt` on Windows. Umbratic refuses one that another action already uses, and those kept for the system or for editing text, such as copy and paste.
+
+**Reset shortcuts** puts them all back.
+
+<!-- https://umbratic.ai/docs/data -->
+
+# Data and privacy
+
+Your work stays in one folder on your computer. Umbratic has no account, no server, and no telemetry.
+
+## Where your work is
+
+| System | Folder |
+| --- | --- |
+| Mac | `~/Library/Application Support/Umbratic` |
+| Windows | `%APPDATA%\Umbratic` |
+
+**Settings › About** shows the path, with **Open folder**.
+
+In it:
+
+- A database with your channels, chats, settings, and what each agent did
+- `backups`: a copy of the database, made by itself before an update changes it
+- `skills`: the skills your leads saved
+- `remote`: the keys and paired phones of [remote control](/docs/remote-control), if you use it
+
+## What Umbratic connects to
+
+- **GitHub**, for updates to Umbratic
+- **Each CLI's own maker**, for that CLI's updates
+- **What you choose to download**, such as a local model, the speech model for dictation, or Chromium for browsing
+- **Your own Tailscale network or relay**, if you turn on remote control
+
+That is all. Umbratic sends no analytics, telemetry or crash reports.
+
+## Your AIs, your accounts
+
+Each agent is a CLI signed in with your own account. What it reads and writes goes to that provider, under its terms, as it does in a terminal. Umbratic does not sit in between.
+
+A [local model](/docs/local-models) runs on your computer, and nothing you write to it leaves it.
+
+## Inside your computer
+
+Umbratic's window and its engine talk only on your computer, and what passes between them is encrypted with AES-256.
+
+The engine listens on no network address but your computer's own. The one exception is remote control over Tailscale, where it also listens on your computer's Tailscale address, and only while you have that turned on.
+
+## Remote control
+
+It is off until you turn it on. When it is on, everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See [Remote control](/docs/remote-control).
+
+## Logs
+
+Umbratic writes no log files unless you ask. To find a problem, start it with logging on by setting these before you open it:
+
+```
+UMBRATIC_LOG=debug
+UMBRATIC_LOG_FILE=1
+```
+
+The log is then kept in `logs/engine.log` in the data folder, and is kept from growing without end.
+
+## Open source
+
+Umbratic is MIT-licensed, so you can read the engine, the app and the updater yourself on [GitHub](https://github.com/Potirniche-Carmine/Umbratic). The website's own promises are on the [Privacy](/privacy) page.
