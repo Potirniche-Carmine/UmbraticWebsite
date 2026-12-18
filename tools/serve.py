@@ -8,6 +8,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def every_page():
+    """The headers `_headers` gives every address (`/*`), so the preview has the same policy as the site."""
+    found, inside = [], False
+    for line in (ROOT / "_headers").read_text(encoding="utf-8").splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        if not line.startswith(" "):
+            inside = line.strip() == "/*"
+        elif inside:
+            name, _, value = line.strip().partition(":")
+            # A preview on http://127.0.0.1 has no use for HTTPS-only.
+            if name != "Strict-Transport-Security":
+                found.append((name, value.strip()))
+    return found
+
+
+EVERY_PAGE = every_page()
+
+
 class Pages(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".json": "application/speculationrules+json"}
 
@@ -28,8 +47,8 @@ class Pages(SimpleHTTPRequestHandler):
             self.wfile.write(body)
 
     def end_headers(self):
-        self.send_header("Content-Security-Policy", "script-src 'self'; connect-src 'none'")
-        self.send_header("Speculation-Rules", '"/speculation.json"')
+        for name, value in EVERY_PAGE:
+            self.send_header(name, value)
         super().end_headers()
 
 

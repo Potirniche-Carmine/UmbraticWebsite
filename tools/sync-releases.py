@@ -25,7 +25,9 @@ def releases():
         request.add_header("Authorization", f"Bearer {os.environ['GITHUB_TOKEN']}")
     with urlopen(request, timeout=30) as response:
         found = json.load(response)
-    published = [r for r in found if not r["draft"] and not r["prerelease"] and r["tag_name"].startswith("v")]
+    # Only a tag that is a plain version, and only a link to that release: both go into the page as they are.
+    published = [r for r in found if not r["draft"] and not r["prerelease"] and re.fullmatch(r"v\d+(\.\d+){1,3}", r["tag_name"])
+                 and r["html_url"].startswith(f"https://github.com/{REPOSITORY}/releases/")]
     return sorted(published, key=lambda r: [int(part) for part in re.findall(r"\d+", r["tag_name"])])
 
 
