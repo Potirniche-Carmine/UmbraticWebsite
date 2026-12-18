@@ -50,7 +50,7 @@ Models that run on your computer. See [Local models](/docs/local-models).
 | --- | --- | --- |
 | **Remote control** | Off | Lets your iPhone reach this computer |
 
-With it on, choose **Tailscale** or a **Relay address**. See [Remote control](/docs/remote-control).
+With it on, choose how your iPhone reaches this computer: **Tailscale**, **Cloudflare**, or **Your own server**. See [Remote control](/docs/remote-control).
 
 ## Keyboard
 

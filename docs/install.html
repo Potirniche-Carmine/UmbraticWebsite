@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,20 +40,22 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install" aria-current="page">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Getting started<span aria-hidden="true">›</span><strong>Install</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install" aria-current="page">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Install</h1>
   <p class="lead">Download Umbratic, connect at least one coding CLI, and make your first channel.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/install.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#what-you-need">What you need</a><a href="#download">Download</a><a href="#connect-a-cli">Connect a CLI</a><a href="#your-first-channel">Your first channel</a><a href="#updates">Updates</a><a href="#it-keeps-running">It keeps running</a></nav>
-<h2 id="what-you-need">What you need</h2>
+<h2 id="what-you-need"><a class="anchor" href="#what-you-need">What you need</a></h2>
 <ul><li>A Mac with macOS 14 or later, Apple silicon or Intel, or a PC with Windows 10 or later, x64 or ARM64</li><li>At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode</li></ul>
 <p>Umbratic itself has no account and costs nothing.</p>
-<h2 id="download">Download</h2>
+<h2 id="download"><a class="anchor" href="#download">Download</a></h2>
 <ol><li>Get the installer for your computer from the <a href="/download">Download page</a></li><li>Open it and install Umbratic</li><li>Open Umbratic</li></ol>
-<h2 id="connect-a-cli">Connect a CLI</h2>
+<h2 id="connect-a-cli"><a class="anchor" href="#connect-a-cli">Connect a CLI</a></h2>
 <p>Umbratic finds the CLIs you already have. On the first start it shows <strong>Connect at least one</strong>.</p>
 <ol><li>Beside a CLI, click <strong>Install</strong> if it is not installed. Umbratic uses the CLI's own official installer</li><li>Click <strong>Sign in</strong> and finish in your browser</li><li>When it shows <strong>Connected</strong>, click <strong>Continue</strong></li></ol>
 <p>You can add more later in <strong>Settings › Connections</strong>. A team can mix them.</p>
@@ -73,18 +75,19 @@ grok login</code></pre>
 <p>OpenCode:</p>
 <pre><code>curl -fsSL https://opencode.ai/v2/install | bash
 opencode auth login</code></pre>
-<h2 id="your-first-channel">Your first channel</h2>
+<h2 id="your-first-channel"><a class="anchor" href="#your-first-channel">Your first channel</a></h2>
 <ol><li>Click <strong>+</strong> beside <strong>Channels</strong>, or press <code>⌘N</code> on a Mac or <code>Ctrl+N</code> on Windows</li><li>Give the channel a name</li><li>Click <strong>Add folder…</strong> and choose your project folder</li><li>Click <strong>Create</strong></li><li>Write what you want in the message box and send it</li></ol>
 <p>The lead answers, asks you a question, or starts tasks. More in <a href="/docs/channels">Channels and your team</a>.</p>
-<h2 id="updates">Updates</h2>
+<h2 id="updates"><a class="anchor" href="#updates">Updates</a></h2>
 <p>Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, <strong>Update available</strong> shows in the title bar.</p>
 <ol><li>Open <strong>Settings › Updates</strong></li><li>Click <strong>Update</strong>, then <strong>Restart to update</strong></li></ol>
 <p>Your unsent drafts are kept. To stop the automatic check, turn off <strong>Check for updates automatically</strong>.</p>
-<h2 id="it-keeps-running">It keeps running</h2>
+<h2 id="it-keeps-running"><a class="anchor" href="#it-keeps-running">It keeps running</a></h2>
 <p>Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.</p>
 <p>To quit, choose <strong>Quit Umbratic</strong> from that icon. To have it start with your computer, turn on <strong>Launch at login</strong> in <strong>Settings › General</strong>.</p>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/">Overview</a><a class="doc-next" href="/docs/channels">Channels and your team</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/"><span>Umbratic Docs</span></a><a class="doc-next" href="/docs/channels"><span>Channels and your team</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-need">What you need</a><a class="toc-2" href="#download">Download</a><a class="toc-2" href="#connect-a-cli">Connect a CLI</a><a class="toc-2" href="#your-first-channel">Your first channel</a><a class="toc-2" href="#updates">Updates</a><a class="toc-2" href="#it-keeps-running">It keeps running</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>

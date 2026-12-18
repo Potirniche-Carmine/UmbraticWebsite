@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,27 +40,30 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/" aria-current="page">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Getting started<span aria-hidden="true">›</span><strong>Introduction</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/" aria-current="page">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Umbratic Docs</h1>
   <p class="lead">Umbratic is a free, open-source desktop app that runs your coding agents as one team. These pages cover everything it does.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/index.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#what-you-can-do">What you can do</a><a href="#start-here">Start here</a><a href="#reference">Reference</a><a href="#these-pages-as-markdown">These pages as Markdown</a><a href="#open-source">Open source</a></nav>
 <p>You write to a lead in a channel. The lead hands the work to workers, a reviewer checks each result, and the changes land in your folder. Every agent is a coding CLI you already have: Claude Code, Codex, Antigravity, Grok Build, or OpenCode, on the plans you already pay for.</p>
-<h2 id="what-you-can-do">What you can do</h2>
-<ul><li><strong>Run a team in a channel.</strong> One lead, up to eight workers building in parallel, and a reviewer that checks every result. See <a href="/docs/channels">Channels and your team</a></li><li><strong>Chat with one model.</strong> A plain chat, as in the model's own app. See <a href="/docs/direct-messages">Direct Messages</a></li><li><strong>See everything at once.</strong> The Board shows every task across channels, and automations run work on a schedule. See <a href="/docs/board">Board and automations</a></li><li><strong>Mix your subscriptions.</strong> Auto seats each member where your usage limits have the most room. See <a href="/docs/agents">Your AI CLIs</a></li><li><strong>Run models on your own computer.</strong> See <a href="/docs/local-models">Local models</a></li><li><strong>Steer it from your iPhone.</strong> See <a href="/docs/remote-control">Remote control</a></li></ul>
-<h2 id="start-here">Start here</h2>
+<h2 id="what-you-can-do"><a class="anchor" href="#what-you-can-do">What you can do</a></h2>
+<ul><li><strong>Run a team in a channel.</strong> One lead, up to eight workers building in parallel, and a reviewer that checks every result. See <a href="/docs/channels">Channels and your team</a></li><li><strong>Chat with one model.</strong> A plain chat, as in the model's own app. See <a href="/docs/direct-messages">Direct Messages</a></li><li><strong>See everything at once.</strong> The Board shows every task across channels, and automations run work on a schedule. See <a href="/docs/board">Board and automations</a></li><li><strong>Mix your subscriptions.</strong> Auto seats each member where your usage limits have the most room. See <a href="/docs/agents">Your AI CLIs</a></li><li><strong>Run models on your own computer.</strong> See <a href="/docs/local-models">Local models</a></li><li><strong>Steer it from your iPhone.</strong> Over Tailscale, or through a relay of your own. See <a href="/docs/remote-control">Remote control</a></li></ul>
+<h2 id="start-here"><a class="anchor" href="#start-here">Start here</a></h2>
 <ol><li><a href="/docs/install">Install Umbratic</a> and connect at least one CLI</li><li>Make a channel and tie it to a project folder</li><li>Tell the lead what you want</li></ol>
-<h2 id="reference">Reference</h2>
+<h2 id="reference"><a class="anchor" href="#reference">Reference</a></h2>
 <ul><li><a href="/docs/settings">Settings</a>: every setting and its default</li><li><a href="/docs/keyboard">Keyboard shortcuts</a></li><li><a href="/docs/data">Data and privacy</a>: where your work is kept and what Umbratic connects to</li></ul>
-<h2 id="these-pages-as-markdown">These pages as Markdown</h2>
+<h2 id="these-pages-as-markdown"><a class="anchor" href="#these-pages-as-markdown">These pages as Markdown</a></h2>
 <p>Every page has <strong>Copy as Markdown</strong> at the top, and is also served as plain Markdown at its own address with <code>.md</code> added, such as <code>/docs/channels.md</code>. All of the Docs in one file are at <a href="/llms-full.txt">/llms-full.txt</a>. Give either to an AI to ask it about Umbratic.</p>
-<h2 id="open-source">Open source</h2>
+<h2 id="open-source"><a class="anchor" href="#open-source">Open source</a></h2>
 <p>Umbratic is MIT-licensed. The source, releases and issue tracker are on <a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a>.</p>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-next" href="/docs/install">Install</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-next" href="/docs/install"><span>Install</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-can-do">What you can do</a><a class="toc-2" href="#start-here">Start here</a><a class="toc-2" href="#reference">Reference</a><a class="toc-2" href="#these-pages-as-markdown">These pages as Markdown</a><a class="toc-2" href="#open-source">Open source</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -79,7 +82,7 @@ You write to a lead in a channel. The lead hands the work to workers, a reviewer
 - **See everything at once.** The Board shows every task across channels, and automations run work on a schedule. See [Board and automations](/docs/board)
 - **Mix your subscriptions.** Auto seats each member where your usage limits have the most room. See [Your AI CLIs](/docs/agents)
 - **Run models on your own computer.** See [Local models](/docs/local-models)
-- **Steer it from your iPhone.** See [Remote control](/docs/remote-control)
+- **Steer it from your iPhone.** Over Tailscale, or through a relay of your own. See [Remote control](/docs/remote-control)
 
 ## Start here
 

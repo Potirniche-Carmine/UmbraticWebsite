@@ -11,7 +11,7 @@ You write to a lead in a channel. The lead hands the work to workers, a reviewer
 - **See everything at once.** The Board shows every task across channels, and automations run work on a schedule. See [Board and automations](/docs/board)
 - **Mix your subscriptions.** Auto seats each member where your usage limits have the most room. See [Your AI CLIs](/docs/agents)
 - **Run models on your own computer.** See [Local models](/docs/local-models)
-- **Steer it from your iPhone.** See [Remote control](/docs/remote-control)
+- **Steer it from your iPhone.** Over Tailscale, or through a relay of your own. See [Remote control](/docs/remote-control)
 
 ## Start here
 

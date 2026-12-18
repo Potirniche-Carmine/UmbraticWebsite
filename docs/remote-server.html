@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your own server | Umbratic Docs</title>
+  <meta name="description" content="Run your own relay on a server you control, with your own domain and HTTPS from Caddy. No Cloudflare account is needed">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+  <link rel="canonical" href="https://umbratic.ai/docs/remote-server">
+  <link rel="alternate" type="text/markdown" href="/docs/remote-server.md">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Umbratic">
+  <meta property="og:title" content="Your own server | Umbratic Docs">
+  <meta property="og:description" content="Run your own relay on a server you control, with your own domain and HTTPS from Caddy. No Cloudflare account is needed">
+  <meta property="og:url" content="https://umbratic.ai/docs/remote-server">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your own server | Umbratic Docs">
+  <meta name="twitter:description" content="Run your own relay on a server you control, with your own domain and HTTPS from Caddy. No Cloudflare account is needed">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
+  <script src="/assets/site.js?v=104" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner shell">
+  <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
+</div></header>
+<div class="docs shell">
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Remote control<span aria-hidden="true">›</span><strong>Your own server</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server" aria-current="page">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
+<main id="main" class="doc">
+<div class="doc-head">
+  <h1>Your own server</h1>
+  <p class="lead">Run your own relay on a server you control, with your own domain and HTTPS from Caddy. No Cloudflare account is needed.</p>
+  <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/remote-server.md">View as Markdown</a></div>
+</div>
+<p>The relay is one small open-source file in the <code>relay</code> folder of <a href="https://github.com/Potirniche-Carmine/Umbratic">Umbratic on GitHub</a>, run by Cloudflare's open-source runtime on your server. It passes on sealed messages it cannot read, and answers only to your computer.</p>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start">Before you start</a></h2>
+<ul><li>A small Linux server, such as a VPS</li><li>A domain name, such as <code>relay.example.com</code>, pointed at the server, with ports 80 and 443 open</li><li><a href="https://nodejs.org">Node</a> and <a href="https://caddyserver.com">Caddy</a> on the server</li></ul>
+<h2 id="copy-this-computer-s-key"><a class="anchor" href="#copy-this-computer-s-key">Copy this computer's key</a></h2>
+<ol><li>In Umbratic, open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong></li><li>Click <strong>Add</strong> beside <strong>Your own server</strong>. The <strong>Relay address</strong> dialog opens</li><li>Click <strong>Copy</strong> beside <strong>This computer's key</strong></li></ol>
+<p>The relay calls this key <code>OWNER</code>. Leave the dialog open.</p>
+<h2 id="run-the-relay"><a class="anchor" href="#run-the-relay">Run the relay</a></h2>
+<p>On the server:</p>
+<ol><li>Download Umbratic and open its <code>relay</code> folder:</li></ol>
+<pre data-language="sh"><code>git clone https://github.com/Potirniche-Carmine/Umbratic.git
+cd Umbratic/relay</code></pre>
+<ol start="2"><li>Install what it needs:</li></ol>
+<pre data-language="sh"><code>npm ci</code></pre>
+<ol start="3"><li>Start it, with your key in place of <code>YOUR-KEY</code>, and leave it running:</li></ol>
+<pre data-language="sh"><code>npm start -- --owner YOUR-KEY</code></pre>
+<p>It listens on <code>127.0.0.1:8787</code> only, and keeps its pairings in <code>relay/state</code>.</p>
+<h2 id="give-it-https"><a class="anchor" href="#give-it-https">Give it HTTPS</a></h2>
+<p>In another terminal, with your own domain in place of <code>relay.example.com</code>:</p>
+<pre data-language="sh"><code>caddy reverse-proxy --from relay.example.com --to 127.0.0.1:8787</code></pre>
+<p>Caddy gets a certificate for the domain by itself. Your relay's address is <code>https://relay.example.com</code>.</p>
+<h3 id="a-computer-at-home-through-a-tunnel"><a class="anchor" href="#a-computer-at-home-through-a-tunnel">A computer at home, through a tunnel</a></h3>
+<p>No server to rent: run the relay on a computer that stays on, and let a tunnel give it a public HTTPS address in place of Caddy and a domain.</p>
+<ol><li>Do the steps of <a href="#run-the-relay">Run the relay</a> on that computer</li><li>Open a tunnel to port 8787. With Tailscale installed, this prints an address ending in <code>ts.net</code>:</li></ol>
+<pre data-language="sh"><code>tailscale funnel 8787</code></pre>
+<ol start="3"><li>The <code>https://</code> address the tunnel prints is your relay's address</li></ol>
+<p>Cloudflare Tunnel and ngrok work the same way.</p>
+<h2 id="keep-it-running"><a class="anchor" href="#keep-it-running">Keep it running</a></h2>
+<p>To keep the relay and Caddy running after you log out and after a restart, run them as services. With systemd, save this as <code>/etc/systemd/system/umbratic-relay.service</code>, with your own user, folder and key:</p>
+<pre data-language="ini"><code>[Unit]
+Description=Umbratic relay
+After=network-online.target
+
+[Service]
+User=you
+WorkingDirectory=/home/you/Umbratic/relay
+ExecStart=/usr/bin/npm start -- --owner YOUR-KEY
+Restart=always
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>Then start it:</p>
+<pre data-language="sh"><code>sudo systemctl enable --now umbratic-relay</code></pre>
+<p>For Caddy, put this in <code>/etc/caddy/Caddyfile</code> and restart Caddy's own service:</p>
+<pre><code>relay.example.com {
+    reverse_proxy 127.0.0.1:8787
+}</code></pre>
+<h2 id="add-it-to-umbratic"><a class="anchor" href="#add-it-to-umbratic">Add it to Umbratic</a></h2>
+<ol><li>In the <strong>Relay address</strong> dialog, paste the relay's <code>https://</code> address into <strong>Address</strong></li><li>Click <strong>Use</strong></li></ol>
+<p>Umbratic keeps the address once the relay answers this computer. If it is not accepted, check that the relay was started with this computer's key.</p>
+<h2 id="pair-your-phone"><a class="anchor" href="#pair-your-phone">Pair your phone</a></h2>
+<ol><li>In <strong>Settings › Remote</strong>, click <strong>Pair a phone</strong></li><li>Open Umbratic on your iPhone and tap <strong>Scan</strong>, then point it at the code</li></ol>
+<p>Cannot scan it? Under <strong>Or open this link on your iPhone</strong>, click <strong>Copy</strong> and send yourself the link by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap <strong>Paste a link</strong> in the app.</p>
+<p>The code expires after five minutes. Once your phone is listed, click <strong>Done</strong>. To add a second computer, remove the relay, or see its limits, see <a href="/docs/remote-control#your-relay">Your relay</a>.</p>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/remote-cloudflare"><span>Cloudflare</span></a><a class="doc-next" href="/docs/settings"><span>Settings</span></a></nav>
+</main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#before-you-start">Before you start</a><a class="toc-2" href="#copy-this-computer-s-key">Copy this computer&#x27;s key</a><a class="toc-2" href="#run-the-relay">Run the relay</a><a class="toc-2" href="#give-it-https">Give it HTTPS</a><a class="toc-3" href="#a-computer-at-home-through-a-tunnel">A computer at home, through a tunnel</a><a class="toc-2" href="#keep-it-running">Keep it running</a><a class="toc-2" href="#add-it-to-umbratic">Add it to Umbratic</a><a class="toc-2" href="#pair-your-phone">Pair your phone</a></nav></aside>
+</div>
+<footer class="shell">
+  <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
+  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/how-it-works">How it works</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
+</footer>
+<script type="text/markdown" id="markdown"># Your own server
+
+Run your own relay on a server you control, with your own domain and HTTPS from Caddy. No Cloudflare account is needed.
+
+The relay is one small open-source file in the `relay` folder of [Umbratic on GitHub](https://github.com/Potirniche-Carmine/Umbratic), run by Cloudflare's open-source runtime on your server. It passes on sealed messages it cannot read, and answers only to your computer.
+
+## Before you start
+
+- A small Linux server, such as a VPS
+- A domain name, such as `relay.example.com`, pointed at the server, with ports 80 and 443 open
+- [Node](https://nodejs.org) and [Caddy](https://caddyserver.com) on the server
+
+## Copy this computer's key
+
+1. In Umbratic, open **Settings › Remote** and turn on **Remote control**
+2. Click **Add** beside **Your own server**. The **Relay address** dialog opens
+3. Click **Copy** beside **This computer's key**
+
+The relay calls this key `OWNER`. Leave the dialog open.
+
+## Run the relay
+
+On the server:
+
+1. Download Umbratic and open its `relay` folder:
+
+```sh
+git clone https://github.com/Potirniche-Carmine/Umbratic.git
+cd Umbratic/relay
+```
+
+2. Install what it needs:
+
+```sh
+npm ci
+```
+
+3. Start it, with your key in place of `YOUR-KEY`, and leave it running:
+
+```sh
+npm start -- --owner YOUR-KEY
+```
+
+It listens on `127.0.0.1:8787` only, and keeps its pairings in `relay/state`.
+
+## Give it HTTPS
+
+In another terminal, with your own domain in place of `relay.example.com`:
+
+```sh
+caddy reverse-proxy --from relay.example.com --to 127.0.0.1:8787
+```
+
+Caddy gets a certificate for the domain by itself. Your relay's address is `https://relay.example.com`.
+
+### A computer at home, through a tunnel
+
+No server to rent: run the relay on a computer that stays on, and let a tunnel give it a public HTTPS address in place of Caddy and a domain.
+
+1. Do the steps of [Run the relay](#run-the-relay) on that computer
+2. Open a tunnel to port 8787. With Tailscale installed, this prints an address ending in `ts.net`:
+
+```sh
+tailscale funnel 8787
+```
+
+3. The `https://` address the tunnel prints is your relay's address
+
+Cloudflare Tunnel and ngrok work the same way.
+
+## Keep it running
+
+To keep the relay and Caddy running after you log out and after a restart, run them as services. With systemd, save this as `/etc/systemd/system/umbratic-relay.service`, with your own user, folder and key:
+
+```ini
+[Unit]
+Description=Umbratic relay
+After=network-online.target
+
+[Service]
+User=you
+WorkingDirectory=/home/you/Umbratic/relay
+ExecStart=/usr/bin/npm start -- --owner YOUR-KEY
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then start it:
+
+```sh
+sudo systemctl enable --now umbratic-relay
+```
+
+For Caddy, put this in `/etc/caddy/Caddyfile` and restart Caddy's own service:
+
+```
+relay.example.com {
+    reverse_proxy 127.0.0.1:8787
+}
+```
+
+## Add it to Umbratic
+
+1. In the **Relay address** dialog, paste the relay's `https://` address into **Address**
+2. Click **Use**
+
+Umbratic keeps the address once the relay answers this computer. If it is not accepted, check that the relay was started with this computer's key.
+
+## Pair your phone
+
+1. In **Settings › Remote**, click **Pair a phone**
+2. Open Umbratic on your iPhone and tap **Scan**, then point it at the code
+
+Cannot scan it? Under **Or open this link on your iPhone**, click **Copy** and send yourself the link by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap **Paste a link** in the app.
+
+The code expires after five minutes. Once your phone is listed, click **Done**. To add a second computer, remove the relay, or see its limits, see [Your relay](/docs/remote-control#your-relay).
+</script>
+</body>
+</html>

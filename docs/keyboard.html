@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,30 +40,33 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard" aria-current="page">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Keyboard shortcuts</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard" aria-current="page">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Keyboard shortcuts</h1>
   <p class="lead">Every shortcut in Umbratic. You can change most of them in Settings › Keyboard.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/keyboard.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#channels">Channels</a><a href="#team">Team</a><a href="#app">App</a><a href="#writing">Writing</a><a href="#change-a-shortcut">Change a shortcut</a></nav>
-<h2 id="channels">Channels</h2>
+<h2 id="channels"><a class="anchor" href="#channels">Channels</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">Mac</th><th scope="col">Windows</th></tr></thead><tbody><tr><td>Board</td><td><code>⌘⇧H</code></td><td><code>Ctrl+Shift+H</code></td></tr><tr><td>Jump to a channel</td><td><code>⌘K</code></td><td><code>Ctrl+K</code></td></tr><tr><td>Next channel waiting on you</td><td><code>⌥⇧↓</code></td><td><code>Alt+Shift+↓</code></td></tr><tr><td>Previous channel waiting on you</td><td><code>⌥⇧↑</code></td><td><code>Alt+Shift+↑</code></td></tr><tr><td>New channel</td><td><code>⌘N</code></td><td><code>Ctrl+N</code></td></tr><tr><td>Go to channel 1 to 9</td><td><code>⌘1</code> to <code>⌘9</code></td><td><code>Ctrl+1</code> to <code>Ctrl+9</code></td></tr><tr><td>Remove channel</td><td><code>⌘⇧⌫</code></td><td><code>Ctrl+Shift+Backspace</code></td></tr></tbody></table></div>
-<h2 id="team">Team</h2>
+<h2 id="team"><a class="anchor" href="#team">Team</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">Mac</th><th scope="col">Windows</th></tr></thead><tbody><tr><td>Show or hide members</td><td><code>⌘⇧T</code></td><td><code>Ctrl+Shift+T</code></td></tr><tr><td>Write to the team</td><td><code>⌘L</code></td><td><code>Ctrl+L</code></td></tr><tr><td>Stop the team</td><td><code>⌘.</code></td><td><code>Ctrl+.</code></td></tr></tbody></table></div>
-<h2 id="app">App</h2>
+<h2 id="app"><a class="anchor" href="#app">App</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">Mac</th><th scope="col">Windows</th></tr></thead><tbody><tr><td>Open Settings</td><td><code>⌘,</code></td><td><code>Ctrl+,</code></td></tr><tr><td>Keyboard shortcuts</td><td><code>⌘/</code></td><td><code>Ctrl+/</code></td></tr></tbody></table></div>
-<h2 id="writing">Writing</h2>
+<h2 id="writing"><a class="anchor" href="#writing">Writing</a></h2>
 <p>These follow <strong>Send with Enter</strong> in Settings › General, which starts on.</p>
 <div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">Send with Enter on</th><th scope="col">Send with Enter off</th></tr></thead><tbody><tr><td>Send</td><td><code>Enter</code></td><td><code>⌘Enter</code> or <code>Ctrl+Enter</code></td></tr><tr><td>Send the other way: queue or steer</td><td><code>⌘Enter</code> or <code>Ctrl+Enter</code></td><td><code>⌘⇧Enter</code> or <code>Ctrl+Shift+Enter</code></td></tr><tr><td>New line</td><td><code>Shift+Enter</code></td><td><code>Enter</code></td></tr></tbody></table></div>
 <ul><li><code>@</code> mentions a file, a subagent, a skill or a connector</li><li><code>Esc</code> closes what is open</li><li><code>⌘S</code> or <code>Ctrl+S</code> saves a channel's Notes</li></ul>
-<h2 id="change-a-shortcut">Change a shortcut</h2>
+<h2 id="change-a-shortcut"><a class="anchor" href="#change-a-shortcut">Change a shortcut</a></h2>
 <ol><li>Open <strong>Settings › Keyboard</strong></li><li>Click a shortcut</li><li>Press the keys you want. <code>Esc</code> stops</li></ol>
 <p>A shortcut has to include <code>⌘</code> or <code>⌥</code> on a Mac, or <code>Ctrl</code> or <code>Alt</code> on Windows. Umbratic refuses one that another action already uses, and those kept for the system or for editing text, such as copy and paste.</p>
 <p><strong>Reset shortcuts</strong> puts them all back.</p>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/settings">Settings</a><a class="doc-next" href="/docs/data">Data and privacy</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/local-models"><span>Local models</span></a><a class="doc-next" href="/docs/remote-control"><span>Remote control</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#channels">Channels</a><a class="toc-2" href="#team">Team</a><a class="toc-2" href="#app">App</a><a class="toc-2" href="#writing">Writing</a><a class="toc-2" href="#change-a-shortcut">Change a shortcut</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>

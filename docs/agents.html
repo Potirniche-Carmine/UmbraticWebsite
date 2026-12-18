@@ -28,11 +28,11 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=109">
+  <link rel="stylesheet" href="/assets/site.css?v=110">
   <script src="/assets/site.js?v=104" defer></script>
-  <script src="/assets/docs.js?v=1" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
 </head>
-<body>
+<body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
@@ -40,36 +40,39 @@
   <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
-<nav class="docs-menu" aria-label="Docs"><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/channels">Channels and your team</a><a href="/docs/direct-messages">Direct Messages</a><a href="/docs/board">Board and automations</a><a href="/docs/agents" aria-current="page">Your AI CLIs</a><a href="/docs/local-models">Local models</a><a href="/docs/remote-control">Remote control</a><a href="/docs/relay">Run your own relay</a><a href="/docs/settings">Settings</a><a href="/docs/keyboard">Keyboard shortcuts</a><a href="/docs/data">Data and privacy</a></nav>
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Your AI CLIs</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents" aria-current="page">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Your AI CLIs</h1>
   <p class="lead">Every agent in Umbratic is a coding CLI you already have, signed in with your own account and running with its own tools on the plan you already pay for.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/agents.md">View as Markdown</a></div>
 </div>
-<nav class="doc-contents" aria-label="On this page"><a href="#the-five-clis">The five CLIs</a><a href="#connections">Connections</a><a href="#usage-limits">Usage limits</a><a href="#models">Models</a><a href="#browser-access">Browser access</a><a href="#what-agents-may-do">What agents may do</a></nav>
-<h2 id="the-five-clis">The five CLIs</h2>
+<h2 id="the-five-clis"><a class="anchor" href="#the-five-clis">The five CLIs</a></h2>
 <ul><li><strong>Claude Code</strong></li><li><strong>Codex</strong></li><li><strong>Antigravity</strong></li><li><strong>Grok Build</strong></li><li><strong>OpenCode</strong>, which runs the providers you set up in it, and <a href="/docs/local-models">local models</a></li></ul>
 <p>You need at least one. A team can mix them, and that is where Umbratic helps most: work spread over several subscriptions, and one AI checking another's.</p>
-<h2 id="connections">Connections</h2>
+<h2 id="connections"><a class="anchor" href="#connections">Connections</a></h2>
 <p><strong>Settings › Connections</strong> lists them. Click a CLI to open its page.</p>
 <ul><li><strong>Install</strong>, <strong>Sign in</strong> and <strong>Sign out</strong> use the CLI's own commands</li><li>Umbratic tells you when a CLI has an update</li><li><strong>Manage plan</strong> opens the CLI's own plan page</li></ul>
 <p>Each CLI's page has three tabs:</p>
 <div class="table"><table><thead><tr><th scope="col">Tab</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><strong>Plugins</strong></td><td>The CLI's plugins: install, enable, disable, remove</td></tr><tr><td><strong>Connectors</strong></td><td>MCP servers the CLI can use. <strong>Add connector…</strong> adds one</td></tr><tr><td><strong>Skills</strong></td><td>The skills that CLI can read</td></tr></tbody></table></div>
-<h2 id="usage-limits">Usage limits</h2>
+<h2 id="usage-limits"><a class="anchor" href="#usage-limits">Usage limits</a></h2>
 <p>The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Click one for each limit, how full it is, and when it resets.</p>
 <p>With members on <strong>Auto</strong>, Umbratic keeps the team where there is room and moves work when a CLI reaches its limit. See <a href="/docs/channels#auto">Auto</a>.</p>
-<h2 id="models">Models</h2>
+<h2 id="models"><a class="anchor" href="#models">Models</a></h2>
 <p>Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model. <strong>Auto</strong> is first, and your current model is listed right under it so changing its effort takes one click.</p>
-<h2 id="browser-access">Browser access</h2>
+<h2 id="browser-access"><a class="anchor" href="#browser-access">Browser access</a></h2>
 <p>Agents can browse web pages with Playwright.</p>
 <ol><li>Open <strong>Settings › General</strong> and turn on <strong>Browser access</strong></li><li>If Umbratic asks to download Chromium, click <strong>Download</strong></li><li>Choose which CLIs may browse with the switch beside each</li></ol>
 <p><strong>Browser</strong> chooses which browser they use: Chromium, Google Chrome or Microsoft Edge, of those you have.</p>
 <p>When an agent opens a browser, a <strong>Browser</strong> row appears in the <strong>Running</strong> card at the right of the chat. Click it to watch the page live.</p>
-<h2 id="what-agents-may-do">What agents may do</h2>
+<h2 id="what-agents-may-do"><a class="anchor" href="#what-agents-may-do">What agents may do</a></h2>
 <p>The <strong>Access</strong> control at the foot of the message box sets it for every agent: <strong>Read</strong>, <strong>Auto</strong> or <strong>Full</strong>. See <a href="/docs/channels#access-what-agents-may-do">Access</a>.</p>
-<nav class="doc-turn" aria-label="More docs"><a class="doc-previous" href="/docs/board">Board and automations</a><a class="doc-next" href="/docs/local-models">Local models</a></nav>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/direct-messages"><span>Direct Messages</span></a><a class="doc-next" href="/docs/board"><span>Board and automations</span></a></nav>
 </main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#the-five-clis">The five CLIs</a><a class="toc-2" href="#connections">Connections</a><a class="toc-2" href="#usage-limits">Usage limits</a><a class="toc-2" href="#models">Models</a><a class="toc-2" href="#browser-access">Browser access</a><a class="toc-2" href="#what-agents-may-do">What agents may do</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>

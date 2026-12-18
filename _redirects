@@ -6,3 +6,6 @@
 /principles.html / 301
 /remote /docs/remote-control 301
 /remote.html /docs/remote-control 301
+/docs/relay /docs/remote-control 301
+/docs/relay.html /docs/remote-control 301
+/docs/relay.md /docs/remote-control.md 301

@@ -1,8 +1,8 @@
 # Remote control
 
-Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer over your own Tailscale network, or through a relay you run yourself.
+Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer one of three ways, and everything between them is encrypted end to end.
 
-Remote control is off until you turn it on. Umbratic has no account and runs no server: nothing of yours passes through us. Everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it.
+Remote control is off until you turn it on. Umbratic has no account and runs no server, so nothing of yours passes through us.
 
 ## What you can do from your iPhone
 
@@ -16,46 +16,106 @@ Settings, sign-ins, installs, files on your computer, and applying or pushing ch
 
 Your computer has to be on, with Umbratic open.
 
-## Set up with Tailscale
+## Choose a way
 
-Tailscale is the simple way. It is a free app that puts your own devices on a private network, so your iPhone can reach your computer from anywhere.
+Open **Settings › Remote** and turn on **Remote control**. Three ways are listed. Pick one. **Setup guide** there opens these pages.
 
-1. Install [Tailscale](https://tailscale.com/download) on your computer and on your iPhone
-2. Sign in to the same Tailscale account on both
-3. In Umbratic on your computer, open **Settings › Remote** and turn on **Remote control**
-4. Click **Use** beside **Tailscale**
-5. Click **Pair a phone**
-6. Open Umbratic on your iPhone and scan the code
+| Way | Costs | What you run | Choose it when |
+| --- | --- | --- | --- |
+| [Tailscale](/docs/remote-tailscale) | Free | Nothing | You can install Tailscale on both devices. The easiest |
+| [Cloudflare](/docs/remote-cloudflare) | Free plan | A relay on your Cloudflare account | You would rather not use Tailscale |
+| [Your own server](/docs/remote-server) | Your server | A relay on your server, behind Caddy | You want everything on machines you run |
 
-Your iPhone now reaches your computer directly. Keep Tailscale on, on both.
-
-If Umbratic says **Not running on this computer**, open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks.
-
-## Set up with your own relay
-
-If you would rather not use Tailscale, run the small open-source relay yourself. It passes on encrypted messages it cannot read, and it answers to your computer alone.
-
-1. In **Settings › Remote**, turn on **Remote control**
-2. Click **Add** beside **Relay address**
-3. Click **Copy** to copy this computer's key. The relay needs it
-4. Set the relay up: see [Run your own relay](/docs/relay)
-5. Paste the relay's address into the same dialog and click **Use**
-6. Click **Pair a phone**, then open Umbratic on your iPhone and scan the code
-
-## Pair, remove, and turn off
-
-- **Pair a phone** shows a code for five minutes. One code pairs one phone
-- A computer can have up to 3 phones
-- **Remove** beside a phone shuts it out at once. To use it again, pair it again
-- **Remove** beside Tailscale or the relay removes every phone
-- Turning **Remote control** off closes every connection at once. Your phones stay paired and return when you turn it on again
+With Tailscale, Umbratic serves the connection itself. The other two are a **relay**: a small open-source program you run, which passes sealed messages between your phone and your computer and answers only to your computer.
 
 ## How it stays private
 
-- Your iPhone and your computer agree on keys when you scan the code. From then on every message between them is sealed with AES-256, and only those two can open it
+- Your iPhone and your computer agree on keys when you pair. From then on every message between them is sealed with AES-256, and only those two can open it
 - A phone is let in only if it holds the key your computer took from it when you paired
+- A phone may do only what is listed above. Everything else is refused by your computer
 - Your phone's keys are kept in the iPhone's Keychain, behind Face ID
-- With Tailscale, Umbratic listens only on your computer's Tailscale address. Other devices on your Tailscale network get nothing from it without a pairing
-- A relay sees which devices connect and how much they send, and nothing of what they say
 
-More in [Data and privacy](/docs/data).
+### What a relay sees
+
+A relay sees the public keys of your computers and phones, each phone's name, when a device is connected, how much it sends, and the addresses devices connect from, as any web server does. It keeps none of the addresses and logs nothing.
+
+It cannot see what you ask, what your agents answer, or your files. It holds no key that opens a message, and none that lets it speak for a device.
+
+To someone who only found its address, a relay shows nothing: every request is answered as not found.
+
+### With Tailscale
+
+Umbratic listens only on your computer's Tailscale address. Other devices on your Tailscale network get nothing from it without a pairing.
+
+## Pair a phone
+
+Once a way is set up:
+
+1. In **Settings › Remote**, click **Pair a phone**. A QR code appears, with the pairing link under **Or open this link on your iPhone**
+2. Open Umbratic on your iPhone and tap **Scan**, then point it at the code
+
+If you cannot scan the code, click **Copy** beside the link and send it to yourself by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap **Paste a link** in the app.
+
+Once your phone is listed, click **Done**.
+
+- A pairing expires after five minutes. One code pairs one phone
+- A computer can have up to 3 phones
+- Each paired phone is listed in **Settings › Remote**
+
+## Remove a phone
+
+- **Remove** beside a phone shuts it out at once. To use it again, pair it again
+- **Remove** beside the way you use removes every phone
+- Turning **Remote control** off closes every connection at once. Your phones stay paired, and come back when you turn it on again
+
+Removing a relay in Umbratic does not delete it. See [Remove a relay](#remove-a-relay).
+
+## Your relay
+
+These apply to a relay on [Cloudflare](/docs/remote-cloudflare) or on [your own server](/docs/remote-server).
+
+### A second computer
+
+A relay can answer to several computers. Its `OWNER` takes each computer's key, separated by commas. Copy each key from **Settings › Remote** on that computer.
+
+- On Cloudflare, deploy again with all of them, or change `OWNER` under **Workers › your relay › Settings › Variables**. A deploy sets `OWNER` to exactly what you give it:
+
+```sh
+npx wrangler deploy --var OWNER:FIRST-KEY,SECOND-KEY
+```
+
+- On your own server, start it with all of them: `npm start -- --owner FIRST-KEY,SECOND-KEY`
+
+Each computer sees and removes only its own phones. Taking a key out of `OWNER` cuts that computer and its phones off until you put it back.
+
+### Remove a relay
+
+- On Cloudflare, delete the Worker: **Workers › your relay › Settings › Delete**
+- On your own server, stop it and delete its `relay/state` folder
+
+Either deletes every pairing with it.
+
+### Limits
+
+A relay counts what your devices send it each UTC day, and slows your computer's updates so a day's use stays inside Cloudflare's free plan.
+
+| Messages that day | Your computer sends updates |
+| --- | --- |
+| Up to 800,000 | Up to four times a second |
+| Up to 1,400,000 | Once a second |
+| Up to 1,600,000 | Every five seconds |
+| At 1,600,000 | Phones wait until midnight UTC |
+
+A phone connected all day uses about a fifth of that. A phone left untouched for two minutes is sent less, and after ten minutes it pauses until you touch it.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| **Not running on this computer** beside Tailscale | Click **Get Tailscale**, or open Tailscale on your computer and sign in |
+| The iPhone cannot reach the computer over Tailscale | Turn Tailscale on, on the iPhone, in the same tailnet. On Windows, allow Umbratic through the firewall if Windows asks |
+| The relay address is not accepted | In **Address**, use the `https://` address alone, with no path. Check that the relay's `OWNER` holds **This computer's key** |
+| The pairing code expired | Click **Pair a phone** again |
+| The phone says it is no longer paired | Pair it again |
+| The phone says it is paused | Touch it. It reconnects |
+| The phone waits until midnight UTC | Your relay reached its daily limit |
