@@ -50,9 +50,9 @@ Models that run on your computer. See [Local models](/docs/local-models).
 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
-| **Remote control** | Off | Lets your iPhone reach this computer |
+| **Remote control** | Off | Lets your other computers and iPhone reach this computer |
 
-With it on, choose how your iPhone reaches this computer: **Tailscale**, **Cloudflare**, or **Your own server**. See [Remote control](/docs/remote-control).
+With it on, choose how your devices reach this computer: **Tailscale**, **Cloudflare**, or **Your own server**. See [Remote control](/docs/remote-control).
 
 ## Keyboard
 

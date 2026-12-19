@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Remote control | Umbratic Docs</title>
-  <meta name="description" content="Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer one of three ways, and everything between them is encrypted end to end">
+  <meta name="description" content="Use Umbratic on your computer from another computer or your iPhone. Your devices reach it over your own Tailscale network or through a relay you run, and everything between them is encrypted end to end">
   <meta name="robots" content="max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Umbratic">
   <meta property="og:title" content="Remote control | Umbratic Docs">
-  <meta property="og:description" content="Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer one of three ways, and everything between them is encrypted end to end">
+  <meta property="og:description" content="Use Umbratic on your computer from another computer or your iPhone. Your devices reach it over your own Tailscale network or through a relay you run, and everything between them is encrypted end to end">
   <meta property="og:url" content="https://umbratic.ai/docs/remote-control">
   <meta property="og:image" content="https://umbratic.ai/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Remote control | Umbratic Docs">
-  <meta name="twitter:description" content="Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer one of three ways, and everything between them is encrypted end to end">
+  <meta name="twitter:description" content="Use Umbratic on your computer from another computer or your iPhone. Your devices reach it over your own Tailscale network or through a relay you run, and everything between them is encrypted end to end">
   <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
@@ -47,34 +47,37 @@
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Remote control</h1>
-  <p class="lead">Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer one of three ways, and everything between them is encrypted end to end.</p>
+  <p class="lead">Use Umbratic on your computer from another computer or your iPhone. Your devices reach it over your own Tailscale network or through a relay you run, and everything between them is encrypted end to end.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/remote-control.md">View as Markdown</a></div>
 </div>
 <p>Remote control is off until you turn it on. Umbratic has no account and runs no server, so nothing of yours passes through us.</p>
-<h2 id="what-you-can-do-from-your-iphone"><a class="anchor" href="#what-you-can-do-from-your-iphone">What you can do from your iPhone</a></h2>
+<h2 id="what-you-can-do-remotely"><a class="anchor" href="#what-you-can-do-remotely">What you can do remotely</a></h2>
 <ul><li>Read your channels and direct messages</li><li>Send messages, dictate with the microphone, and start new chats</li><li>Answer what your agents ask, such as allowing a command</li><li>See the Board and what each task changed</li><li>Stop a task</li></ul>
-<p>Settings, sign-ins, installs, files on your computer, and applying or pushing changes stay on the computer. The phone cannot reach them.</p>
+<p>From <strong>another computer</strong> under <strong>Environments</strong>, you also have full control over that computer's coding agents, local models, channels, folders, team, and git changes (while pairing and microphone controls stay local). From <strong>iPhone</strong>, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.</p>
 <p>Your computer has to be on, with Umbratic open.</p>
 <h2 id="choose-a-way"><a class="anchor" href="#choose-a-way">Choose a way</a></h2>
 <p>Open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong>. Three ways are listed. Pick one. <strong>Setup guide</strong> there opens these pages.</p>
-<div class="table"><table><thead><tr><th scope="col">Way</th><th scope="col">Costs</th><th scope="col">What you run</th><th scope="col">Choose it when</th></tr></thead><tbody><tr><td><a href="/docs/remote-tailscale">Tailscale</a></td><td>Free</td><td>Nothing</td><td>You can install Tailscale on both devices. The easiest</td></tr><tr><td><a href="/docs/remote-cloudflare">Cloudflare</a></td><td>Free plan</td><td>A relay on your Cloudflare account</td><td>You would rather not use Tailscale</td></tr><tr><td><a href="/docs/remote-server">Your own server</a></td><td>Your server</td><td>A relay on your server, behind Caddy</td><td>You want everything on machines you run</td></tr></tbody></table></div>
-<p>With Tailscale, Umbratic serves the connection itself. The other two are a <strong>relay</strong>: a small open-source program you run, which passes sealed messages between your phone and your computer and answers only to your computer.</p>
+<div class="table"><table><thead><tr><th scope="col">Way</th><th scope="col">Costs</th><th scope="col">What you run</th><th scope="col">Choose it when</th></tr></thead><tbody><tr><td><a href="/docs/remote-tailscale">Tailscale</a></td><td>Free</td><td>Nothing</td><td>You want the easiest, direct connection from anywhere with no public ports</td></tr><tr><td><a href="/docs/remote-cloudflare">Cloudflare</a></td><td>Free plan</td><td>A relay on your Cloudflare account</td><td>You want a relay on Cloudflare instead of Tailscale</td></tr><tr><td><a href="/docs/remote-server">Your own server</a></td><td>Your server</td><td>A relay on your server, behind Caddy</td><td>You want everything on machines you run</td></tr></tbody></table></div>
+<p>With Tailscale, Umbratic serves the connection itself over your private tailnet. The other two are a <strong>relay</strong>: a small open-source program you run, which passes sealed messages between your devices and answers only to your computer.</p>
 <h2 id="how-it-stays-private"><a class="anchor" href="#how-it-stays-private">How it stays private</a></h2>
-<ul><li>Your iPhone and your computer agree on keys when you pair. From then on every message between them is sealed with AES-256, and only those two can open it</li><li>A phone is let in only if it holds the key your computer took from it when you paired</li><li>A phone may do only what is listed above. Everything else is refused by your computer</li><li>Your phone's keys are kept in the iPhone's Keychain, behind Face ID</li></ul>
+<ul><li>Your devices agree on keys when you pair. From then on every message between them is sealed with AES-256, and only those two can open it</li><li>A device is let in only if it holds the key your computer took from it when you paired</li><li>A remote device may do only what is listed above. Everything else is refused by your computer</li><li>On iPhone, keys are kept in the Keychain behind Face ID; on another computer, they stay in Umbratic's own data folder</li></ul>
 <h3 id="what-a-relay-sees"><a class="anchor" href="#what-a-relay-sees">What a relay sees</a></h3>
-<p>A relay sees the public keys of your computers and phones, each phone's name, when a device is connected, how much it sends, and the addresses devices connect from, as any web server does. It keeps none of the addresses and logs nothing.</p>
+<p>A relay sees the public keys of your computers and paired devices, each device's name, when a device is connected, how much it sends, and the addresses devices connect from, as any web server does. It keeps none of the addresses and logs nothing.</p>
 <p>It cannot see what you ask, what your agents answer, or your files. It holds no key that opens a message, and none that lets it speak for a device.</p>
 <p>To someone who only found its address, a relay shows nothing: every request is answered as not found.</p>
 <h3 id="with-tailscale"><a class="anchor" href="#with-tailscale">With Tailscale</a></h3>
-<p>Umbratic listens only on your computer's Tailscale address. Other devices on your Tailscale network get nothing from it without a pairing.</p>
-<h2 id="pair-a-phone"><a class="anchor" href="#pair-a-phone">Pair a phone</a></h2>
+<p>Umbratic listens only on your computer's Tailscale address, and only while <strong>Remote control</strong> is on. Other devices on your Tailscale network get nothing from it without a pairing.</p>
+<h2 id="pair-a-device"><a class="anchor" href="#pair-a-device">Pair a device</a></h2>
 <p>Once a way is set up:</p>
-<ol><li>In <strong>Settings › Remote</strong>, click <strong>Pair a phone</strong>. A QR code appears, with the pairing link under <strong>Or open this link on your iPhone</strong></li><li>Open Umbratic on your iPhone and tap <strong>Scan</strong>, then point it at the code</li></ol>
-<p>If you cannot scan the code, click <strong>Copy</strong> beside the link and send it to yourself by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap <strong>Paste a link</strong> in the app.</p>
-<p>Once your phone is listed, click <strong>Done</strong>.</p>
-<ul><li>A pairing expires after five minutes. One code pairs one phone</li><li>A computer can have up to 3 phones</li><li>Each paired phone is listed in <strong>Settings › Remote</strong></li></ul>
-<h2 id="remove-a-phone"><a class="anchor" href="#remove-a-phone">Remove a phone</a></h2>
-<ul><li><strong>Remove</strong> beside a phone shuts it out at once. To use it again, pair it again</li><li><strong>Remove</strong> beside the way you use removes every phone</li><li>Turning <strong>Remote control</strong> off closes every connection at once. Your phones stay paired, and come back when you turn it on again</li></ul>
+<ol><li>In <strong>Settings › Remote</strong>, click <strong>Pair a device</strong>. A QR code and a <strong>16-word pairing phrase</strong> of common everyday words appear</li><li>On another computer, click <strong>+</strong> beside <strong>Environments</strong> in the sidebar (<strong>Add environment</strong>), enter the 16-word phrase (click <strong>Copy phrase</strong> to copy it), and click <strong>Add</strong></li><li>On iPhone, open Umbratic and tap <strong>Scan</strong> to scan the QR code — or tap <strong>Enter phrase</strong> to type or paste the 16 words</li></ol>
+<p>When using <strong>Cloudflare</strong> or <strong>Your own server</strong>, <strong>Pair a device</strong> also shows your <strong>Relay address</strong>; enter it beside the phrase when pairing. Over Tailscale, the 16-word phrase already carries your computer's Tailscale address, and <strong>Add environment</strong> also offers <strong>Custom address</strong> if you want to connect with a specific Tailscale IP or MagicDNS name.</p>
+<p>Once your device is listed, click <strong>Done</strong>.</p>
+<ul><li>A pairing expires after five minutes. One phrase or QR pairs one device</li><li>A computer can have up to 16 paired devices over Tailscale, or up to 3 through a Cloudflare relay</li><li>Each paired device is listed in <strong>Settings › Remote</strong></li></ul>
+<h2 id="environments-in-the-sidebar"><a class="anchor" href="#environments-in-the-sidebar">Environments in the sidebar</a></h2>
+<p>On a Mac or Windows PC, paired computers appear under <strong>Environments</strong> in the sidebar beside <strong>This Mac</strong> (<strong>This PC</strong> on Windows).</p>
+<ul><li>Tailscale environments stay connected in the background, and relay environments stay connected once opened, so switching between computers is immediate</li><li>A green dot means the computer is online; a red dot means it is offline</li><li>Right-click an environment, or click its <strong>⋯</strong>, to <strong>Rename…</strong> or <strong>Remove…</strong> it</li></ul>
+<h2 id="remove-a-device"><a class="anchor" href="#remove-a-device">Remove a device</a></h2>
+<ul><li><strong>Remove</strong> beside a device shuts it out at once. To use it again, pair it again</li><li><strong>Remove</strong> beside the way you use removes every paired device</li><li>Turning <strong>Remote control</strong> off closes every connection at once. Your devices stay paired, and come back when you turn it on again</li></ul>
 <p>Removing a relay in Umbratic does not delete it. See <a href="#remove-a-relay">Remove a relay</a>.</p>
 <h2 id="your-relay"><a class="anchor" href="#your-relay">Your relay</a></h2>
 <p>These apply to a relay on <a href="/docs/remote-cloudflare">Cloudflare</a> or on <a href="/docs/remote-server">your own server</a>.</p>
@@ -83,19 +86,19 @@
 <ul><li>On Cloudflare, deploy again with all of them, or change <code>OWNER</code> under <strong>Workers › your relay › Settings › Variables</strong>. A deploy sets <code>OWNER</code> to exactly what you give it:</li></ul>
 <pre data-language="sh"><code>npx wrangler deploy --var OWNER:FIRST-KEY,SECOND-KEY</code></pre>
 <ul><li>On your own server, start it with all of them: <code>npm start -- --owner FIRST-KEY,SECOND-KEY</code></li></ul>
-<p>Each computer sees and removes only its own phones. Taking a key out of <code>OWNER</code> cuts that computer and its phones off until you put it back.</p>
+<p>Each computer sees and removes only its own paired devices. Taking a key out of <code>OWNER</code> cuts that computer and its devices off until you put it back.</p>
 <h3 id="remove-a-relay"><a class="anchor" href="#remove-a-relay">Remove a relay</a></h3>
 <ul><li>On Cloudflare, delete the Worker: <strong>Workers › your relay › Settings › Delete</strong></li><li>On your own server, stop it and delete its pairings: the <code>relay/state</code> folder, or <code>/var/lib/umbratic-relay</code> when it runs as a service</li></ul>
 <p>Either deletes every pairing with it.</p>
 <h3 id="limits"><a class="anchor" href="#limits">Limits</a></h3>
 <p>A relay counts what your devices send it each UTC day, and slows your computer's updates so a day's use stays inside Cloudflare's free plan.</p>
-<div class="table"><table><thead><tr><th scope="col">Messages that day</th><th scope="col">Your computer sends updates</th></tr></thead><tbody><tr><td>Up to 800,000</td><td>Up to four times a second</td></tr><tr><td>Up to 1,400,000</td><td>Once a second</td></tr><tr><td>Up to 1,600,000</td><td>Every five seconds</td></tr><tr><td>At 1,600,000</td><td>Phones wait until midnight UTC</td></tr></tbody></table></div>
-<p>A phone connected all day uses about a fifth of that. A phone left untouched for two minutes is sent less, and after ten minutes it pauses until you touch it.</p>
+<div class="table"><table><thead><tr><th scope="col">Messages that day</th><th scope="col">Your computer sends updates</th></tr></thead><tbody><tr><td>Up to 800,000</td><td>Up to four times a second</td></tr><tr><td>Up to 1,400,000</td><td>Once a second</td></tr><tr><td>Up to 1,600,000</td><td>Every five seconds</td></tr><tr><td>At 1,600,000</td><td>Remote devices wait until midnight UTC</td></tr></tbody></table></div>
+<p>A device connected all day uses about a fifth of that. A device left untouched for two minutes is sent less, and after ten minutes it pauses until you touch or click it.</p>
 <h2 id="troubleshooting"><a class="anchor" href="#troubleshooting">Troubleshooting</a></h2>
-<div class="table"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><strong>Not running on this computer</strong> beside Tailscale</td><td>Click <strong>Get Tailscale</strong>, or open Tailscale on your computer and sign in</td></tr><tr><td>The iPhone cannot reach the computer over Tailscale</td><td>Turn Tailscale on, on the iPhone, in the same tailnet. On Windows, allow Umbratic through the firewall if Windows asks</td></tr><tr><td>The relay address is not accepted</td><td>In <strong>Address</strong>, use the <code>https://</code> address alone, with no path. Check that the relay's <code>OWNER</code> holds <strong>This computer's key</strong></td></tr><tr><td>The pairing code expired</td><td>Click <strong>Pair a phone</strong> again</td></tr><tr><td>The phone says it is no longer paired</td><td>Pair it again</td></tr><tr><td>The phone says it is paused</td><td>Touch it. It reconnects</td></tr><tr><td>The phone waits until midnight UTC</td><td>Your relay reached its daily limit</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><strong>Not running on this computer</strong> beside Tailscale</td><td>Click <strong>Get Tailscale</strong>, or open Tailscale on your computer and sign in</td></tr><tr><td>Another computer or iPhone cannot reach the computer over Tailscale</td><td>Turn Tailscale on, on both devices, in the same tailnet. On Windows, allow Umbratic through the firewall if Windows asks after turning on <strong>Remote control</strong></td></tr><tr><td>The relay address is not accepted</td><td>In <strong>Address</strong>, use the <code>https://</code> address alone, with no path. Check that the relay's <code>OWNER</code> holds <strong>This computer's key</strong></td></tr><tr><td>The pairing phrase says it does not check out</td><td>Check the spelling and order of the 16 words, or click <strong>Copy phrase</strong></td></tr><tr><td>The pairing expired</td><td>Click <strong>Pair a device</strong> again</td></tr><tr><td>The device says it is no longer paired</td><td>Pair it again</td></tr><tr><td>The device says it is paused</td><td>Click or tap it. It reconnects</td></tr><tr><td>The device waits until midnight UTC</td><td>Your relay reached its daily limit</td></tr></tbody></table></div>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/keyboard"><span>Keyboard shortcuts</span></a><a class="doc-next" href="/docs/remote-tailscale"><span>Tailscale</span></a></nav>
 </main>
-<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-can-do-from-your-iphone">What you can do from your iPhone</a><a class="toc-2" href="#choose-a-way">Choose a way</a><a class="toc-2" href="#how-it-stays-private">How it stays private</a><a class="toc-3" href="#what-a-relay-sees">What a relay sees</a><a class="toc-3" href="#with-tailscale">With Tailscale</a><a class="toc-2" href="#pair-a-phone">Pair a phone</a><a class="toc-2" href="#remove-a-phone">Remove a phone</a><a class="toc-2" href="#your-relay">Your relay</a><a class="toc-3" href="#a-second-computer">A second computer</a><a class="toc-3" href="#remove-a-relay">Remove a relay</a><a class="toc-3" href="#limits">Limits</a><a class="toc-2" href="#troubleshooting">Troubleshooting</a></nav></aside>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-can-do-remotely">What you can do remotely</a><a class="toc-2" href="#choose-a-way">Choose a way</a><a class="toc-2" href="#how-it-stays-private">How it stays private</a><a class="toc-3" href="#what-a-relay-sees">What a relay sees</a><a class="toc-3" href="#with-tailscale">With Tailscale</a><a class="toc-2" href="#pair-a-device">Pair a device</a><a class="toc-2" href="#environments-in-the-sidebar">Environments in the sidebar</a><a class="toc-2" href="#remove-a-device">Remove a device</a><a class="toc-2" href="#your-relay">Your relay</a><a class="toc-3" href="#a-second-computer">A second computer</a><a class="toc-3" href="#remove-a-relay">Remove a relay</a><a class="toc-3" href="#limits">Limits</a><a class="toc-2" href="#troubleshooting">Troubleshooting</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -103,11 +106,11 @@
 </footer>
 <script type="text/markdown" id="markdown"># Remote control
 
-Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer one of three ways, and everything between them is encrypted end to end.
+Use Umbratic on your computer from another computer or your iPhone. Your devices reach it over your own Tailscale network or through a relay you run, and everything between them is encrypted end to end.
 
 Remote control is off until you turn it on. Umbratic has no account and runs no server, so nothing of yours passes through us.
 
-## What you can do from your iPhone
+## What you can do remotely
 
 - Read your channels and direct messages
 - Send messages, dictate with the microphone, and start new chats
@@ -115,7 +118,7 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 - See the Board and what each task changed
 - Stop a task
 
-Settings, sign-ins, installs, files on your computer, and applying or pushing changes stay on the computer. The phone cannot reach them.
+From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, channels, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
 
 Your computer has to be on, with Umbratic open.
 
@@ -125,22 +128,22 @@ Open **Settings › Remote** and turn on **Remote control**. Three ways are list
 
 | Way | Costs | What you run | Choose it when |
 | --- | --- | --- | --- |
-| [Tailscale](/docs/remote-tailscale) | Free | Nothing | You can install Tailscale on both devices. The easiest |
-| [Cloudflare](/docs/remote-cloudflare) | Free plan | A relay on your Cloudflare account | You would rather not use Tailscale |
+| [Tailscale](/docs/remote-tailscale) | Free | Nothing | You want the easiest, direct connection from anywhere with no public ports |
+| [Cloudflare](/docs/remote-cloudflare) | Free plan | A relay on your Cloudflare account | You want a relay on Cloudflare instead of Tailscale |
 | [Your own server](/docs/remote-server) | Your server | A relay on your server, behind Caddy | You want everything on machines you run |
 
-With Tailscale, Umbratic serves the connection itself. The other two are a **relay**: a small open-source program you run, which passes sealed messages between your phone and your computer and answers only to your computer.
+With Tailscale, Umbratic serves the connection itself over your private tailnet. The other two are a **relay**: a small open-source program you run, which passes sealed messages between your devices and answers only to your computer.
 
 ## How it stays private
 
-- Your iPhone and your computer agree on keys when you pair. From then on every message between them is sealed with AES-256, and only those two can open it
-- A phone is let in only if it holds the key your computer took from it when you paired
-- A phone may do only what is listed above. Everything else is refused by your computer
-- Your phone's keys are kept in the iPhone's Keychain, behind Face ID
+- Your devices agree on keys when you pair. From then on every message between them is sealed with AES-256, and only those two can open it
+- A device is let in only if it holds the key your computer took from it when you paired
+- A remote device may do only what is listed above. Everything else is refused by your computer
+- On iPhone, keys are kept in the Keychain behind Face ID; on another computer, they stay in Umbratic's own data folder
 
 ### What a relay sees
 
-A relay sees the public keys of your computers and phones, each phone's name, when a device is connected, how much it sends, and the addresses devices connect from, as any web server does. It keeps none of the addresses and logs nothing.
+A relay sees the public keys of your computers and paired devices, each device's name, when a device is connected, how much it sends, and the addresses devices connect from, as any web server does. It keeps none of the addresses and logs nothing.
 
 It cannot see what you ask, what your agents answer, or your files. It holds no key that opens a message, and none that lets it speak for a device.
 
@@ -148,28 +151,37 @@ To someone who only found its address, a relay shows nothing: every request is a
 
 ### With Tailscale
 
-Umbratic listens only on your computer's Tailscale address. Other devices on your Tailscale network get nothing from it without a pairing.
+Umbratic listens only on your computer's Tailscale address, and only while **Remote control** is on. Other devices on your Tailscale network get nothing from it without a pairing.
 
-## Pair a phone
+## Pair a device
 
 Once a way is set up:
 
-1. In **Settings › Remote**, click **Pair a phone**. A QR code appears, with the pairing link under **Or open this link on your iPhone**
-2. Open Umbratic on your iPhone and tap **Scan**, then point it at the code
+1. In **Settings › Remote**, click **Pair a device**. A QR code and a **16-word pairing phrase** of common everyday words appear
+2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the 16-word phrase (click **Copy phrase** to copy it), and click **Add**
+3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 
-If you cannot scan the code, click **Copy** beside the link and send it to yourself by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap **Paste a link** in the app.
+When using **Cloudflare** or **Your own server**, **Pair a device** also shows your **Relay address**; enter it beside the phrase when pairing. Over Tailscale, the 16-word phrase already carries your computer's Tailscale address, and **Add environment** also offers **Custom address** if you want to connect with a specific Tailscale IP or MagicDNS name.
 
-Once your phone is listed, click **Done**.
+Once your device is listed, click **Done**.
 
-- A pairing expires after five minutes. One code pairs one phone
-- A computer can have up to 3 phones
-- Each paired phone is listed in **Settings › Remote**
+- A pairing expires after five minutes. One phrase or QR pairs one device
+- A computer can have up to 16 paired devices over Tailscale, or up to 3 through a Cloudflare relay
+- Each paired device is listed in **Settings › Remote**
 
-## Remove a phone
+## Environments in the sidebar
 
-- **Remove** beside a phone shuts it out at once. To use it again, pair it again
-- **Remove** beside the way you use removes every phone
-- Turning **Remote control** off closes every connection at once. Your phones stay paired, and come back when you turn it on again
+On a Mac or Windows PC, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows).
+
+- Tailscale environments stay connected in the background, and relay environments stay connected once opened, so switching between computers is immediate
+- A green dot means the computer is online; a red dot means it is offline
+- Right-click an environment, or click its **⋯**, to **Rename…** or **Remove…** it
+
+## Remove a device
+
+- **Remove** beside a device shuts it out at once. To use it again, pair it again
+- **Remove** beside the way you use removes every paired device
+- Turning **Remote control** off closes every connection at once. Your devices stay paired, and come back when you turn it on again
 
 Removing a relay in Umbratic does not delete it. See [Remove a relay](#remove-a-relay).
 
@@ -189,7 +201,7 @@ npx wrangler deploy --var OWNER:FIRST-KEY,SECOND-KEY
 
 - On your own server, start it with all of them: `npm start -- --owner FIRST-KEY,SECOND-KEY`
 
-Each computer sees and removes only its own phones. Taking a key out of `OWNER` cuts that computer and its phones off until you put it back.
+Each computer sees and removes only its own paired devices. Taking a key out of `OWNER` cuts that computer and its devices off until you put it back.
 
 ### Remove a relay
 
@@ -207,21 +219,22 @@ A relay counts what your devices send it each UTC day, and slows your computer's
 | Up to 800,000 | Up to four times a second |
 | Up to 1,400,000 | Once a second |
 | Up to 1,600,000 | Every five seconds |
-| At 1,600,000 | Phones wait until midnight UTC |
+| At 1,600,000 | Remote devices wait until midnight UTC |
 
-A phone connected all day uses about a fifth of that. A phone left untouched for two minutes is sent less, and after ten minutes it pauses until you touch it.
+A device connected all day uses about a fifth of that. A device left untouched for two minutes is sent less, and after ten minutes it pauses until you touch or click it.
 
 ## Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
 | **Not running on this computer** beside Tailscale | Click **Get Tailscale**, or open Tailscale on your computer and sign in |
-| The iPhone cannot reach the computer over Tailscale | Turn Tailscale on, on the iPhone, in the same tailnet. On Windows, allow Umbratic through the firewall if Windows asks |
+| Another computer or iPhone cannot reach the computer over Tailscale | Turn Tailscale on, on both devices, in the same tailnet. On Windows, allow Umbratic through the firewall if Windows asks after turning on **Remote control** |
 | The relay address is not accepted | In **Address**, use the `https://` address alone, with no path. Check that the relay's `OWNER` holds **This computer's key** |
-| The pairing code expired | Click **Pair a phone** again |
-| The phone says it is no longer paired | Pair it again |
-| The phone says it is paused | Touch it. It reconnects |
-| The phone waits until midnight UTC | Your relay reached its daily limit |
+| The pairing phrase says it does not check out | Check the spelling and order of the 16 words, or click **Copy phrase** |
+| The pairing expired | Click **Pair a device** again |
+| The device says it is no longer paired | Pair it again |
+| The device says it is paused | Click or tap it. It reconnects |
+| The device waits until midnight UTC | Your relay reached its daily limit |
 </script>
 </body>
 </html>

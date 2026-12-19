@@ -113,11 +113,10 @@ The service keeps the relay's pairings in `/var/lib/umbratic-relay`. Back that f
 
 Umbratic keeps the address once the relay answers this computer. If it is not accepted, check that the relay was started with this computer's key.
 
-## Pair your phone
+## Pair a device
 
-1. In **Settings › Remote**, click **Pair a phone**
-2. Open Umbratic on your iPhone and tap **Scan**, then point it at the code
+1. In **Settings › Remote**, click **Pair a device**
+2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**) and your **Relay address**, and click **Add**
+3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to enter the 16 words and your **Relay address**
 
-Cannot scan it? Under **Or open this link on your iPhone**, click **Copy** and send yourself the link by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap **Paste a link** in the app.
-
-The code expires after five minutes. Once your phone is listed, click **Done**. To add a second computer, remove the relay, or see its limits, see [Your relay](/docs/remote-control#your-relay).
+The pairing expires after five minutes. Once your device is listed, click **Done**. To add a second computer, remove the relay, or see its limits, see [Your relay](/docs/remote-control#your-relay).

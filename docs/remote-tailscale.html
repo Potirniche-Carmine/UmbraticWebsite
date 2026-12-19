@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tailscale | Umbratic Docs</title>
-  <meta name="description" content="The free and easiest way. Your iPhone reaches your computer over your own Tailscale network, and Umbratic serves the connection itself, so there is nothing to run">
+  <meta name="description" content="The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run">
   <meta name="robots" content="max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Umbratic">
   <meta property="og:title" content="Tailscale | Umbratic Docs">
-  <meta property="og:description" content="The free and easiest way. Your iPhone reaches your computer over your own Tailscale network, and Umbratic serves the connection itself, so there is nothing to run">
+  <meta property="og:description" content="The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run">
   <meta property="og:url" content="https://umbratic.ai/docs/remote-tailscale">
   <meta property="og:image" content="https://umbratic.ai/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tailscale | Umbratic Docs">
-  <meta name="twitter:description" content="The free and easiest way. Your iPhone reaches your computer over your own Tailscale network, and Umbratic serves the connection itself, so there is nothing to run">
+  <meta name="twitter:description" content="The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run">
   <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
@@ -47,25 +47,25 @@
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Tailscale</h1>
-  <p class="lead">The free and easiest way. Your iPhone reaches your computer over your own Tailscale network, and Umbratic serves the connection itself, so there is nothing to run.</p>
+  <p class="lead">The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/remote-tailscale.md">View as Markdown</a></div>
 </div>
-<p><a href="https://tailscale.com">Tailscale</a> is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other from anywhere.</p>
+<p><a href="https://tailscale.com">Tailscale</a> is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other across the world without opening ports on your router.</p>
 <h2 id="before-you-start"><a class="anchor" href="#before-you-start">Before you start</a></h2>
-<ul><li>Umbratic on your computer, and the Umbratic app on your iPhone</li><li>A Tailscale account. The free plan is enough</li></ul>
+<ul><li>Umbratic on the computer you want to reach, and Umbratic on your other computer or iPhone</li><li>A Tailscale account. The free plan is enough</li></ul>
 <h2 id="set-up"><a class="anchor" href="#set-up">Set up</a></h2>
-<ol><li>Install <a href="https://tailscale.com/download">Tailscale</a> on your computer and on your iPhone</li><li>Sign in to the same tailnet on both</li><li>In Umbratic on your computer, open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong></li><li>Click <strong>Use</strong> beside <strong>Tailscale</strong></li></ol>
-<p>The Tailscale row shows <strong>Ready</strong> once your phone can reach this computer, or <strong>Connecting…</strong> or <strong>Offline</strong> on the way. Umbratic listens on your computer's Tailscale address, and on no other. Keep Tailscale on, on both devices.</p>
-<p>If the row says <strong>Not running on this computer</strong>, click <strong>Get Tailscale</strong>, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks.</p>
+<ol><li>Install <a href="https://tailscale.com/download">Tailscale</a> on both devices</li><li>Sign in to the same tailnet on both</li><li>On the computer you want to reach, open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong></li><li>Click <strong>Use</strong> beside <strong>Tailscale</strong></li></ol>
+<p>The Tailscale row shows <strong>Ready</strong> once your devices can reach this computer, or <strong>Connecting…</strong> or <strong>Offline</strong> on the way. Umbratic listens on your computer's Tailscale address, and on no other — and only while <strong>Remote control</strong> is turned on. Keep Tailscale on, on both devices.</p>
+<p>If the row says <strong>Not running on this computer</strong>, click <strong>Get Tailscale</strong>, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks after you turn on <strong>Remote control</strong>.</p>
 <h2 id="stop-using-tailscale"><a class="anchor" href="#stop-using-tailscale">Stop using Tailscale</a></h2>
-<p>Click <strong>Remove</strong> beside <strong>Tailscale</strong>. Every paired phone is removed, and Umbratic stops listening on your Tailscale address.</p>
-<h2 id="pair-your-phone"><a class="anchor" href="#pair-your-phone">Pair your phone</a></h2>
-<ol><li>In <strong>Settings › Remote</strong>, click <strong>Pair a phone</strong></li><li>Open Umbratic on your iPhone and tap <strong>Scan</strong>, then point it at the code</li></ol>
-<p>Cannot scan it? Under <strong>Or open this link on your iPhone</strong>, click <strong>Copy</strong> and send yourself the link by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap <strong>Paste a link</strong> in the app.</p>
-<p>The code expires after five minutes. Once your phone is listed, click <strong>Done</strong>. Your phone appears in <strong>Settings › Remote</strong> once it is paired. More in <a href="/docs/remote-control#pair-a-phone">Pair a phone</a>.</p>
+<p>Click <strong>Remove</strong> beside <strong>Tailscale</strong>. Every paired device is removed, and Umbratic stops listening on your Tailscale address.</p>
+<h2 id="pair-a-device"><a class="anchor" href="#pair-a-device">Pair a device</a></h2>
+<ol><li>On the host computer, open <strong>Settings › Remote</strong> and click <strong>Pair a device</strong></li><li>On another computer, click <strong>+</strong> beside <strong>Environments</strong> in the sidebar (<strong>Add environment</strong>), enter the <strong>16-word pairing phrase</strong> (or click <strong>Copy phrase</strong>), and click <strong>Add</strong></li><li>On iPhone, open Umbratic and tap <strong>Scan</strong> to scan the QR code — or tap <strong>Enter phrase</strong> to type or paste the 16 words</li></ol>
+<p>The 16-word phrase carries your computer's Tailscale address and port automatically, and Umbratic records its MagicDNS name so it recovers automatically if its Tailscale IP ever changes. If you prefer to connect using a specific Tailscale IP or MagicDNS hostname, click <strong>Custom address</strong> in <strong>Add environment</strong>.</p>
+<p>The pairing expires after five minutes. Once your device is listed, click <strong>Done</strong>. Paired Tailscale environments stay connected in the background for instant switching. More in <a href="/docs/remote-control#pair-a-device">Pair a device</a>.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/remote-control"><span>Remote control</span></a><a class="doc-next" href="/docs/remote-cloudflare"><span>Cloudflare</span></a></nav>
 </main>
-<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#before-you-start">Before you start</a><a class="toc-2" href="#set-up">Set up</a><a class="toc-2" href="#stop-using-tailscale">Stop using Tailscale</a><a class="toc-2" href="#pair-your-phone">Pair your phone</a></nav></aside>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#before-you-start">Before you start</a><a class="toc-2" href="#set-up">Set up</a><a class="toc-2" href="#stop-using-tailscale">Stop using Tailscale</a><a class="toc-2" href="#pair-a-device">Pair a device</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -73,38 +73,39 @@
 </footer>
 <script type="text/markdown" id="markdown"># Tailscale
 
-The free and easiest way. Your iPhone reaches your computer over your own Tailscale network, and Umbratic serves the connection itself, so there is nothing to run.
+The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run.
 
-[Tailscale](https://tailscale.com) is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other from anywhere.
+[Tailscale](https://tailscale.com) is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other across the world without opening ports on your router.
 
 ## Before you start
 
-- Umbratic on your computer, and the Umbratic app on your iPhone
+- Umbratic on the computer you want to reach, and Umbratic on your other computer or iPhone
 - A Tailscale account. The free plan is enough
 
 ## Set up
 
-1. Install [Tailscale](https://tailscale.com/download) on your computer and on your iPhone
+1. Install [Tailscale](https://tailscale.com/download) on both devices
 2. Sign in to the same tailnet on both
-3. In Umbratic on your computer, open **Settings › Remote** and turn on **Remote control**
+3. On the computer you want to reach, open **Settings › Remote** and turn on **Remote control**
 4. Click **Use** beside **Tailscale**
 
-The Tailscale row shows **Ready** once your phone can reach this computer, or **Connecting…** or **Offline** on the way. Umbratic listens on your computer's Tailscale address, and on no other. Keep Tailscale on, on both devices.
+The Tailscale row shows **Ready** once your devices can reach this computer, or **Connecting…** or **Offline** on the way. Umbratic listens on your computer's Tailscale address, and on no other — and only while **Remote control** is turned on. Keep Tailscale on, on both devices.
 
-If the row says **Not running on this computer**, click **Get Tailscale**, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks.
+If the row says **Not running on this computer**, click **Get Tailscale**, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks after you turn on **Remote control**.
 
 ## Stop using Tailscale
 
-Click **Remove** beside **Tailscale**. Every paired phone is removed, and Umbratic stops listening on your Tailscale address.
+Click **Remove** beside **Tailscale**. Every paired device is removed, and Umbratic stops listening on your Tailscale address.
 
-## Pair your phone
+## Pair a device
 
-1. In **Settings › Remote**, click **Pair a phone**
-2. Open Umbratic on your iPhone and tap **Scan**, then point it at the code
+1. On the host computer, open **Settings › Remote** and click **Pair a device**
+2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**), and click **Add**
+3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 
-Cannot scan it? Under **Or open this link on your iPhone**, click **Copy** and send yourself the link by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap **Paste a link** in the app.
+The 16-word phrase carries your computer's Tailscale address and port automatically, and Umbratic records its MagicDNS name so it recovers automatically if its Tailscale IP ever changes. If you prefer to connect using a specific Tailscale IP or MagicDNS hostname, click **Custom address** in **Add environment**.
 
-The code expires after five minutes. Once your phone is listed, click **Done**. Your phone appears in **Settings › Remote** once it is paired. More in [Pair a phone](/docs/remote-control#pair-a-phone).
+The pairing expires after five minutes. Once your device is listed, click **Done**. Paired Tailscale environments stay connected in the background for instant switching. More in [Pair a device](/docs/remote-control#pair-a-device).
 </script>
 </body>
 </html>
