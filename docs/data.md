@@ -17,7 +17,7 @@ In it:
 - `backups`: a copy of the database, made by itself before an update changes it, and a database that could no longer be read
 - `logs`: Umbratic's warnings and errors
 - `skills`: the skills your leads saved
-- `remote`: the keys and paired phones of [remote control](/docs/remote-control), if you use it
+- `remote`: the keys and paired devices of [remote control](/docs/remote-control), if you use it
 
 ## What Umbratic connects to
 
@@ -43,11 +43,11 @@ The engine listens on no network address but your computer's own. The one except
 
 ## Remote control
 
-It is off until you turn it on. When it is on, everything between your iPhone and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See [Remote control](/docs/remote-control).
+It is off until you turn it on. When it is on, everything between your devices and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See [Remote control](/docs/remote-control).
 
 ## Send feedback
 
-The speech bubble at the right of the title bar opens **Send feedback**. Choose **Bug**, **Idea** or **Feedback**, write, and click **Send**. Nothing leaves your computer before you do.
+The **Leave feedback** button above the message box, or at the bottom right of the **Board**, opens **Send feedback**. Choose **Bug**, **Idea** or **Feedback**, write, and click **Send**. Nothing leaves your computer before you do.
 
 What you write is encrypted on your computer before it is sent, with a key only Umbratic's maintainer holds, so nothing on the way and nothing where it is kept can read it. Only three things go with it unencrypted: whether it is a bug, an idea or feedback, your Umbratic version, and your system, such as `macOS 15.1 · arm64`. It is kept in a database on Cloudflare with the day it arrived, and nothing else: no name, email, account, address or exact time. Your internet address is used only to stop too many reports in a minute, and is not kept.
 

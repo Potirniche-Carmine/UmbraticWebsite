@@ -1,34 +1,35 @@
 # Tailscale
 
-The free and easiest way. Your iPhone reaches your computer over your own Tailscale network, and Umbratic serves the connection itself, so there is nothing to run.
+The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run.
 
-[Tailscale](https://tailscale.com) is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other from anywhere.
+[Tailscale](https://tailscale.com) is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other across the world without opening ports on your router.
 
 ## Before you start
 
-- Umbratic on your computer, and the Umbratic app on your iPhone
+- Umbratic on the computer you want to reach, and Umbratic on your other computer or iPhone
 - A Tailscale account. The free plan is enough
 
 ## Set up
 
-1. Install [Tailscale](https://tailscale.com/download) on your computer and on your iPhone
+1. Install [Tailscale](https://tailscale.com/download) on both devices
 2. Sign in to the same tailnet on both
-3. In Umbratic on your computer, open **Settings › Remote** and turn on **Remote control**
+3. On the computer you want to reach, open **Settings › Remote** and turn on **Remote control**
 4. Click **Use** beside **Tailscale**
 
-The Tailscale row shows **Ready** once your phone can reach this computer, or **Connecting…** or **Offline** on the way. Umbratic listens on your computer's Tailscale address, and on no other. Keep Tailscale on, on both devices.
+The Tailscale row shows **Ready** once your devices can reach this computer, or **Connecting…** or **Offline** on the way. Umbratic listens on your computer's Tailscale address, and on no other — and only while **Remote control** is turned on. Keep Tailscale on, on both devices.
 
-If the row says **Not running on this computer**, click **Get Tailscale**, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks.
+If the row says **Not running on this computer**, click **Get Tailscale**, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks after you turn on **Remote control**.
 
 ## Stop using Tailscale
 
-Click **Remove** beside **Tailscale**. Every paired phone is removed, and Umbratic stops listening on your Tailscale address.
+Click **Remove** beside **Tailscale**. Every paired device is removed, and Umbratic stops listening on your Tailscale address.
 
-## Pair your phone
+## Pair a device
 
-1. In **Settings › Remote**, click **Pair a phone**
-2. Open Umbratic on your iPhone and tap **Scan**, then point it at the code
+1. On the host computer, open **Settings › Remote** and click **Pair a device**
+2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**), and click **Add**
+3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 
-Cannot scan it? Under **Or open this link on your iPhone**, click **Copy** and send yourself the link by AirDrop, Messages or Notes, or with Universal Clipboard. Tap it on your iPhone, or copy it there and tap **Paste a link** in the app.
+The 16-word phrase carries your computer's Tailscale address and port automatically, and Umbratic records its MagicDNS name so it recovers automatically if its Tailscale IP ever changes. If you prefer to connect using a specific Tailscale IP or MagicDNS hostname, click **Custom address** in **Add environment**.
 
-The code expires after five minutes. Once your phone is listed, click **Done**. Your phone appears in **Settings › Remote** once it is paired. More in [Pair a phone](/docs/remote-control#pair-a-phone).
+The pairing expires after five minutes. Once your device is listed, click **Done**. Paired Tailscale environments stay connected in the background for instant switching. More in [Pair a device](/docs/remote-control#pair-a-device).
