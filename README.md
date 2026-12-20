@@ -19,10 +19,10 @@ Installers come straight from the latest release of the public `Potirniche-Carmi
 
 ## The demo
 
-The home page runs the Umbratic interface itself, with a scripted team in sample folders and no Settings: no AI runs and nothing leaves the page. `assets/app/umbratic-demo.js` is built from the app's repository with `npm run build:demo -- --out <this folder>/assets/app`, which also writes the licences of what it bundles to `umbratic-demo.notices.txt`. `assets/site.js` loads it only on a window at least 900 pixels wide, from the address in `data-umbratic-app`: give that address a new `?v=` with each build. Narrower windows see `assets/shots/demo-*.webp`.
+The home page plays one short request in a channel: `assets/site.js` types it, shows the lead's two tasks finishing, the reviewer passing them, and the lead reporting back, once when the chat comes into view, with Replay at the end. The finished chat is in the HTML, so it shows as it is without the script or with reduced motion.
 
 ## Pictures
 
-`assets/shots` are captures of that demo at twice their size, light and dark. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
+`assets/shots` are captures of the app at twice their size, light and dark, made with its demo build (`npm run build:demo` in the app's repository). `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
 
 Check desktop and mobile, light and dark, the menu, the demo, local links, and console errors before publishing.
