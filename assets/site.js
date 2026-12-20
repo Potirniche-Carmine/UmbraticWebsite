@@ -38,6 +38,16 @@ const selectInstaller = async () => {
   const data = navigator.userAgentData;
   if (data?.mobile || /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) return;
   const platform = data?.platform || navigator.platform || ua;
+  // Linux installs from a terminal: its download buttons become the install command to copy. A Chromebook says Linux too.
+  if (/Linux/i.test(platform) && !/CrOS/.test(ua)) {
+    for (const button of document.querySelectorAll("[data-download]")) {
+      const command = document.createElement("div");
+      command.className = "command";
+      command.innerHTML = '<code>curl -fsSL https://umbratic.ai/install.sh | bash</code><button class="copy" type="button">Copy</button>';
+      button.replaceWith(command);
+    }
+    return;
+  }
   const os = /Win/i.test(platform) ? "windows" : /Mac/i.test(platform) ? "macos" : null;
   if (!os) return;
 
@@ -66,3 +76,20 @@ const selectInstaller = async () => {
   document.querySelector(`[data-installer="${os}-${arch}"]`)?.classList.remove("button-secondary");
 };
 selectInstaller();
+
+// Copy beside each install command on the Download page.
+for (const button of document.querySelectorAll(".command .copy")) {
+  const code = button.previousElementSibling;
+  let reset;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = "Selected";
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => { button.textContent = "Copy"; }, 1800);
+  });
+}

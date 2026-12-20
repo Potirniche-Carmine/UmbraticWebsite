@@ -28,8 +28,8 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=110">
-  <script src="/assets/site.js?v=104" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=112">
+  <script src="/assets/site.js?v=106" defer></script>
   <script src="/assets/docs.js?v=3" defer></script>
 </head>
 <body class="docs-page">
@@ -42,7 +42,7 @@
 <div class="docs shell">
 <aside class="docs-side">
   <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Local models</strong></button>
-  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models" aria-current="page">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models" aria-current="page">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
 </aside>
 <main id="main" class="doc">
 <div class="doc-head">
@@ -54,7 +54,7 @@
 <ul><li>A Mac with Apple silicon and macOS 26.4 or later, or a PC with Windows</li><li>At least 24 GB of memory. On Windows, a graphics card's memory counts together with the computer's</li><li>OpenCode, which runs the model as an agent</li></ul>
 <h2 id="download-a-model"><a class="anchor" href="#download-a-model">Download a model</a></h2>
 <ol><li>Open <strong>Settings › Local models</strong></li><li>Click <strong>Download</strong> beside a model, and confirm</li></ol>
-<div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Memory it needs</th></tr></thead><tbody><tr><td><strong>Qwen4 35B A3B</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen4 35B A3B Uncensored</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen3.6 27B</strong></td><td>About 36 GB</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Memory it needs</th></tr></thead><tbody><tr><td><strong>Qwen4 35B A3B</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen4 35B A3B Uncensored</strong></td><td>About 24 GB</td></tr><tr><td><strong>Qwen3.6 27B</strong></td><td>About 36 GB</td></tr><tr><td><strong>Muse Glimmer 1.5 30B</strong></td><td>About 36 GB, on a Mac</td></tr></tbody></table></div>
 <p>On Windows PCs with a supported NVIDIA or AMD graphics card, <strong>Strata</strong> offers <strong>Qwen4 35B A3B</strong> in three packs: <strong>Compact</strong> (12 GB), <strong>Balanced</strong> (22 GB), and <strong>Ultra</strong> (30 GB). Each pack is marked <strong>Recommended</strong> for its card size and starts, more slowly, on a 6 GB card.</p>
 <p>Each model carries a mark for your computer:</p>
 <ul><li><strong>Recommended</strong>: it runs well here</li><li><strong>Not recommended</strong>: it may run slowly, or not load at all</li><li><strong>Too large</strong>: it needs more memory than this computer has, and cannot be downloaded</li></ul>
@@ -98,6 +98,7 @@ Run a model on your own computer. Nothing you write to it leaves the computer, a
 | **Qwen4 35B A3B** | About 24 GB |
 | **Qwen4 35B A3B Uncensored** | About 24 GB |
 | **Qwen3.6 27B** | About 36 GB |
+| **Muse Glimmer 1.5 30B** | About 36 GB, on a Mac |
 
 On Windows PCs with a supported NVIDIA or AMD graphics card, **Strata** offers **Qwen4 35B A3B** in three packs: **Compact** (12 GB), **Balanced** (22 GB), and **Ultra** (30 GB). Each pack is marked **Recommended** for its card size and starts, more slowly, on a 6 GB card.
 

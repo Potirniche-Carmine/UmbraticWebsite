@@ -1,9 +1,9 @@
 # Umbratic
 
-> Umbratic is a free, open-source (MIT) desktop app for Mac and Windows that runs Claude Code, Codex, Antigravity, Grok Build, and OpenCode as one team. You write to a lead in a channel, workers build in parallel, and another AI checks every result blind before it lands on your branch. Direct messages are a plain chat with one model.
+> Umbratic is a free, open-source (MIT) desktop app for Mac, Windows, and Linux that runs Claude Code, Codex, Antigravity, Grok Build, and OpenCode as one team. You write to a lead in a channel, workers build in parallel, and another AI checks every result blind before it lands on your branch. Direct messages are a plain chat with one model.
 
-- Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no telemetry and no account needed. Optional remote control from an iPhone goes over your own Tailscale network or a relay of your own on Cloudflare or your own server, encrypted end to end, with no Umbratic account
-- Runs locally on macOS 14 or later (Apple silicon and Intel) and Windows 10 or later (x64 and ARM64)
+- Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no telemetry and no account needed. Optional remote control from another computer or an iPhone, such as a Mac or iPhone reaching a mini PC at home that runs the team, goes over your own Tailscale network or a relay of your own on Cloudflare or your own server, encrypted end to end, with no Umbratic account
+- Runs locally on macOS 14 or later (Apple silicon and Intel) Windows 10 or later (x64 and ARM64), and Linux (x86_64 and ARM64, made for Omarchy and Arch, with a one-line install)
 - Uses the plans you already have, alone or mixed on one team, and OpenCode runs the providers you set up in it
 - Each channel has a lead that plans and reports back, workers that build in parallel with a thread for each task, and a reviewer that checks each result without knowing who wrote it
 - Reviewed changes land on your branch as one commit, with View, Undo, Push, and Open PR
@@ -14,7 +14,7 @@
 
 - [Umbratic](https://umbratic.ai/): What Umbratic is, open-source overview, and a live preview of the app
 - [How it works](https://umbratic.ai/how-it-works): Channels, task threads, questions only you can answer, Members and Auto, the Board, direct messages, and automations
-- [Download](https://umbratic.ai/download): Downloads for Mac and Windows, how to connect each AI, and what each release changed
+- [Download](https://umbratic.ai/download): Downloads for Mac, Windows, and Linux, how to connect each AI, and what each release changed
 - [Docs](https://umbratic.ai/docs/): Everything Umbratic does, page by page
 - [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to
 - [Contact](https://umbratic.ai/contact): GitHub issues, email, and maker details
@@ -40,10 +40,11 @@ Each page of the Docs as Markdown. All of them in one file: https://umbratic.ai/
 
 ### Remote control
 
-- [Remote control](https://umbratic.ai/docs/remote-control.md): Follow and steer your team from your iPhone. Your phone reaches Umbratic on your computer one of three ways, and everything between them is encrypted end to end
-- [Tailscale](https://umbratic.ai/docs/remote-tailscale.md): The free and easiest way. Your iPhone reaches your computer over your own Tailscale network, and Umbratic serves the connection itself, so there is nothing to run
+- [Remote control](https://umbratic.ai/docs/remote-control.md): Use Umbratic on your computer from another computer or your iPhone. Leave it running on one computer, such as a mini PC at home, and pick up your team from anywhere
+- [Tailscale](https://umbratic.ai/docs/remote-tailscale.md): The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run
 - [Cloudflare](https://umbratic.ai/docs/remote-cloudflare.md): Run your own relay on your Cloudflare account's free plan. Your iPhone reaches your computer through it from anywhere, without Tailscale
 - [Your own server](https://umbratic.ai/docs/remote-server.md): Run your own relay on a server you control, with your own domain and HTTPS from Caddy. No Cloudflare account is needed
+- [Servers over SSH](https://umbratic.ai/docs/remote-ssh.md): Run your team on a Linux server you reach with SSH. Umbratic installs itself there and connects, with no pairing phrase
 
 ### Reference
 

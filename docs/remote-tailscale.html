@@ -28,8 +28,8 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=110">
-  <script src="/assets/site.js?v=104" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=112">
+  <script src="/assets/site.js?v=106" defer></script>
   <script src="/assets/docs.js?v=3" defer></script>
 </head>
 <body class="docs-page">
@@ -42,7 +42,7 @@
 <div class="docs shell">
 <aside class="docs-side">
   <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Remote control<span aria-hidden="true">›</span><strong>Tailscale</strong></button>
-  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale" aria-current="page">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale" aria-current="page">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
 </aside>
 <main id="main" class="doc">
 <div class="doc-head">
@@ -51,21 +51,29 @@
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/remote-tailscale.md">View as Markdown</a></div>
 </div>
 <p><a href="https://tailscale.com">Tailscale</a> is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other across the world without opening ports on your router.</p>
+<p>Leave Umbratic running on one computer, such as a mini PC at home, and pick up your team from your Mac, your PC or your iPhone.</p>
 <h2 id="before-you-start"><a class="anchor" href="#before-you-start">Before you start</a></h2>
 <ul><li>Umbratic on the computer you want to reach, and Umbratic on your other computer or iPhone</li><li>A Tailscale account. The free plan is enough</li></ul>
 <h2 id="set-up"><a class="anchor" href="#set-up">Set up</a></h2>
 <ol><li>Install <a href="https://tailscale.com/download">Tailscale</a> on both devices</li><li>Sign in to the same tailnet on both</li><li>On the computer you want to reach, open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong></li><li>Click <strong>Use</strong> beside <strong>Tailscale</strong></li></ol>
 <p>The Tailscale row shows <strong>Ready</strong> once your devices can reach this computer, or <strong>Connecting…</strong> or <strong>Offline</strong> on the way. Umbratic listens on your computer's Tailscale address, and on no other — and only while <strong>Remote control</strong> is turned on. Keep Tailscale on, on both devices.</p>
 <p>If the row says <strong>Not running on this computer</strong>, click <strong>Get Tailscale</strong>, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks after you turn on <strong>Remote control</strong>.</p>
+<h2 id="pair-a-device"><a class="anchor" href="#pair-a-device">Pair a device</a></h2>
+<ol><li>On the computer you want to reach, open <strong>Settings › Remote</strong> and click <strong>Pair a device</strong>. A <strong>16-word pairing phrase</strong> appears, with a QR code for iPhone</li><li>On your other computer, click <strong>+</strong> beside <strong>Environments</strong> in the sidebar (<strong>Add environment</strong>) and type or paste the 16 words. It counts them as you go, such as <strong>7 of 16 words</strong>. Give the computer a <strong>Name</strong> if you like, or leave it empty to use its own name, and click <strong>Add</strong></li><li>On iPhone, open Umbratic and tap <strong>Scan</strong> to scan the QR code — or tap <strong>Enter phrase</strong> to type or paste the 16 words</li></ol>
+<p>The phrase stays good for 24 hours, until a device uses it, so you can type it whenever you get to your other device. While Umbratic stays open, an unused phrase is replaced by a new one every 24 hours; restarting Umbratic also makes a new one. Once your device is listed, click <strong>Done</strong>.</p>
+<p>The phrase carries your computer's Tailscale address and port, and Umbratic records its MagicDNS name so it recovers by itself if its Tailscale IP changes. To connect with a specific Tailscale IP or MagicDNS name instead, click <strong>Custom address</strong> in <strong>Add environment</strong>.</p>
+<h2 id="use-it-from-another-computer"><a class="anchor" href="#use-it-from-another-computer">Use it from another computer</a></h2>
+<p>The computer you paired shows under <strong>Environments</strong> in the sidebar, with a green dot while it is online and a red one while it is offline. Click it to switch: its channels, direct messages and Board open in this window, with full control over its CLIs, local models, folders, team and settings. Click <strong>This Mac</strong> (<strong>This PC</strong> on Windows) to come back.</p>
+<p>Tailscale environments stay connected in the background, so switching is immediate. More in <a href="/docs/remote-control#environments-in-the-sidebar">Environments in the sidebar</a>.</p>
+<h2 id="if-a-device-can-t-reach-the-computer"><a class="anchor" href="#if-a-device-can-t-reach-the-computer">If a device can't reach the computer</a></h2>
+<p>If your tailnet uses custom access controls, they have to let your own devices reach each other, for example with this grant:</p>
+<pre data-language="json"><code>{"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]}</code></pre>
+<p>Tailscale's own ping works even without it. To check, open <code>http://&lt;the computer's Tailscale IP&gt;:&lt;port&gt;/api/relay</code> in a browser on the other device: it should show <code>not_found</code>. The port is the <code>tailscale</code> value in <code>remote/state.json</code>, in <a href="/docs/data">Umbratic's data folder</a>.</p>
 <h2 id="stop-using-tailscale"><a class="anchor" href="#stop-using-tailscale">Stop using Tailscale</a></h2>
 <p>Click <strong>Remove</strong> beside <strong>Tailscale</strong>. Every paired device is removed, and Umbratic stops listening on your Tailscale address.</p>
-<h2 id="pair-a-device"><a class="anchor" href="#pair-a-device">Pair a device</a></h2>
-<ol><li>On the host computer, open <strong>Settings › Remote</strong> and click <strong>Pair a device</strong></li><li>On another computer, click <strong>+</strong> beside <strong>Environments</strong> in the sidebar (<strong>Add environment</strong>), enter the <strong>16-word pairing phrase</strong> (or click <strong>Copy phrase</strong>), and click <strong>Add</strong></li><li>On iPhone, open Umbratic and tap <strong>Scan</strong> to scan the QR code — or tap <strong>Enter phrase</strong> to type or paste the 16 words</li></ol>
-<p>The 16-word phrase carries your computer's Tailscale address and port automatically, and Umbratic records its MagicDNS name so it recovers automatically if its Tailscale IP ever changes. If you prefer to connect using a specific Tailscale IP or MagicDNS hostname, click <strong>Custom address</strong> in <strong>Add environment</strong>.</p>
-<p>The pairing expires after five minutes. Once your device is listed, click <strong>Done</strong>. Paired Tailscale environments stay connected in the background for instant switching. More in <a href="/docs/remote-control#pair-a-device">Pair a device</a>.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/remote-control"><span>Remote control</span></a><a class="doc-next" href="/docs/remote-cloudflare"><span>Cloudflare</span></a></nav>
 </main>
-<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#before-you-start">Before you start</a><a class="toc-2" href="#set-up">Set up</a><a class="toc-2" href="#stop-using-tailscale">Stop using Tailscale</a><a class="toc-2" href="#pair-a-device">Pair a device</a></nav></aside>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#before-you-start">Before you start</a><a class="toc-2" href="#set-up">Set up</a><a class="toc-2" href="#pair-a-device">Pair a device</a><a class="toc-2" href="#use-it-from-another-computer">Use it from another computer</a><a class="toc-2" href="#if-a-device-can-t-reach-the-computer">If a device can&#x27;t reach the computer</a><a class="toc-2" href="#stop-using-tailscale">Stop using Tailscale</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -76,6 +84,8 @@
 The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run.
 
 [Tailscale](https://tailscale.com) is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other across the world without opening ports on your router.
+
+Leave Umbratic running on one computer, such as a mini PC at home, and pick up your team from your Mac, your PC or your iPhone.
 
 ## Before you start
 
@@ -93,19 +103,35 @@ The Tailscale row shows **Ready** once your devices can reach this computer, or 
 
 If the row says **Not running on this computer**, click **Get Tailscale**, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks after you turn on **Remote control**.
 
+## Pair a device
+
+1. On the computer you want to reach, open **Settings › Remote** and click **Pair a device**. A **16-word pairing phrase** appears, with a QR code for iPhone
+2. On your other computer, click **+** beside **Environments** in the sidebar (**Add environment**) and type or paste the 16 words. It counts them as you go, such as **7 of 16 words**. Give the computer a **Name** if you like, or leave it empty to use its own name, and click **Add**
+3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
+
+The phrase stays good for 24 hours, until a device uses it, so you can type it whenever you get to your other device. While Umbratic stays open, an unused phrase is replaced by a new one every 24 hours; restarting Umbratic also makes a new one. Once your device is listed, click **Done**.
+
+The phrase carries your computer's Tailscale address and port, and Umbratic records its MagicDNS name so it recovers by itself if its Tailscale IP changes. To connect with a specific Tailscale IP or MagicDNS name instead, click **Custom address** in **Add environment**.
+
+## Use it from another computer
+
+The computer you paired shows under **Environments** in the sidebar, with a green dot while it is online and a red one while it is offline. Click it to switch: its channels, direct messages and Board open in this window, with full control over its CLIs, local models, folders, team and settings. Click **This Mac** (**This PC** on Windows) to come back.
+
+Tailscale environments stay connected in the background, so switching is immediate. More in [Environments in the sidebar](/docs/remote-control#environments-in-the-sidebar).
+
+## If a device can't reach the computer
+
+If your tailnet uses custom access controls, they have to let your own devices reach each other, for example with this grant:
+
+```json
+{"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]}
+```
+
+Tailscale's own ping works even without it. To check, open `http://<the computer's Tailscale IP>:<port>/api/relay` in a browser on the other device: it should show `not_found`. The port is the `tailscale` value in `remote/state.json`, in [Umbratic's data folder](/docs/data).
+
 ## Stop using Tailscale
 
 Click **Remove** beside **Tailscale**. Every paired device is removed, and Umbratic stops listening on your Tailscale address.
-
-## Pair a device
-
-1. On the host computer, open **Settings › Remote** and click **Pair a device**
-2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**), and click **Add**
-3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
-
-The 16-word phrase carries your computer's Tailscale address and port automatically, and Umbratic records its MagicDNS name so it recovers automatically if its Tailscale IP ever changes. If you prefer to connect using a specific Tailscale IP or MagicDNS hostname, click **Custom address** in **Add environment**.
-
-The pairing expires after five minutes. Once your device is listed, click **Done**. Paired Tailscale environments stay connected in the background for instant switching. More in [Pair a device](/docs/remote-control#pair-a-device).
 </script>
 </body>
 </html>

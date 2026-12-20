@@ -4,7 +4,7 @@ Download Umbratic, connect at least one coding CLI, and make your first channel.
 
 ## What you need
 
-- A Mac with macOS 14 or later, Apple silicon or Intel, or a PC with Windows 10 or later, x64 or ARM64
+- A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1
 - At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode
 
 Umbratic itself has no account and costs nothing.
@@ -14,6 +14,16 @@ Umbratic itself has no account and costs nothing.
 1. Get the installer for your computer from the [Download page](/download)
 2. Open it and install Umbratic
 3. Open Umbratic
+
+### Linux
+
+Umbratic is made for Omarchy and Arch, and runs on other distributions too. Paste this in a terminal:
+
+```
+curl -fsSL https://umbratic.ai/install.sh | bash
+```
+
+It needs WebKitGTK 4.1: on Arch, `sudo pacman -S webkit2gtk-4.1`. To remove Umbratic, end the command with `bash -s -- --uninstall` in place of `bash`. Your teams and messages stay.
 
 ## Connect a CLI
 
@@ -64,7 +74,7 @@ opencode auth login
 
 ## Your first channel
 
-1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
+1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
 2. Give the channel a name
 3. Click **Add folder…** and choose your project folder
 4. Click **Create**
@@ -81,8 +91,12 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
+On Linux, Umbratic does not update itself: run the install command again.
+
 ## It keeps running
 
 Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
 
 To quit, choose **Quit Umbratic** from that icon. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
+
+On Linux, closing the window quits Umbratic.
