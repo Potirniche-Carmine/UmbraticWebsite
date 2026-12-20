@@ -28,8 +28,8 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=111">
-  <script src="/assets/site.js?v=105" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=112">
+  <script src="/assets/site.js?v=106" defer></script>
   <script src="/assets/docs.js?v=3" defer></script>
 </head>
 <body class="docs-page">
@@ -56,10 +56,8 @@
 <h2 id="download"><a class="anchor" href="#download">Download</a></h2>
 <ol><li>Get the installer for your computer from the <a href="/download">Download page</a></li><li>Open it and install Umbratic</li><li>Open Umbratic</li></ol>
 <h3 id="linux"><a class="anchor" href="#linux">Linux</a></h3>
-<p>Umbratic is made for Omarchy and Arch, and runs on other distributions too. On Omarchy or Arch, install it from the AUR:</p>
-<pre><code>yay -S umbratic-bin</code></pre>
-<p>On any distribution:</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/Potirniche-Carmine/Umbratic/main/scripts/install-linux.sh | bash</code></pre>
+<p>Umbratic is made for Omarchy and Arch, and runs on other distributions too. Paste this in a terminal:</p>
+<pre><code>curl -fsSL https://umbratic.ai/install.sh | bash</code></pre>
 <p>It needs WebKitGTK 4.1: on Arch, <code>sudo pacman -S webkit2gtk-4.1</code>. To remove Umbratic, end the command with <code>bash -s -- --uninstall</code> in place of <code>bash</code>. Your teams and messages stay.</p>
 <h2 id="connect-a-cli"><a class="anchor" href="#connect-a-cli">Connect a CLI</a></h2>
 <p>Umbratic finds the CLIs you already have. On the first start it shows <strong>Connect at least one</strong>.</p>
@@ -88,7 +86,7 @@ opencode auth login</code></pre>
 <p>Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, <strong>Update available</strong> shows in the title bar.</p>
 <ol><li>Open <strong>Settings › Updates</strong></li><li>Click <strong>Update</strong>, then <strong>Restart to update</strong></li></ol>
 <p>Your unsent drafts are kept. To stop the automatic check, turn off <strong>Check for updates automatically</strong>.</p>
-<p>On Linux, Umbratic does not update itself: run <code>yay -Syu</code>, or the install command again.</p>
+<p>On Linux, Umbratic does not update itself: run the install command again.</p>
 <h2 id="it-keeps-running"><a class="anchor" href="#it-keeps-running">It keeps running</a></h2>
 <p>Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.</p>
 <p>To quit, choose <strong>Quit Umbratic</strong> from that icon. To have it start with your computer, turn on <strong>Launch at login</strong> in <strong>Settings › General</strong>.</p>
@@ -120,16 +118,10 @@ Umbratic itself has no account and costs nothing.
 
 ### Linux
 
-Umbratic is made for Omarchy and Arch, and runs on other distributions too. On Omarchy or Arch, install it from the AUR:
+Umbratic is made for Omarchy and Arch, and runs on other distributions too. Paste this in a terminal:
 
 ```
-yay -S umbratic-bin
-```
-
-On any distribution:
-
-```
-curl -fsSL https://raw.githubusercontent.com/Potirniche-Carmine/Umbratic/main/scripts/install-linux.sh | bash
+curl -fsSL https://umbratic.ai/install.sh | bash
 ```
 
 It needs WebKitGTK 4.1: on Arch, `sudo pacman -S webkit2gtk-4.1`. To remove Umbratic, end the command with `bash -s -- --uninstall` in place of `bash`. Your teams and messages stay.
@@ -200,7 +192,7 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
-On Linux, Umbratic does not update itself: run `yay -Syu`, or the install command again.
+On Linux, Umbratic does not update itself: run the install command again.
 
 ## It keeps running
 

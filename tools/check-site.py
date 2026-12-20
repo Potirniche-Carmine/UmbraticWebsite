@@ -126,7 +126,9 @@ for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
         continue
     source, target = line.split()[:2]
     local = ROOT / target.lstrip("/")
-    if not (local.is_dir() and (local / "index.html").exists()) and not local.exists() and not local.with_name(local.name + ".html").exists():
+    if target.startswith("https://"):
+        pass  # Another site's address, such as /install.sh on to the install script on GitHub.
+    elif not (local.is_dir() and (local / "index.html").exists()) and not local.exists() and not local.with_name(local.name + ".html").exists():
         errors.append(f"_redirects sends {source} to {target}, which is not a page")
     if (ROOT / source.lstrip("/")).exists() or (ROOT / (source.lstrip("/") + ".html")).exists():
         errors.append(f"_redirects sends {source} away, but it is still a page")

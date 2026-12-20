@@ -60,16 +60,10 @@ Umbratic itself has no account and costs nothing.
 
 ### Linux
 
-Umbratic is made for Omarchy and Arch, and runs on other distributions too. On Omarchy or Arch, install it from the AUR:
+Umbratic is made for Omarchy and Arch, and runs on other distributions too. Paste this in a terminal:
 
 ```
-yay -S umbratic-bin
-```
-
-On any distribution:
-
-```
-curl -fsSL https://raw.githubusercontent.com/Potirniche-Carmine/Umbratic/main/scripts/install-linux.sh | bash
+curl -fsSL https://umbratic.ai/install.sh | bash
 ```
 
 It needs WebKitGTK 4.1: on Arch, `sudo pacman -S webkit2gtk-4.1`. To remove Umbratic, end the command with `bash -s -- --uninstall` in place of `bash`. Your teams and messages stay.
@@ -140,7 +134,7 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
-On Linux, Umbratic does not update itself: run `yay -Syu`, or the install command again.
+On Linux, Umbratic does not update itself: run the install command again.
 
 ## It keeps running
 

@@ -186,6 +186,7 @@ code:where(:not(.umbratic-app *)) { font-family:var(--mono); font-size:.9em; pad
 .command code { flex:1; min-width:0; padding:8px 0; overflow-x:auto; background:none; border-radius:0; font-size:14px; white-space:nowrap; scrollbar-width:none; }
 .command .copy { flex:none; min-height:34px; padding:5px 12px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--muted); font-size:13px; font-weight:560; cursor:pointer; transition:color 120ms ease; }
 .platforms .update-note { margin:18px 0 0; font-size:14.5px; }
+.actions .command { max-width:100%; text-align:start; }
 .clis { padding-top:clamp(64px,8vw,100px); padding-bottom:clamp(76px,9vw,120px); }
 .clis:has(+ .releases) { padding-bottom:0; }
 .releases { padding-top:clamp(64px,8vw,100px); }
