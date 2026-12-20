@@ -8,6 +8,7 @@ Your work stays in one folder on your computer. Umbratic has no account and no t
 | --- | --- |
 | Mac | `~/Library/Application Support/Umbratic` |
 | Windows | `%APPDATA%\Umbratic` |
+| Linux | `~/.local/share/umbratic` |
 
 **Settings › About** shows the path, with **Open folder**.
 

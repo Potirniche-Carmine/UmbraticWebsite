@@ -28,8 +28,8 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=110">
-  <script src="/assets/site.js?v=104" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=111">
+  <script src="/assets/site.js?v=105" defer></script>
   <script src="/assets/docs.js?v=3" defer></script>
 </head>
 <body class="docs-page">
@@ -51,10 +51,16 @@
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/install.md">View as Markdown</a></div>
 </div>
 <h2 id="what-you-need"><a class="anchor" href="#what-you-need">What you need</a></h2>
-<ul><li>A Mac with macOS 14 or later, Apple silicon or Intel, or a PC with Windows 10 or later, x64 or ARM64</li><li>At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode</li></ul>
+<ul><li>A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1</li><li>At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode</li></ul>
 <p>Umbratic itself has no account and costs nothing.</p>
 <h2 id="download"><a class="anchor" href="#download">Download</a></h2>
 <ol><li>Get the installer for your computer from the <a href="/download">Download page</a></li><li>Open it and install Umbratic</li><li>Open Umbratic</li></ol>
+<h3 id="linux"><a class="anchor" href="#linux">Linux</a></h3>
+<p>Umbratic is made for Omarchy and Arch, and runs on other distributions too. On Omarchy or Arch, install it from the AUR:</p>
+<pre><code>yay -S umbratic-bin</code></pre>
+<p>On any distribution:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/Potirniche-Carmine/Umbratic/main/scripts/install-linux.sh | bash</code></pre>
+<p>It needs WebKitGTK 4.1: on Arch, <code>sudo pacman -S webkit2gtk-4.1</code>. To remove Umbratic, end the command with <code>bash -s -- --uninstall</code> in place of <code>bash</code>. Your teams and messages stay.</p>
 <h2 id="connect-a-cli"><a class="anchor" href="#connect-a-cli">Connect a CLI</a></h2>
 <p>Umbratic finds the CLIs you already have. On the first start it shows <strong>Connect at least one</strong>.</p>
 <ol><li>Beside a CLI, click <strong>Install</strong> if it is not installed. Umbratic uses the CLI's own official installer</li><li>Click <strong>Sign in</strong> and finish in your browser</li><li>When it shows <strong>Connected</strong>, click <strong>Continue</strong></li></ol>
@@ -76,18 +82,20 @@ grok login</code></pre>
 <pre><code>curl -fsSL https://opencode.ai/v2/install | bash
 opencode auth login</code></pre>
 <h2 id="your-first-channel"><a class="anchor" href="#your-first-channel">Your first channel</a></h2>
-<ol><li>Click <strong>+</strong> beside <strong>Channels</strong>, or press <code>⌘N</code> on a Mac or <code>Ctrl+N</code> on Windows</li><li>Give the channel a name</li><li>Click <strong>Add folder…</strong> and choose your project folder</li><li>Click <strong>Create</strong></li><li>Write what you want in the message box and send it</li></ol>
+<ol><li>Click <strong>+</strong> beside <strong>Channels</strong>, or press <code>⌘N</code> on a Mac or <code>Ctrl+N</code> on Windows and Linux</li><li>Give the channel a name</li><li>Click <strong>Add folder…</strong> and choose your project folder</li><li>Click <strong>Create</strong></li><li>Write what you want in the message box and send it</li></ol>
 <p>The lead answers, asks you a question, or starts tasks. More in <a href="/docs/channels">Channels and your team</a>.</p>
 <h2 id="updates"><a class="anchor" href="#updates">Updates</a></h2>
 <p>Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, <strong>Update available</strong> shows in the title bar.</p>
 <ol><li>Open <strong>Settings › Updates</strong></li><li>Click <strong>Update</strong>, then <strong>Restart to update</strong></li></ol>
 <p>Your unsent drafts are kept. To stop the automatic check, turn off <strong>Check for updates automatically</strong>.</p>
+<p>On Linux, Umbratic does not update itself: run <code>yay -Syu</code>, or the install command again.</p>
 <h2 id="it-keeps-running"><a class="anchor" href="#it-keeps-running">It keeps running</a></h2>
 <p>Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.</p>
 <p>To quit, choose <strong>Quit Umbratic</strong> from that icon. To have it start with your computer, turn on <strong>Launch at login</strong> in <strong>Settings › General</strong>.</p>
+<p>On Linux, closing the window quits Umbratic.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/"><span>Umbratic Docs</span></a><a class="doc-next" href="/docs/channels"><span>Channels and your team</span></a></nav>
 </main>
-<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-need">What you need</a><a class="toc-2" href="#download">Download</a><a class="toc-2" href="#connect-a-cli">Connect a CLI</a><a class="toc-2" href="#your-first-channel">Your first channel</a><a class="toc-2" href="#updates">Updates</a><a class="toc-2" href="#it-keeps-running">It keeps running</a></nav></aside>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-need">What you need</a><a class="toc-2" href="#download">Download</a><a class="toc-3" href="#linux">Linux</a><a class="toc-2" href="#connect-a-cli">Connect a CLI</a><a class="toc-2" href="#your-first-channel">Your first channel</a><a class="toc-2" href="#updates">Updates</a><a class="toc-2" href="#it-keeps-running">It keeps running</a></nav></aside>
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
@@ -99,7 +107,7 @@ Download Umbratic, connect at least one coding CLI, and make your first channel.
 
 ## What you need
 
-- A Mac with macOS 14 or later, Apple silicon or Intel, or a PC with Windows 10 or later, x64 or ARM64
+- A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1
 - At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode
 
 Umbratic itself has no account and costs nothing.
@@ -109,6 +117,22 @@ Umbratic itself has no account and costs nothing.
 1. Get the installer for your computer from the [Download page](/download)
 2. Open it and install Umbratic
 3. Open Umbratic
+
+### Linux
+
+Umbratic is made for Omarchy and Arch, and runs on other distributions too. On Omarchy or Arch, install it from the AUR:
+
+```
+yay -S umbratic-bin
+```
+
+On any distribution:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Potirniche-Carmine/Umbratic/main/scripts/install-linux.sh | bash
+```
+
+It needs WebKitGTK 4.1: on Arch, `sudo pacman -S webkit2gtk-4.1`. To remove Umbratic, end the command with `bash -s -- --uninstall` in place of `bash`. Your teams and messages stay.
 
 ## Connect a CLI
 
@@ -159,7 +183,7 @@ opencode auth login
 
 ## Your first channel
 
-1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
+1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
 2. Give the channel a name
 3. Click **Add folder…** and choose your project folder
 4. Click **Create**
@@ -176,11 +200,15 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
+On Linux, Umbratic does not update itself: run `yay -Syu`, or the install command again.
+
 ## It keeps running
 
 Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
 
 To quit, choose **Quit Umbratic** from that icon. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
+
+On Linux, closing the window quits Umbratic.
 </script>
 </body>
 </html>

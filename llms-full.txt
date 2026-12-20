@@ -17,7 +17,7 @@ You write to a lead in a channel. The lead hands the work to workers, a reviewer
 - **See everything at once.** The Board shows every task across channels, and automations run work on a schedule. See [Board and automations](/docs/board)
 - **Mix your subscriptions.** Auto seats each member where your usage limits have the most room. See [Your AI CLIs](/docs/agents)
 - **Run models on your own computer.** See [Local models](/docs/local-models)
-- **Steer it from your iPhone.** Over Tailscale, or through a relay of your own. See [Remote control](/docs/remote-control)
+- **Use it from anywhere.** Leave Umbratic running on one computer and pick up from your Mac, PC or iPhone, over Tailscale or a relay of your own. See [Remote control](/docs/remote-control)
 
 ## Start here
 
@@ -47,7 +47,7 @@ Download Umbratic, connect at least one coding CLI, and make your first channel.
 
 ## What you need
 
-- A Mac with macOS 14 or later, Apple silicon or Intel, or a PC with Windows 10 or later, x64 or ARM64
+- A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1
 - At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode
 
 Umbratic itself has no account and costs nothing.
@@ -57,6 +57,22 @@ Umbratic itself has no account and costs nothing.
 1. Get the installer for your computer from the [Download page](/download)
 2. Open it and install Umbratic
 3. Open Umbratic
+
+### Linux
+
+Umbratic is made for Omarchy and Arch, and runs on other distributions too. On Omarchy or Arch, install it from the AUR:
+
+```
+yay -S umbratic-bin
+```
+
+On any distribution:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Potirniche-Carmine/Umbratic/main/scripts/install-linux.sh | bash
+```
+
+It needs WebKitGTK 4.1: on Arch, `sudo pacman -S webkit2gtk-4.1`. To remove Umbratic, end the command with `bash -s -- --uninstall` in place of `bash`. Your teams and messages stay.
 
 ## Connect a CLI
 
@@ -107,7 +123,7 @@ opencode auth login
 
 ## Your first channel
 
-1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
+1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
 2. Give the channel a name
 3. Click **Add folder…** and choose your project folder
 4. Click **Create**
@@ -124,11 +140,15 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
+On Linux, Umbratic does not update itself: run `yay -Syu`, or the install command again.
+
 ## It keeps running
 
 Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
 
 To quit, choose **Quit Umbratic** from that icon. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
+
+On Linux, closing the window quits Umbratic.
 
 <!-- https://umbratic.ai/docs/channels -->
 
@@ -509,7 +529,7 @@ A shortcut has to include `⌘` or `⌥` on a Mac, or `Ctrl` or `Alt` on Windows
 
 # Remote control
 
-Use Umbratic on your computer from another computer or your iPhone. Your devices reach it over your own Tailscale network or through a relay you run, and everything between them is encrypted end to end.
+Use Umbratic on your computer from another computer or your iPhone. Leave it running on one computer, such as a mini PC at home, and pick up your team from anywhere. Your devices reach it over your own Tailscale network or through a relay you run, and everything between them is encrypted end to end.
 
 Remote control is off until you turn it on. Umbratic has no account and runs no server, so nothing of yours passes through us.
 
@@ -539,7 +559,7 @@ With Tailscale, Umbratic serves the connection itself over your private tailnet.
 
 ## How it stays private
 
-- Your devices agree on keys when you pair. From then on every message between them is sealed with AES-256, and only those two can open it
+- Your devices agree on keys when you pair, with the Noise protocol. From then on every message between them is sealed with AES-256, and only those two can open it
 - A device is let in only if it holds the key your computer took from it when you paired
 - A remote device may do only what is listed above. Everything else is refused by your computer
 - On iPhone, keys are kept in the Keychain behind Face ID; on another computer, they stay in Umbratic's own data folder
@@ -561,22 +581,22 @@ Umbratic listens only on your computer's Tailscale address, and only while **Rem
 Once a way is set up:
 
 1. In **Settings › Remote**, click **Pair a device**. A QR code and a **16-word pairing phrase** of common everyday words appear
-2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the 16-word phrase (click **Copy phrase** to copy it), and click **Add**
+2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**) and type or paste the 16 words (click **Copy phrase** to copy them). It counts them as you go, such as **7 of 16 words**. Give the computer a **Name** if you like, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 
 When using **Cloudflare** or **Your own server**, **Pair a device** also shows your **Relay address**; enter it beside the phrase when pairing. Over Tailscale, the 16-word phrase already carries your computer's Tailscale address, and **Add environment** also offers **Custom address** if you want to connect with a specific Tailscale IP or MagicDNS name.
 
 Once your device is listed, click **Done**.
 
-- A pairing expires after five minutes. One phrase or QR pairs one device
+- A pairing phrase stays good for 24 hours, until a device uses it. While Umbratic stays open, an unused phrase is replaced every 24 hours; restarting Umbratic also makes a new one. One phrase or QR pairs one device
 - A computer can have up to 16 paired devices over Tailscale, or up to 3 through a Cloudflare relay
 - Each paired device is listed in **Settings › Remote**
 
 ## Environments in the sidebar
 
-On a Mac or Windows PC, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows).
+On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its channels, direct messages and Board in this window.
 
-- Tailscale environments stay connected in the background, and relay environments stay connected once opened, so switching between computers is immediate
+- Tailscale environments stay connected in the background, and relay environments stay connected once opened, so switching between computers is immediate, with a short fade
 - A green dot means the computer is online; a red dot means it is offline
 - Right-click an environment, or click its **⋯**, to **Rename…** or **Remove…** it
 
@@ -631,7 +651,7 @@ A device connected all day uses about a fifth of that. A device left untouched f
 | What you see | What to do |
 | --- | --- |
 | **Not running on this computer** beside Tailscale | Click **Get Tailscale**, or open Tailscale on your computer and sign in |
-| Another computer or iPhone cannot reach the computer over Tailscale | Turn Tailscale on, on both devices, in the same tailnet. On Windows, allow Umbratic through the firewall if Windows asks after turning on **Remote control** |
+| Another computer or iPhone cannot reach the computer over Tailscale | Turn Tailscale on, on both devices, in the same tailnet. On Windows, allow Umbratic through the firewall if Windows asks after turning on **Remote control**. If your tailnet uses custom access controls, see [If a device can't reach the computer](/docs/remote-tailscale#if-a-device-can-t-reach-the-computer) |
 | The relay address is not accepted | In **Address**, use the `https://` address alone, with no path. Check that the relay's `OWNER` holds **This computer's key** |
 | The pairing phrase says it does not check out | Check the spelling and order of the 16 words, or click **Copy phrase** |
 | The pairing expired | Click **Pair a device** again |
@@ -646,6 +666,8 @@ A device connected all day uses about a fifth of that. A device left untouched f
 The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run.
 
 [Tailscale](https://tailscale.com) is a free app that puts your own devices on a private network, called a tailnet, so they can reach each other across the world without opening ports on your router.
+
+Leave Umbratic running on one computer, such as a mini PC at home, and pick up your team from your Mac, your PC or your iPhone.
 
 ## Before you start
 
@@ -663,19 +685,35 @@ The Tailscale row shows **Ready** once your devices can reach this computer, or 
 
 If the row says **Not running on this computer**, click **Get Tailscale**, or open Tailscale on your computer and sign in. On Windows, allow Umbratic through the firewall if Windows asks after you turn on **Remote control**.
 
+## Pair a device
+
+1. On the computer you want to reach, open **Settings › Remote** and click **Pair a device**. A **16-word pairing phrase** appears, with a QR code for iPhone
+2. On your other computer, click **+** beside **Environments** in the sidebar (**Add environment**) and type or paste the 16 words. It counts them as you go, such as **7 of 16 words**. Give the computer a **Name** if you like, or leave it empty to use its own name, and click **Add**
+3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
+
+The phrase stays good for 24 hours, until a device uses it, so you can type it whenever you get to your other device. While Umbratic stays open, an unused phrase is replaced by a new one every 24 hours; restarting Umbratic also makes a new one. Once your device is listed, click **Done**.
+
+The phrase carries your computer's Tailscale address and port, and Umbratic records its MagicDNS name so it recovers by itself if its Tailscale IP changes. To connect with a specific Tailscale IP or MagicDNS name instead, click **Custom address** in **Add environment**.
+
+## Use it from another computer
+
+The computer you paired shows under **Environments** in the sidebar, with a green dot while it is online and a red one while it is offline. Click it to switch: its channels, direct messages and Board open in this window, with full control over its CLIs, local models, folders, team and settings. Click **This Mac** (**This PC** on Windows) to come back.
+
+Tailscale environments stay connected in the background, so switching is immediate. More in [Environments in the sidebar](/docs/remote-control#environments-in-the-sidebar).
+
+## If a device can't reach the computer
+
+If your tailnet uses custom access controls, they have to let your own devices reach each other, for example with this grant:
+
+```json
+{"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]}
+```
+
+Tailscale's own ping works even without it. To check, open `http://<the computer's Tailscale IP>:<port>/api/relay` in a browser on the other device: it should show `not_found`. The port is the `tailscale` value in `remote/state.json`, in [Umbratic's data folder](/docs/data).
+
 ## Stop using Tailscale
 
 Click **Remove** beside **Tailscale**. Every paired device is removed, and Umbratic stops listening on your Tailscale address.
-
-## Pair a device
-
-1. On the host computer, open **Settings › Remote** and click **Pair a device**
-2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**), and click **Add**
-3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
-
-The 16-word phrase carries your computer's Tailscale address and port automatically, and Umbratic records its MagicDNS name so it recovers automatically if its Tailscale IP ever changes. If you prefer to connect using a specific Tailscale IP or MagicDNS hostname, click **Custom address** in **Add environment**.
-
-The pairing expires after five minutes. Once your device is listed, click **Done**. Paired Tailscale environments stay connected in the background for instant switching. More in [Pair a device](/docs/remote-control#pair-a-device).
 
 <!-- https://umbratic.ai/docs/remote-cloudflare -->
 
@@ -744,7 +782,7 @@ Umbratic keeps the address once the relay answers this computer. If it is not ac
 2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**) and your **Relay address**, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to enter the 16 words and your **Relay address**
 
-The pairing expires after five minutes. Once your device is listed, click **Done**. To add a second computer, remove the relay, or see its limits, see [Your relay](/docs/remote-control#your-relay).
+The pairing phrase stays good for 24 hours, until a device uses it. Once your device is listed, click **Done**. To add a second computer, remove the relay, or see its limits, see [Your relay](/docs/remote-control#your-relay).
 
 <!-- https://umbratic.ai/docs/remote-server -->
 
@@ -869,7 +907,7 @@ Umbratic keeps the address once the relay answers this computer. If it is not ac
 2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**) and your **Relay address**, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to enter the 16 words and your **Relay address**
 
-The pairing expires after five minutes. Once your device is listed, click **Done**. To add a second computer, remove the relay, or see its limits, see [Your relay](/docs/remote-control#your-relay).
+The pairing phrase stays good for 24 hours, until a device uses it. Once your device is listed, click **Done**. To add a second computer, remove the relay, or see its limits, see [Your relay](/docs/remote-control#your-relay).
 
 <!-- https://umbratic.ai/docs/settings -->
 
@@ -964,6 +1002,7 @@ Your work stays in one folder on your computer. Umbratic has no account and no t
 | --- | --- |
 | Mac | `~/Library/Application Support/Umbratic` |
 | Windows | `%APPDATA%\Umbratic` |
+| Linux | `~/.local/share/umbratic` |
 
 **Settings › About** shows the path, with **Open folder**.
 
