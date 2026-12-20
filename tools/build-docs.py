@@ -40,6 +40,7 @@ SECTIONS = [
         ("remote-tailscale", "Tailscale"),
         ("remote-cloudflare", "Cloudflare"),
         ("remote-server", "Your own server"),
+        ("remote-ssh", "Servers over SSH"),
     ]),
     ("Reference", [
         ("settings", "Settings"),

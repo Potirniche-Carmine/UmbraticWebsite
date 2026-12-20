@@ -18,6 +18,7 @@ Run a model on your own computer. Nothing you write to it leaves the computer, a
 | **Qwen4 35B A3B** | About 24 GB |
 | **Qwen4 35B A3B Uncensored** | About 24 GB |
 | **Qwen3.6 27B** | About 36 GB |
+| **Muse Glimmer 1.5 30B** | About 36 GB, on a Mac |
 
 On Windows PCs with a supported NVIDIA or AMD graphics card, **Strata** offers **Qwen4 35B A3B** in three packs: **Compact** (12 GB), **Balanced** (22 GB), and **Ultra** (30 GB). Each pack is marked **Recommended** for its card size and starts, more slowly, on a 6 GB card.
 

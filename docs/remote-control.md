@@ -67,9 +67,12 @@ Once your device is listed, click **Done**.
 
 On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its channels, direct messages and Board in this window.
 
-- Tailscale environments stay connected in the background, and relay environments stay connected once opened, so switching between computers is immediate, with a short fade
+- An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
+- **Disconnect** in its menu stops it until you open it again
 - A green dot means the computer is online; a red dot means it is offline
-- Right-click an environment, or click its **⋯**, to **Rename…** or **Remove…** it
+- Right-click an environment, or click its **⋯**, to **Rename…**, **Connect** or **Disconnect**, or **Remove…** it
+
+A Linux server needs no pairing: add it with **SSH**. See [Servers over SSH](/docs/remote-ssh).
 
 ## Remove a device
 

@@ -44,6 +44,7 @@ Each page of the Docs as Markdown. All of them in one file: https://umbratic.ai/
 - [Tailscale](https://umbratic.ai/docs/remote-tailscale.md): The free and easiest way. Your other computers and iPhone reach Umbratic over your own Tailscale network from anywhere, with nothing to expose publicly and no relay to run
 - [Cloudflare](https://umbratic.ai/docs/remote-cloudflare.md): Run your own relay on your Cloudflare account's free plan. Your iPhone reaches your computer through it from anywhere, without Tailscale
 - [Your own server](https://umbratic.ai/docs/remote-server.md): Run your own relay on a server you control, with your own domain and HTTPS from Caddy. No Cloudflare account is needed
+- [Servers over SSH](https://umbratic.ai/docs/remote-ssh.md): Run your team on a Linux server you reach with SSH. Umbratic installs itself there and connects, with no pairing phrase
 
 ### Reference
 

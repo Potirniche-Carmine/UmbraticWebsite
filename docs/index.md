@@ -12,6 +12,7 @@ You write to a lead in a channel. The lead hands the work to workers, a reviewer
 - **Mix your subscriptions.** Auto seats each member where your usage limits have the most room. See [Your AI CLIs](/docs/agents)
 - **Run models on your own computer.** See [Local models](/docs/local-models)
 - **Use it from anywhere.** Leave Umbratic running on one computer and pick up from your Mac, PC or iPhone, over Tailscale or a relay of your own. See [Remote control](/docs/remote-control)
+- **Run your team on a server.** Add a Linux server with SSH and its agents keep working while you are away. See [Servers over SSH](/docs/remote-ssh)
 
 ## Start here
 
