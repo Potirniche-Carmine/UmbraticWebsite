@@ -19,17 +19,68 @@ if (navToggle && siteNav) {
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteNav.classList.contains("is-open")) { setNavOpen(false); navToggle.focus(); } });
 }
 
-// The demo runs only on a screen wide enough for its window, so a phone never downloads it.
-const demo = document.querySelector("[data-umbratic-app]");
-const wide = window.matchMedia("(min-width: 900px)");
-const loadDemo = () => {
-  if (!demo || !wide.matches) return;
-  wide.removeEventListener("change", loadDemo);
-  const script = document.createElement("script");
-  script.src = demo.dataset.umbraticApp;
-  document.head.append(script);
-};
-if (demo) { loadDemo(); wide.addEventListener("change", loadDemo); }
+// The demo on the home page: the request is typed and sent, the lead splits it, both tasks finish, the reviewer
+// passes them, and the lead reports back. Without the script, or with reduced motion, it shows the finished chat.
+const chat = document.querySelector("[data-chat]");
+if (chat && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const steps = [...chat.querySelectorAll("[data-step]")];
+  const tasks = [...chat.querySelectorAll("[data-task]")];
+  const input = chat.querySelector("[data-input]");
+  const replay = chat.querySelector("[data-replay]");
+  const placeholder = input.textContent;
+  const request = steps[0].querySelector("p:last-child").textContent;
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  let run = 0;
+
+  const reset = () => {
+    chat.classList.add("is-playing");
+    for (const step of steps) step.classList.remove("is-shown");
+    for (const task of tasks) task.classList.remove("is-done");
+    input.textContent = placeholder;
+    input.classList.remove("is-typing");
+    replay.hidden = true;
+  };
+  const play = async () => {
+    const id = ++run;
+    reset();
+    const still = () => id === run;
+    await wait(500);
+    input.classList.add("is-typing");
+    input.textContent = "";
+    for (const letter of request) {
+      if (!still()) return;
+      input.textContent += letter;
+      await wait(45);
+    }
+    await wait(350);
+    if (!still()) return;
+    input.textContent = placeholder;
+    input.classList.remove("is-typing");
+    const beats = [
+      () => steps[0].classList.add("is-shown"), 700,
+      () => steps[1].classList.add("is-shown"), 1600,
+      () => tasks[0].classList.add("is-done"), 700,
+      () => tasks[1].classList.add("is-done"), 800,
+      () => steps[2].classList.add("is-shown"), 1000,
+      () => steps[3].classList.add("is-shown"), 600,
+      () => { replay.hidden = false; }, 0,
+    ];
+    for (let i = 0; i < beats.length; i += 2) {
+      if (!still()) return;
+      beats[i]();
+      await wait(beats[i + 1]);
+    }
+  };
+
+  reset();
+  replay.addEventListener("click", play);
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    seen.disconnect();
+    play();
+  }, { threshold: 0.45 });
+  seen.observe(chat);
+}
 
 // Download buttons pick the installer here in the browser. Nothing about the device is stored or sent.
 const installers = "https://github.com/Potirniche-Carmine/Umbratic/releases/latest/download/Umbratic-";
