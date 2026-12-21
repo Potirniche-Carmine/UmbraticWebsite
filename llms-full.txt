@@ -48,7 +48,7 @@ Download Umbratic, connect at least one coding CLI, and make your first channel.
 
 ## What you need
 
-- A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1
+- A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 (version 2004) or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1
 - At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode
 
 Umbratic itself has no account and costs nothing.
@@ -79,7 +79,7 @@ Umbratic finds the CLIs you already have. On the first start it shows **Connect 
 
 You can add more later in **Settings › Connections**. A team can mix them.
 
-To install or sign in by hand, these are each CLI's own commands.
+To install or sign in by hand on a Mac or Linux, these are each CLI's own commands.
 
 Claude Code:
 
@@ -135,15 +135,15 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
-On Linux, Umbratic does not update itself: run the install command again.
+On Linux, click **Update** in **Settings › Updates**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
 
 ## It keeps running
 
-Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
+Closing the window does not quit Umbratic. It stays in the menu bar on a Mac, in the notification area on Windows and in the tray on Linux, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
 
-To quit, choose **Quit Umbratic** from that icon. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
+To quit, choose **Quit Umbratic** from that icon, or **Quit** on Linux. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
 
-On Linux, closing the window quits Umbratic.
+On a Linux desktop without a tray, closing the window quits Umbratic.
 
 <!-- https://umbratic.ai/docs/channels -->
 
