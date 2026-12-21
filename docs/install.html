@@ -51,7 +51,7 @@
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/install.md">View as Markdown</a></div>
 </div>
 <h2 id="what-you-need"><a class="anchor" href="#what-you-need">What you need</a></h2>
-<ul><li>A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1</li><li>At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode</li></ul>
+<ul><li>A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 (version 2004) or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1</li><li>At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode</li></ul>
 <p>Umbratic itself has no account and costs nothing.</p>
 <h2 id="download"><a class="anchor" href="#download">Download</a></h2>
 <ol><li>Get the installer for your computer from the <a href="/download">Download page</a></li><li>Open it and install Umbratic</li><li>Open Umbratic</li></ol>
@@ -63,7 +63,7 @@
 <p>Umbratic finds the CLIs you already have. On the first start it shows <strong>Connect at least one</strong>.</p>
 <ol><li>Beside a CLI, click <strong>Install</strong> if it is not installed. Umbratic uses the CLI's own official installer</li><li>Click <strong>Sign in</strong> and finish in your browser</li><li>When it shows <strong>Connected</strong>, click <strong>Continue</strong></li></ol>
 <p>You can add more later in <strong>Settings › Connections</strong>. A team can mix them.</p>
-<p>To install or sign in by hand, these are each CLI's own commands.</p>
+<p>To install or sign in by hand on a Mac or Linux, these are each CLI's own commands.</p>
 <p>Claude Code:</p>
 <pre><code>curl -fsSL https://claude.ai/install.sh | bash
 claude auth login</code></pre>
@@ -86,11 +86,11 @@ opencode auth login</code></pre>
 <p>Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, <strong>Update available</strong> shows in the title bar.</p>
 <ol><li>Open <strong>Settings › Updates</strong></li><li>Click <strong>Update</strong>, then <strong>Restart to update</strong></li></ol>
 <p>Your unsent drafts are kept. To stop the automatic check, turn off <strong>Check for updates automatically</strong>.</p>
-<p>On Linux, Umbratic does not update itself: run the install command again.</p>
+<p>On Linux, click <strong>Update</strong> in <strong>Settings › Updates</strong>. It runs the install command for you and starts Umbratic again. You can also run that command yourself.</p>
 <h2 id="it-keeps-running"><a class="anchor" href="#it-keeps-running">It keeps running</a></h2>
-<p>Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.</p>
-<p>To quit, choose <strong>Quit Umbratic</strong> from that icon. To have it start with your computer, turn on <strong>Launch at login</strong> in <strong>Settings › General</strong>.</p>
-<p>On Linux, closing the window quits Umbratic.</p>
+<p>Closing the window does not quit Umbratic. It stays in the menu bar on a Mac, in the notification area on Windows and in the tray on Linux, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.</p>
+<p>To quit, choose <strong>Quit Umbratic</strong> from that icon, or <strong>Quit</strong> on Linux. To have it start with your computer, turn on <strong>Launch at login</strong> in <strong>Settings › General</strong>.</p>
+<p>On a Linux desktop without a tray, closing the window quits Umbratic.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/"><span>Umbratic Docs</span></a><a class="doc-next" href="/docs/channels"><span>Channels and your team</span></a></nav>
 </main>
 <aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#what-you-need">What you need</a><a class="toc-2" href="#download">Download</a><a class="toc-3" href="#linux">Linux</a><a class="toc-2" href="#connect-a-cli">Connect a CLI</a><a class="toc-2" href="#your-first-channel">Your first channel</a><a class="toc-2" href="#updates">Updates</a><a class="toc-2" href="#it-keeps-running">It keeps running</a></nav></aside>
@@ -105,7 +105,7 @@ Download Umbratic, connect at least one coding CLI, and make your first channel.
 
 ## What you need
 
-- A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1
+- A Mac with macOS 14 or later, Apple silicon or Intel, a PC with Windows 10 (version 2004) or later, x64 or ARM64, or a Linux computer, x86_64 or ARM64, with WebKitGTK 4.1
 - At least one of these, with its own account or plan: Claude Code, Codex, Antigravity, Grok Build, or OpenCode
 
 Umbratic itself has no account and costs nothing.
@@ -136,7 +136,7 @@ Umbratic finds the CLIs you already have. On the first start it shows **Connect 
 
 You can add more later in **Settings › Connections**. A team can mix them.
 
-To install or sign in by hand, these are each CLI's own commands.
+To install or sign in by hand on a Mac or Linux, these are each CLI's own commands.
 
 Claude Code:
 
@@ -192,15 +192,15 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
-On Linux, Umbratic does not update itself: run the install command again.
+On Linux, click **Update** in **Settings › Updates**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
 
 ## It keeps running
 
-Closing the window does not quit Umbratic. It stays in the menu bar on a Mac and in the notification area on Windows, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
+Closing the window does not quit Umbratic. It stays in the menu bar on a Mac, in the notification area on Windows and in the tray on Linux, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
 
-To quit, choose **Quit Umbratic** from that icon. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
+To quit, choose **Quit Umbratic** from that icon, or **Quit** on Linux. To have it start with your computer, turn on **Launch at login** in **Settings › General**.
 
-On Linux, closing the window quits Umbratic.
+On a Linux desktop without a tray, closing the window quits Umbratic.
 </script>
 </body>
 </html>
