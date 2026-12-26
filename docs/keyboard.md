@@ -2,21 +2,21 @@
 
 Every shortcut in Umbratic. You can change most of them in Settings › Keyboard.
 
-## Channels
+## Chats
 
-| Action | Mac | Windows |
+| Action | Mac | Windows and Linux |
 | --- | --- | --- |
 | Board | `⌘⇧H` | `Ctrl+Shift+H` |
-| Jump to a channel | `⌘K` | `Ctrl+K` |
-| Next channel waiting on you | `⌥⇧↓` | `Alt+Shift+↓` |
-| Previous channel waiting on you | `⌥⇧↑` | `Alt+Shift+↑` |
-| New channel | `⌘N` | `Ctrl+N` |
-| Go to channel 1 to 9 | `⌘1` to `⌘9` | `Ctrl+1` to `Ctrl+9` |
-| Remove channel | `⌘⇧⌫` | `Ctrl+Shift+Backspace` |
+| Jump to a chat | `⌘K` | `Ctrl+K` |
+| Next chat waiting on you | `⌥⇧↓` | `Alt+Shift+↓` |
+| Previous chat waiting on you | `⌥⇧↑` | `Alt+Shift+↑` |
+| New chat | `⌘N` | `Ctrl+N` |
+| Go to project 1 to 9 | `⌘1` to `⌘9` | `Ctrl+1` to `Ctrl+9` |
+| Delete chat | `⌘⇧⌫` | `Ctrl+Shift+Backspace` |
 
 ## Team
 
-| Action | Mac | Windows |
+| Action | Mac | Windows and Linux |
 | --- | --- | --- |
 | Show or hide members | `⌘⇧T` | `Ctrl+Shift+T` |
 | Write to the team | `⌘L` | `Ctrl+L` |
@@ -24,7 +24,7 @@ Every shortcut in Umbratic. You can change most of them in Settings › Keyboard
 
 ## App
 
-| Action | Mac | Windows |
+| Action | Mac | Windows and Linux |
 | --- | --- | --- |
 | Open Settings | `⌘,` | `Ctrl+,` |
 | Keyboard shortcuts | `⌘/` | `Ctrl+/` |
@@ -37,11 +37,12 @@ These follow **Send with Enter** in Settings › General, which starts on.
 | --- | --- | --- |
 | Send | `Enter` | `⌘Enter` or `Ctrl+Enter` |
 | Send the other way: queue or steer | `⌘Enter` or `Ctrl+Enter` | `⌘⇧Enter` or `Ctrl+Shift+Enter` |
+| Edit the suggested reply | `Tab` | `Tab` |
 | New line | `Shift+Enter` | `Enter` |
 
 - `@` mentions a file, a subagent, a skill or a connector
 - `Esc` closes what is open
-- `⌘S` or `Ctrl+S` saves a channel's Notes
+- `⌘S` or `Ctrl+S` saves a project's Notes
 
 ## Change a shortcut
 

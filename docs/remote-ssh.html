@@ -42,7 +42,7 @@
 <div class="docs shell">
 <aside class="docs-side">
   <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Remote control<span aria-hidden="true">›</span><strong>Servers over SSH</strong></button>
-  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh" aria-current="page">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/projects">Projects</a><a href="/docs/chats">Chats</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh" aria-current="page">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
 </aside>
 <main id="main" class="doc">
 <div class="doc-head">
@@ -54,7 +54,7 @@
 <ul><li>A Linux server, x86_64 or ARM64, such as a VPS or a computer at home</li><li>You can sign in to it with <code>ssh</code> from this computer</li></ul>
 <h2 id="add-a-server"><a class="anchor" href="#add-a-server">Add a server</a></h2>
 <ol><li>Click <strong>+</strong> beside <strong>Environments</strong> in the sidebar (<strong>Add environment</strong>)</li><li>Choose <strong>SSH</strong> and type <code>user@server</code>, such as <code>me@203.0.113.7</code>. A port goes after a colon, <code>me@203.0.113.7:2222</code>, and a host from your <code>~/.ssh/config</code> works by its name</li><li>To sign in with a key other than your usual one, fill in <strong>Private key</strong> with its path, such as <code>~/.ssh/id_ed25519</code></li><li>Give it a <strong>Name</strong> if you like, and click <strong>Add</strong></li></ol>
-<p>Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its channels, direct messages and Board open in this window, as with any computer under <strong>Environments</strong>.</p>
+<p>Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its projects, direct messages and Board open in this window, as with any computer under <strong>Environments</strong>.</p>
 <h2 id="signing-in"><a class="anchor" href="#signing-in">Signing in</a></h2>
 <p>Umbratic signs in as <code>ssh</code> does in your terminal: your <code>~/.ssh/config</code>, your SSH agent and your usual keys. When the server asks for more, Umbratic asks you in a window:</p>
 <ul><li>The first time, <strong>Connect to</strong> the server shows its fingerprint. Click <strong>Connect</strong> to trust it</li><li>A password, or the passphrase of your key: type it and click <strong>Connect</strong>. If it is wrong, it says <strong>That didn't work. Try again.</strong></li><li><strong>Cancel</strong> stops connecting</li></ul>
@@ -88,7 +88,7 @@ Run your team on a Linux server you reach with SSH. Umbratic installs itself the
 3. To sign in with a key other than your usual one, fill in **Private key** with its path, such as `~/.ssh/id_ed25519`
 4. Give it a **Name** if you like, and click **Add**
 
-Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its channels, direct messages and Board open in this window, as with any computer under **Environments**.
+Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its projects, direct messages and Board open in this window, as with any computer under **Environments**.
 
 ## Signing in
 

@@ -8,14 +8,15 @@ Every page of https://umbratic.ai/docs/ as Markdown, one after another.
 
 Umbratic is a free, open-source desktop app that runs your coding agents as one team. These pages cover everything it does.
 
-You write to a lead in a channel. The lead hands the work to workers, a reviewer checks each result, and the changes land in your folder. Every agent is a coding CLI you already have: Claude Code, Codex, Antigravity, Grok Build, or OpenCode, on the plans you already pay for.
+You write to a lead in a project's chat. The lead hands the work to workers, a reviewer checks each result, and the changes land in your folder. Every agent is a coding CLI you already have: Claude Code, Codex, Antigravity, Grok Build, or OpenCode, on the plans you already pay for.
 
 ## What you can do
 
-- **Run a team in a channel.** One lead, up to eight workers building in parallel, and a reviewer that checks every result. See [Channels and your team](/docs/channels)
+- **Keep work in projects.** Each has its own chats, folders and Notes. See [Projects](/docs/projects)
+- **Run a team in a chat.** One lead, up to eight workers building in parallel, and a reviewer that checks every result. See [Chats and your team](/docs/chats)
 - **Chat with one model.** A plain chat, as in the model's own app. See [Direct Messages](/docs/direct-messages)
-- **See everything at once.** The Board shows every task across channels, and automations run work on a schedule. See [Board and automations](/docs/board)
-- **Mix your subscriptions.** Auto seats each member where your usage limits have the most room. See [Your AI CLIs](/docs/agents)
+- **See everything at once.** The Board shows every task across projects, and automations run work on a schedule. See [Board and automations](/docs/board)
+- **Mix your subscriptions.** Put each member of a team on any model from any CLI you have. See [Your AI CLIs](/docs/agents)
 - **Run models on your own computer.** See [Local models](/docs/local-models)
 - **Use it from anywhere.** Leave Umbratic running on one computer and pick up from your Mac, PC or iPhone, over Tailscale or a relay of your own. See [Remote control](/docs/remote-control)
 - **Run your team on a server.** Add a Linux server with SSH and its agents keep working while you are away. See [Servers over SSH](/docs/remote-ssh)
@@ -23,7 +24,7 @@ You write to a lead in a channel. The lead hands the work to workers, a reviewer
 ## Start here
 
 1. [Install Umbratic](/docs/install) and connect at least one CLI
-2. Make a channel and tie it to a project folder
+2. Make a project and give it your folder
 3. Tell the lead what you want
 
 ## Reference
@@ -34,7 +35,7 @@ You write to a lead in a channel. The lead hands the work to workers, a reviewer
 
 ## These pages as Markdown
 
-Every page has **Copy as Markdown** at the top, and is also served as plain Markdown at its own address with `.md` added, such as `/docs/channels.md`. All of the Docs in one file are at [/llms-full.txt](/llms-full.txt). Give either to an AI to ask it about Umbratic.
+Every page has **Copy as Markdown** at the top, and is also served as plain Markdown at its own address with `.md` added, such as `/docs/chats.md`. All of the Docs in one file are at [/llms-full.txt](/llms-full.txt). Give either to an AI to ask it about Umbratic.
 
 ## Open source
 
@@ -44,7 +45,7 @@ Umbratic is MIT-licensed. The source, releases and issue tracker are on [GitHub]
 
 # Install
 
-Download Umbratic, connect at least one coding CLI, and make your first channel.
+Download Umbratic, connect at least one coding CLI, and make your first project.
 
 ## What you need
 
@@ -116,15 +117,15 @@ curl -fsSL https://opencode.ai/v2/install | bash
 opencode auth login
 ```
 
-## Your first channel
+## Your first project
 
-1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
-2. Give the channel a name
+1. Click **+** (**New project**) in the rail down the left edge
+2. Give the project a name
 3. Click **Add folder…** and choose your project folder
 4. Click **Create**
-5. Write what you want in the message box and send it
+5. Click **+** beside **Chats**, write what you want and send it
 
-The lead answers, asks you a question, or starts tasks. More in [Channels and your team](/docs/channels).
+The lead answers, asks you a question, or starts tasks. More in [Projects](/docs/projects) and [Chats and your team](/docs/chats).
 
 ## Updates
 
@@ -137,6 +138,8 @@ Your unsent drafts are kept. To stop the automatic check, turn off **Check for u
 
 On Linux, click **Update** in **Settings › Updates**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
 
+> Umbratic 0.5.1 starts fresh. The first time it opens over an earlier version, it asks you to press **Continue**, which clears your earlier projects, chats, automations, skills, saved environments, settings and backups. This cannot be undone, and unsent drafts go too.
+
 ## It keeps running
 
 Closing the window does not quit Umbratic. It stays in the menu bar on a Mac, in the notification area on Windows and in the tray on Linux, and tells you with a system notification when a lead asks something, or a task waits, finishes or fails.
@@ -145,26 +148,83 @@ To quit, choose **Quit Umbratic** from that icon, or **Quit** on Linux. To have 
 
 On a Linux desktop without a tray, closing the window quits Umbratic.
 
-<!-- https://umbratic.ai/docs/channels -->
+<!-- https://umbratic.ai/docs/projects -->
 
-# Channels and your team
+# Projects
 
-A channel is a room for one piece of work. You write to its lead, and its team does the work in your project folder.
+A project holds the chats about one thing you work on, with its folders and Notes. Every chat belongs to a project.
 
-## Make a channel
+Your projects are in a rail down the left edge, each with its own picture. Click one to see its chats in the sidebar beside it.
 
-1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
+## Make a project
+
+Umbratic starts with one project, **Default**, which has no folder and is ready for anything. To add your own:
+
+1. Click **+** (**New project**) at the foot of the rail
 2. Give it a name
-3. Click **Add folder…** to tie it to a project folder
+3. Click **Add folder…** and choose your project folder
 4. Click **Create**
 
-- The first folder is where the team works and commits
-- You can add more folders later from the folder button in the channel's header. The team can read and write those too
-- A channel with no folder works in a folder of its own that Umbratic keeps
+- The first folder is where agents work and commit. You can add more, and they can read and write those too
+- Chats in a project with no folder each work in a folder of their own that Umbratic keeps
+- A new project gets a picture of abstract art. Click it for **Shuffle** or **Choose picture…**, and **Use generated** to go back
+
+## What is in a project
+
+| In the sidebar | What it is |
+| --- | --- |
+| **Notes** | What every agent in the project should know |
+| **Chats** | Chats with a lead who has a team. See [Chats and your team](/docs/chats) |
+| **Direct Messages** | Chats with one model. See [Direct Messages](/docs/direct-messages) |
+| **Archived** | Chats you put away, when there are any |
+
+## Notes
+
+Open **Notes** at the top of a project's sidebar to write down what every agent there should keep in mind, a bit like an AGENTS.md that lives in Umbratic.
+
+1. Click **Edit**, or anywhere on the page when it is empty
+2. Write in Markdown
+3. Click **Done**
+
+Agents read the Notes, and are told when they change. A lead or a model in a direct message can add to, edit or clear them when you ask it to, and otherwise leaves them alone.
+
+## Move between projects
+
+- Press `⌘1` to `⌘9` on a Mac, or `Ctrl+1` to `Ctrl+9` on Windows and Linux, for the first nine
+- Press `⌘K` or `Ctrl+K` to jump to any chat in any project
+- Drag projects in the rail into the order you want
+- A yellow dot on a project means something there waits on you, and a blue one that there is something new
+
+The [Board](/docs/board), at the top of the rail, shows every task across all your projects.
+
+## Change or remove a project
+
+Click a project's name at the top of the sidebar, or right-click its picture:
+
+- **Edit project…** changes its name, picture and folders
+- **Mark as read**
+- **Remove…** deletes the project with its chats. Nothing in its folders is touched
+
+<!-- https://umbratic.ai/docs/chats -->
+
+# Chats and your team
+
+A chat is where you write to a lead, and its team does the work in your project's folder.
+
+## Start a chat
+
+1. Open a [project](/docs/projects)
+2. Click **+** beside **Chats**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
+3. Write what you want and send it
+
+- The chat names itself after what you ask
+- It works in the project's folders. For another folder in this chat only, click **+** in the message box and choose **Add folder…**. It shows above the message box, where you can remove it
+- It starts with the team of the newest chat in the project
+- Start a new chat for each new piece of work
 
 ## The team
 
-Every channel has a team, listed in the **Members** panel on the right.
+Every chat has a team, listed in the **Members** panel on the right.
 
 | Member | What it does |
 | --- | --- |
@@ -172,26 +232,23 @@ Every channel has a team, listed in the **Members** panel on the right.
 | **Workers** | Do the tasks, in parallel. One to eight of them |
 | **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
 
-A new team is one lead, one worker and a reviewer, all on **Auto**.
+Your first team is one lead, one worker and a reviewer. Until you choose, the lead runs on the default model of the first CLI you are signed in to, in the order Claude Code, Codex, Antigravity, Grok Build, and the others run on the same model as the lead.
 
-- Click the ⇄ on a member's picture to choose its model, or leave it on **Auto**
+- Click the ⇄ on a member's picture to choose its model, from any CLI you have connected
+- Put the reviewer on a different CLI than the workers, and one AI's work is checked by another
 - **Add a worker** and **Remove a worker** change how many work at once
-- The reviewer can be turned off from its picker
-- Each channel keeps its own team
+- **Remove the reviewer** turns reviews off, and **Add a reviewer** turns them on again
+- Each chat keeps its own team
 
-Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows to show or hide the panel.
+Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows and Linux to show or hide the panel.
 
-## Auto
+## Usage limits
 
-A member on **Auto** runs on its CLI's own default model, and Umbratic chooses the CLI:
+When a CLI reaches its usage limit, the work pauses, and the chat says until when. It never moves to another CLI by itself.
 
-- The lead takes the first CLI with room in your usage limits
-- Workers are spread over the CLIs with the most room
-- The reviewer is put on a different CLI than the workers, so one AI's work is checked by another
-
-When a CLI reaches its limit partway through a task, the work moves to another CLI, with a line such as "Moved to Codex: Claude Code is at its limit until 3:40 PM". If none has room, the work pauses and goes on by itself when the limit resets.
-
-Auto never seats OpenCode. Pick it by hand for a member if you want it.
+- **Continue when the limit resets** is ticked to begin with, so the work goes on by itself
+- Untick it, and the chat waits for you to press **Continue**
+- To go on sooner, pick another model for that member
 
 ## Tasks
 
@@ -199,8 +256,8 @@ When the lead starts a task, it appears as a row under the lead's message, with 
 
 - Click a task to open its thread, follow the worker, or reply to it. You never have to
 - The thread shows the reviewer's verdict: **Passed** or **Sent back**
-- **Stop** in a thread stops that task. `⌘.` on a Mac or `Ctrl+.` on Windows stops the whole team
-- A yellow dot on a channel in the sidebar means something there waits on you
+- **Stop** in a thread stops that task. `⌘.` on a Mac or `Ctrl+.` on Windows and Linux stops the whole team
+- A yellow dot on a chat in the sidebar means something there waits on you
 
 When the last task is back, the lead answers what you asked, from everything its workers found.
 
@@ -228,9 +285,7 @@ The **Access** control at the foot of the message box sets what your agents may 
 
 ## Notes
 
-**Notes**, in the channel's header, hold what the team should keep in mind there. The lead keeps them current, and you can edit them. They are written in Markdown and saved when you click away or press `⌘S` or `Ctrl+S`.
-
-In a long chat, the lead starts afresh from the Notes, so the channel never runs out of memory of what matters.
+What every agent should keep in mind goes in the project's **Notes**, at the top of the sidebar. See [Notes](/docs/projects#notes).
 
 ## Skills
 
@@ -238,53 +293,65 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 
 ## The message box
 
-- **+** adds **Files**, a **Folder**, a **Goal** or **Skills**
+- **+** adds **Files**, a folder with **Add folder…**, a **Goal** or **Skills**
 - `@` mentions a file, a subagent, a skill or a connector
 - The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
 - While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
+- When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › General**
 - A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
 
-## Rename, clear, remove
+## Rename, archive, delete
 
-Open a channel's **⋯** menu in the sidebar:
+Open a chat's **⋯** menu in the sidebar:
 
 - **Rename…**
 - **Mark as read**
-- **Clear history…** empties the channel: its team stops, and its messages and tasks are deleted, with any changes not applied yet. Its folders, team, Notes and automations stay. It cannot be undone
-- **Remove…** deletes the channel and its automations
+- **Archive** puts it under **Archived** at the foot of the sidebar, where **Unarchive** brings it back
+- **Delete…** deletes its messages and its automations. Nothing in its folder is touched
 
 <!-- https://umbratic.ai/docs/direct-messages -->
 
 # Direct Messages
 
-A direct message is a plain chat with one model, as in the model's own app, with your folder and tools at hand.
+A direct message is a plain chat with one model, as in the model's own app, with your project's folders and tools at hand.
 
 ## Start a chat
 
-1. Click a model under **Direct Messages** in the sidebar
-2. Before the first message, choose what it works with in the header
+1. Open a [project](/docs/projects)
+2. Click a model under **Direct Messages** in the sidebar
 3. Write and send
 
-To choose which models are listed, click the gear beside **Direct Messages**, or open **Settings › Direct Messages** and click **Add**.
+A model opens the chat you last had with it in that project. For another one, click **New chat** in the **Chats** panel on the right.
+
+The chat works in the project's folders. For another folder in this chat only, click **+** in the message box and choose **Add folder…**. It shows above the message box, where you can remove it.
+
+## Choose the models
+
+Until you choose, **Direct Messages** lists the default model of each CLI you are signed in to.
+
+1. Click the gear beside **Direct Messages**, or open **Settings › Direct Messages**
+2. Click **Add** for another model, or the × beside one to take it off the list
+
+Drag the models into the order you want, there or in the sidebar. The list is the same in every project, and each project has its own chats with each model.
 
 ## The header
 
 | Control | What it does |
 | --- | --- |
-| The model's picture | Changes the model |
-| **Add folder** | The folder the chat works in. Without one, it has no folder |
-| **Worktree** | Has the chat work in a git worktree of its own, apart from your open files. Set before the first message |
+| The ⇄ on the model's picture | Changes the model. Once the chat has messages, another model starts a new chat |
+| **Worktree** | Has the chat work in a git worktree of its own, apart from your open files. Set before the first message, in a project with a folder |
 | Effort | How hard the model thinks, where the model offers a choice |
 | **Fast** | The CLI's fast mode, where it has one |
-| The context ring | How full the chat's memory is. Click it for **Compact** and **New session** |
+| The context ring | How full the chat's memory is. Click it for **Compact** and **New chat** |
+| The panel button | Shows or hides the **Chats** panel |
 
 ## Past chats
 
-The panel on the right, **Chats**, lists your earlier chats with that model, grouped by folder.
+The **Chats** panel on the right lists your chats with that model in the project, newest first.
 
 - **New chat** starts another
-- A chat's menu has **Rename…**, **Archive** and **Delete…**
-- A folder's menu has **Archive all** and **Delete all…**
+- A chat's **⋯** menu has **Rename…**, **Archive** and **Delete…**
+- Archived chats are under **Archived** at the end of the list, and **Unarchive** brings one back
 
 In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.
 
@@ -294,7 +361,7 @@ A model in a direct message can hand parts of a job to subagents, which run on t
 
 ## Access
 
-The **Access** control at the foot of the message box is the same one channels use: **Read**, **Auto** or **Full**. See [Channels and your team](/docs/channels#access-what-agents-may-do).
+The **Access** control at the foot of the message box is the same one team chats use: **Read**, **Auto** or **Full**. See [Chats and your team](/docs/chats#access-what-agents-may-do).
 
 <!-- https://umbratic.ai/docs/agents -->
 
@@ -330,13 +397,13 @@ Each CLI's page has three tabs:
 
 ## Usage limits
 
-The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Click one for each limit, how full it is, and when it resets.
+The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Rest the pointer on one for each limit, how full it is, and when it resets. Click it to open the CLI's page.
 
-With members on **Auto**, Umbratic keeps the team where there is room and moves work when a CLI reaches its limit. See [Auto](/docs/channels#auto).
+When a CLI reaches its limit, work on it pauses and goes on when the limit resets. See [Usage limits](/docs/chats#usage-limits).
 
 ## Models
 
-Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model. **Auto** is first, and your current model is listed right under it so changing its effort takes one click.
+Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model from any CLI you have connected.
 
 ## Browser access
 
@@ -352,17 +419,17 @@ When an agent opens a browser, a **Browser** row appears in the **Running** card
 
 ## What agents may do
 
-The **Access** control at the foot of the message box sets it for every agent: **Read**, **Auto** or **Full**. See [Access](/docs/channels#access-what-agents-may-do).
+The **Access** control at the foot of the message box sets it for every agent: **Read**, **Auto** or **Full**. See [Access](/docs/chats#access-what-agents-may-do).
 
 <!-- https://umbratic.ai/docs/board -->
 
 # Board and automations
 
-The Board shows every task across all your channels in one place, and automations run work on a schedule.
+The Board shows every task across all your projects in one place, and automations run work on a schedule.
 
 ## The Board
 
-Open it from the top of the sidebar, or press `⌘⇧H` on a Mac or `Ctrl+Shift+H` on Windows.
+Open it from the top of the rail down the left edge, or press `⌘⇧H` on a Mac or `Ctrl+Shift+H` on Windows and Linux.
 
 | Column | What is in it |
 | --- | --- |
@@ -382,7 +449,7 @@ At the top right:
 
 An automation is work a lead does on a schedule. You make one by asking.
 
-1. In a channel, tell the lead what and when, such as "every Friday at 9, write the weekly update"
+1. In a chat, tell the lead what and when, such as "every Friday at 9, write the weekly update"
 2. The chat shows **Scheduled** with its name and time
 3. It appears in the Board's **Scheduled** column
 
@@ -392,14 +459,14 @@ On an automation's card, open **⋯** for:
 
 - **Run now**
 - **Pause** and **Resume**
-- **Edit…** to change its title, what it does, and its schedule
+- **Edit…** to change its title, what it does, its schedule, and whether the team or one model runs it
 - **Delete…**
 
-Removing a channel removes its automations.
+Deleting a chat deletes its automations.
 
 ## Notifications
 
-Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the channel you are looking at.
+Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the chat you are looking at.
 
 <!-- https://umbratic.ai/docs/local-models -->
 
@@ -470,21 +537,21 @@ On a Mac, agents on a local model reach only their model and Umbratic's own tool
 
 Every shortcut in Umbratic. You can change most of them in Settings › Keyboard.
 
-## Channels
+## Chats
 
-| Action | Mac | Windows |
+| Action | Mac | Windows and Linux |
 | --- | --- | --- |
 | Board | `⌘⇧H` | `Ctrl+Shift+H` |
-| Jump to a channel | `⌘K` | `Ctrl+K` |
-| Next channel waiting on you | `⌥⇧↓` | `Alt+Shift+↓` |
-| Previous channel waiting on you | `⌥⇧↑` | `Alt+Shift+↑` |
-| New channel | `⌘N` | `Ctrl+N` |
-| Go to channel 1 to 9 | `⌘1` to `⌘9` | `Ctrl+1` to `Ctrl+9` |
-| Remove channel | `⌘⇧⌫` | `Ctrl+Shift+Backspace` |
+| Jump to a chat | `⌘K` | `Ctrl+K` |
+| Next chat waiting on you | `⌥⇧↓` | `Alt+Shift+↓` |
+| Previous chat waiting on you | `⌥⇧↑` | `Alt+Shift+↑` |
+| New chat | `⌘N` | `Ctrl+N` |
+| Go to project 1 to 9 | `⌘1` to `⌘9` | `Ctrl+1` to `Ctrl+9` |
+| Delete chat | `⌘⇧⌫` | `Ctrl+Shift+Backspace` |
 
 ## Team
 
-| Action | Mac | Windows |
+| Action | Mac | Windows and Linux |
 | --- | --- | --- |
 | Show or hide members | `⌘⇧T` | `Ctrl+Shift+T` |
 | Write to the team | `⌘L` | `Ctrl+L` |
@@ -492,7 +559,7 @@ Every shortcut in Umbratic. You can change most of them in Settings › Keyboard
 
 ## App
 
-| Action | Mac | Windows |
+| Action | Mac | Windows and Linux |
 | --- | --- | --- |
 | Open Settings | `⌘,` | `Ctrl+,` |
 | Keyboard shortcuts | `⌘/` | `Ctrl+/` |
@@ -505,11 +572,12 @@ These follow **Send with Enter** in Settings › General, which starts on.
 | --- | --- | --- |
 | Send | `Enter` | `⌘Enter` or `Ctrl+Enter` |
 | Send the other way: queue or steer | `⌘Enter` or `Ctrl+Enter` | `⌘⇧Enter` or `Ctrl+Shift+Enter` |
+| Edit the suggested reply | `Tab` | `Tab` |
 | New line | `Shift+Enter` | `Enter` |
 
 - `@` mentions a file, a subagent, a skill or a connector
 - `Esc` closes what is open
-- `⌘S` or `Ctrl+S` saves a channel's Notes
+- `⌘S` or `Ctrl+S` saves a project's Notes
 
 ## Change a shortcut
 
@@ -531,13 +599,13 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 
 ## What you can do remotely
 
-- Read your channels and direct messages
+- Read your projects, their chats and direct messages
 - Send messages, dictate with the microphone, and start new chats
 - Answer what your agents ask, such as allowing a command
 - See the Board and what each task changed
 - Stop a task
 
-From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, channels, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
+From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, projects, chats, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
 
 Your computer has to be on, with Umbratic open.
 
@@ -590,7 +658,7 @@ Once your device is listed, click **Done**.
 
 ## Environments in the sidebar
 
-On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its channels, direct messages and Board in this window.
+On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
 - **Disconnect** in its menu stops it until you open it again
@@ -696,7 +764,7 @@ The phrase carries your computer's Tailscale address and port, and Umbratic reco
 
 ## Use it from another computer
 
-The computer you paired shows under **Environments** in the sidebar, with a green dot while it is online and a red one while it is offline. Click it to switch: its channels, direct messages and Board open in this window, with full control over its CLIs, local models, folders, team and settings. Click **This Mac** (**This PC** on Windows) to come back.
+The computer you paired shows under **Environments** in the sidebar, with a green dot while it is online and a red one while it is offline. Click it to switch: its projects, direct messages and Board open in this window, with full control over its CLIs, local models, folders, team and settings. Click **This Mac** (**This PC** on Windows) to come back.
 
 Tailscale environments stay connected in the background, so switching is immediate. More in [Environments in the sidebar](/docs/remote-control#environments-in-the-sidebar).
 
@@ -926,7 +994,7 @@ Run your team on a Linux server you reach with SSH. Umbratic installs itself the
 3. To sign in with a key other than your usual one, fill in **Private key** with its path, such as `~/.ssh/id_ed25519`
 4. Give it a **Name** if you like, and click **Add**
 
-Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its channels, direct messages and Board open in this window, as with any computer under **Environments**.
+Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its projects, direct messages and Board open in this window, as with any computer under **Environments**.
 
 ## Signing in
 
@@ -966,12 +1034,14 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 | **Your name** | You | Shown on your messages and at the foot of the sidebar |
 | **Theme** | System | **System**, **Light** or **Dark**. System follows your computer |
 | **Send with Enter** | On | On: Enter sends and Shift+Enter starts a new line. Off: Enter starts a new line and ⌘Enter or Ctrl+Enter sends |
+| **Suggest replies** | On | Shows your likely next message in gray in the empty message box. Enter sends it and Tab edits it |
 | **Dictate with Cohere Transcribe** | Off | Writes what you say with a speech model on this computer, in place of the system's dictation |
-| **Keep computer awake** | Off | Keeps the computer and its screen on while Umbratic is open |
+| **Keep computer awake** | Off | **While working** keeps the computer and its screen on while agents work, and **Always** while Umbratic is open |
 | **Also when lid is closed** | Off | On a Mac, with Keep computer awake on. Asks for administrator permission, and lets the Mac sleep again if Umbratic quits or the battery drops to 15% |
 | **Launch at login** | Your system's setting | Starts Umbratic with your computer |
 | **Browser access** | Off | Lets coding agents browse web pages with Playwright, with a switch for each CLI |
 | **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
+| **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
 | **Queue messages while the team works** | Off | What you send during a run waits for its answer instead of steering it |
 | **Local files to copy** | .env, .env.local, .env.development | Files copied into each new worktree, so a worker has what your project needs to run |
 
@@ -989,7 +1059,7 @@ Turning the switch off deletes the model.
 
 ## Direct Messages
 
-The models listed under **Direct Messages** in the sidebar. **Add** adds one, and the × beside a model removes it. It starts empty.
+The models listed under **Direct Messages** in the sidebar. **Add** adds one, the × beside a model removes it, and dragging changes the order. Until you choose, it is the default model of each CLI you are signed in to.
 
 ## Connections
 
@@ -1030,7 +1100,8 @@ The version you have, **Data**: the folder everything is kept in, with **Open fo
 | Where | Setting | Starts as |
 | --- | --- | --- |
 | The message box | **Access** | Auto |
-| A new team | Lead, one worker and a reviewer | All on Auto |
+| **Members** | The team of a new chat | The team of the newest chat in the project |
+| The chat, at a usage limit | **Continue when the limit resets** | On, then as in the project's newest chat |
 | The Board | **Workers** | On |
 | The Board | How far back **Done** goes | 24 hours |
 
@@ -1052,7 +1123,7 @@ Your work stays in one folder on your computer. Umbratic has no account and no t
 
 In it:
 
-- A database with your channels, chats, settings, and what each agent did
+- A database with your projects, chats, settings, and what each agent did
 - `backups`: a copy of the database, made by itself before an update changes it, and a database that could no longer be read
 - `logs`: Umbratic's warnings and errors
 - `skills`: the skills your leads saved

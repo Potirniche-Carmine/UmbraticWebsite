@@ -14,7 +14,7 @@ Run your team on a Linux server you reach with SSH. Umbratic installs itself the
 3. To sign in with a key other than your usual one, fill in **Private key** with its path, such as `~/.ssh/id_ed25519`
 4. Give it a **Name** if you like, and click **Add**
 
-Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its channels, direct messages and Board open in this window, as with any computer under **Environments**.
+Umbratic installs itself in your home folder on the server, with no sudo, starts there and connects. Its projects, direct messages and Board open in this window, as with any computer under **Environments**.
 
 ## Signing in
 

@@ -1,21 +1,21 @@
-# Channels and your team
+# Chats and your team
 
-A channel is a room for one piece of work. You write to its lead, and its team does the work in your project folder.
+A chat is where you write to a lead, and its team does the work in your project's folder.
 
-## Make a channel
+## Start a chat
 
-1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows
-2. Give it a name
-3. Click **Add folder…** to tie it to a project folder
-4. Click **Create**
+1. Open a [project](/docs/projects)
+2. Click **+** beside **Chats**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
+3. Write what you want and send it
 
-- The first folder is where the team works and commits
-- You can add more folders later from the folder button in the channel's header. The team can read and write those too
-- A channel with no folder works in a folder of its own that Umbratic keeps
+- The chat names itself after what you ask
+- It works in the project's folders. For another folder in this chat only, click **+** in the message box and choose **Add folder…**. It shows above the message box, where you can remove it
+- It starts with the team of the newest chat in the project
+- Start a new chat for each new piece of work
 
 ## The team
 
-Every channel has a team, listed in the **Members** panel on the right.
+Every chat has a team, listed in the **Members** panel on the right.
 
 | Member | What it does |
 | --- | --- |
@@ -23,26 +23,23 @@ Every channel has a team, listed in the **Members** panel on the right.
 | **Workers** | Do the tasks, in parallel. One to eight of them |
 | **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
 
-A new team is one lead, one worker and a reviewer, all on **Auto**.
+Your first team is one lead, one worker and a reviewer. Until you choose, the lead runs on the default model of the first CLI you are signed in to, in the order Claude Code, Codex, Antigravity, Grok Build, and the others run on the same model as the lead.
 
-- Click the ⇄ on a member's picture to choose its model, or leave it on **Auto**
+- Click the ⇄ on a member's picture to choose its model, from any CLI you have connected
+- Put the reviewer on a different CLI than the workers, and one AI's work is checked by another
 - **Add a worker** and **Remove a worker** change how many work at once
-- The reviewer can be turned off from its picker
-- Each channel keeps its own team
+- **Remove the reviewer** turns reviews off, and **Add a reviewer** turns them on again
+- Each chat keeps its own team
 
-Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows to show or hide the panel.
+Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows and Linux to show or hide the panel.
 
-## Auto
+## Usage limits
 
-A member on **Auto** runs on its CLI's own default model, and Umbratic chooses the CLI:
+When a CLI reaches its usage limit, the work pauses, and the chat says until when. It never moves to another CLI by itself.
 
-- The lead takes the first CLI with room in your usage limits
-- Workers are spread over the CLIs with the most room
-- The reviewer is put on a different CLI than the workers, so one AI's work is checked by another
-
-When a CLI reaches its limit partway through a task, the work moves to another CLI, with a line such as "Moved to Codex: Claude Code is at its limit until 3:40 PM". If none has room, the work pauses and goes on by itself when the limit resets.
-
-Auto never seats OpenCode. Pick it by hand for a member if you want it.
+- **Continue when the limit resets** is ticked to begin with, so the work goes on by itself
+- Untick it, and the chat waits for you to press **Continue**
+- To go on sooner, pick another model for that member
 
 ## Tasks
 
@@ -50,8 +47,8 @@ When the lead starts a task, it appears as a row under the lead's message, with 
 
 - Click a task to open its thread, follow the worker, or reply to it. You never have to
 - The thread shows the reviewer's verdict: **Passed** or **Sent back**
-- **Stop** in a thread stops that task. `⌘.` on a Mac or `Ctrl+.` on Windows stops the whole team
-- A yellow dot on a channel in the sidebar means something there waits on you
+- **Stop** in a thread stops that task. `⌘.` on a Mac or `Ctrl+.` on Windows and Linux stops the whole team
+- A yellow dot on a chat in the sidebar means something there waits on you
 
 When the last task is back, the lead answers what you asked, from everything its workers found.
 
@@ -79,9 +76,7 @@ The **Access** control at the foot of the message box sets what your agents may 
 
 ## Notes
 
-**Notes**, in the channel's header, hold what the team should keep in mind there. The lead keeps them current, and you can edit them. They are written in Markdown and saved when you click away or press `⌘S` or `Ctrl+S`.
-
-In a long chat, the lead starts afresh from the Notes, so the channel never runs out of memory of what matters.
+What every agent should keep in mind goes in the project's **Notes**, at the top of the sidebar. See [Notes](/docs/projects#notes).
 
 ## Skills
 
@@ -89,17 +84,18 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 
 ## The message box
 
-- **+** adds **Files**, a **Folder**, a **Goal** or **Skills**
+- **+** adds **Files**, a folder with **Add folder…**, a **Goal** or **Skills**
 - `@` mentions a file, a subagent, a skill or a connector
 - The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
 - While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
+- When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › General**
 - A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
 
-## Rename, clear, remove
+## Rename, archive, delete
 
-Open a channel's **⋯** menu in the sidebar:
+Open a chat's **⋯** menu in the sidebar:
 
 - **Rename…**
 - **Mark as read**
-- **Clear history…** empties the channel: its team stops, and its messages and tasks are deleted, with any changes not applied yet. Its folders, team, Notes and automations stay. It cannot be undone
-- **Remove…** deletes the channel and its automations
+- **Archive** puts it under **Archived** at the foot of the sidebar, where **Unarchive** brings it back
+- **Delete…** deletes its messages and its automations. Nothing in its folder is touched

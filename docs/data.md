@@ -14,7 +14,7 @@ Your work stays in one folder on your computer. Umbratic has no account and no t
 
 In it:
 
-- A database with your channels, chats, settings, and what each agent did
+- A database with your projects, chats, settings, and what each agent did
 - `backups`: a copy of the database, made by itself before an update changes it, and a database that could no longer be read
 - `logs`: Umbratic's warnings and errors
 - `skills`: the skills your leads saved

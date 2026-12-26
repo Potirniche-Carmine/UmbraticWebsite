@@ -34,7 +34,7 @@ The phrase carries your computer's Tailscale address and port, and Umbratic reco
 
 ## Use it from another computer
 
-The computer you paired shows under **Environments** in the sidebar, with a green dot while it is online and a red one while it is offline. Click it to switch: its channels, direct messages and Board open in this window, with full control over its CLIs, local models, folders, team and settings. Click **This Mac** (**This PC** on Windows) to come back.
+The computer you paired shows under **Environments** in the sidebar, with a green dot while it is online and a red one while it is offline. Click it to switch: its projects, direct messages and Board open in this window, with full control over its CLIs, local models, folders, team and settings. Click **This Mac** (**This PC** on Windows) to come back.
 
 Tailscale environments stay connected in the background, so switching is immediate. More in [Environments in the sidebar](/docs/remote-control#environments-in-the-sidebar).
 

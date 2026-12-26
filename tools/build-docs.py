@@ -28,7 +28,8 @@ SECTIONS = [
         ("install", "Install"),
     ]),
     ("Using Umbratic", [
-        ("channels", "Channels"),
+        ("projects", "Projects"),
+        ("chats", "Chats"),
         ("direct-messages", "Direct messages"),
         ("agents", "Your AI CLIs"),
         ("board", "Board and automations"),

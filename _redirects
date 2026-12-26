@@ -10,3 +10,6 @@
 /docs/relay.html /docs/remote-control 301
 /docs/relay.md /docs/remote-control.md 301
 /install.sh https://raw.githubusercontent.com/Potirniche-Carmine/Umbratic/main/scripts/install-linux.sh 302
+/docs/channels /docs/chats 301
+/docs/channels.html /docs/chats 301
+/docs/channels.md /docs/chats.md 301

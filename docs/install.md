@@ -1,6 +1,6 @@
 # Install
 
-Download Umbratic, connect at least one coding CLI, and make your first channel.
+Download Umbratic, connect at least one coding CLI, and make your first project.
 
 ## What you need
 
@@ -72,15 +72,15 @@ curl -fsSL https://opencode.ai/v2/install | bash
 opencode auth login
 ```
 
-## Your first channel
+## Your first project
 
-1. Click **+** beside **Channels**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
-2. Give the channel a name
+1. Click **+** (**New project**) in the rail down the left edge
+2. Give the project a name
 3. Click **Add folder…** and choose your project folder
 4. Click **Create**
-5. Write what you want in the message box and send it
+5. Click **+** beside **Chats**, write what you want and send it
 
-The lead answers, asks you a question, or starts tasks. More in [Channels and your team](/docs/channels).
+The lead answers, asks you a question, or starts tasks. More in [Projects](/docs/projects) and [Chats and your team](/docs/chats).
 
 ## Updates
 
@@ -92,6 +92,8 @@ Umbratic looks for a new version of itself and of your CLIs when it opens, and t
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
 On Linux, click **Update** in **Settings › Updates**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
+
+> Umbratic 0.5.1 starts fresh. The first time it opens over an earlier version, it asks you to press **Continue**, which clears your earlier projects, chats, automations, skills, saved environments, settings and backups. This cannot be undone, and unsent drafts go too.
 
 ## It keeps running
 

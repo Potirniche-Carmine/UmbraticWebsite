@@ -6,13 +6,13 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 
 ## What you can do remotely
 
-- Read your channels and direct messages
+- Read your projects, their chats and direct messages
 - Send messages, dictate with the microphone, and start new chats
 - Answer what your agents ask, such as allowing a command
 - See the Board and what each task changed
 - Stop a task
 
-From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, channels, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
+From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, projects, chats, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
 
 Your computer has to be on, with Umbratic open.
 
@@ -65,7 +65,7 @@ Once your device is listed, click **Done**.
 
 ## Environments in the sidebar
 
-On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its channels, direct messages and Board in this window.
+On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
 - **Disconnect** in its menu stops it until you open it again

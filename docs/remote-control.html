@@ -42,7 +42,7 @@
 <div class="docs shell">
 <aside class="docs-side">
   <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Remote control<span aria-hidden="true">›</span><strong>Overview</strong></button>
-  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control" aria-current="page">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/projects">Projects</a><a href="/docs/chats">Chats</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control" aria-current="page">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
 </aside>
 <main id="main" class="doc">
 <div class="doc-head">
@@ -52,8 +52,8 @@
 </div>
 <p>Remote control is off until you turn it on. Umbratic has no account and runs no server, so nothing of yours passes through us.</p>
 <h2 id="what-you-can-do-remotely"><a class="anchor" href="#what-you-can-do-remotely">What you can do remotely</a></h2>
-<ul><li>Read your channels and direct messages</li><li>Send messages, dictate with the microphone, and start new chats</li><li>Answer what your agents ask, such as allowing a command</li><li>See the Board and what each task changed</li><li>Stop a task</li></ul>
-<p>From <strong>another computer</strong> under <strong>Environments</strong>, you also have full control over that computer's coding agents, local models, channels, folders, team, and git changes (while pairing and microphone controls stay local). From <strong>iPhone</strong>, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.</p>
+<ul><li>Read your projects, their chats and direct messages</li><li>Send messages, dictate with the microphone, and start new chats</li><li>Answer what your agents ask, such as allowing a command</li><li>See the Board and what each task changed</li><li>Stop a task</li></ul>
+<p>From <strong>another computer</strong> under <strong>Environments</strong>, you also have full control over that computer's coding agents, local models, projects, chats, folders, team, and git changes (while pairing and microphone controls stay local). From <strong>iPhone</strong>, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.</p>
 <p>Your computer has to be on, with Umbratic open.</p>
 <h2 id="choose-a-way"><a class="anchor" href="#choose-a-way">Choose a way</a></h2>
 <p>Open <strong>Settings › Remote</strong> and turn on <strong>Remote control</strong>. Three ways are listed. Pick one. <strong>Setup guide</strong> there opens these pages.</p>
@@ -74,7 +74,7 @@
 <p>Once your device is listed, click <strong>Done</strong>.</p>
 <ul><li>A pairing phrase stays good for 24 hours, until a device uses it. While Umbratic stays open, an unused phrase is replaced every 24 hours; restarting Umbratic also makes a new one. One phrase or QR pairs one device</li><li>A computer can have up to 16 paired devices over Tailscale, or up to 3 through a Cloudflare relay</li><li>Each paired device is listed in <strong>Settings › Remote</strong></li></ul>
 <h2 id="environments-in-the-sidebar"><a class="anchor" href="#environments-in-the-sidebar">Environments in the sidebar</a></h2>
-<p>On your computer, paired computers appear under <strong>Environments</strong> in the sidebar beside <strong>This Mac</strong> (<strong>This PC</strong> on Windows). Click one to open its channels, direct messages and Board in this window.</p>
+<p>On your computer, paired computers appear under <strong>Environments</strong> in the sidebar beside <strong>This Mac</strong> (<strong>This PC</strong> on Windows). Click one to open its projects, direct messages and Board in this window.</p>
 <ul><li>An environment connects when you click it, or choose <strong>Connect</strong> in its menu, and stays connected, so switching back is immediate, with a short fade</li><li><strong>Disconnect</strong> in its menu stops it until you open it again</li><li>A green dot means the computer is online; a red dot means it is offline</li><li>Right-click an environment, or click its <strong>⋯</strong>, to <strong>Rename…</strong>, <strong>Connect</strong> or <strong>Disconnect</strong>, or <strong>Remove…</strong> it</li></ul>
 <p>A Linux server needs no pairing: add it with <strong>SSH</strong>. See <a href="/docs/remote-ssh">Servers over SSH</a>.</p>
 <h2 id="remove-a-device"><a class="anchor" href="#remove-a-device">Remove a device</a></h2>
@@ -113,13 +113,13 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 
 ## What you can do remotely
 
-- Read your channels and direct messages
+- Read your projects, their chats and direct messages
 - Send messages, dictate with the microphone, and start new chats
 - Answer what your agents ask, such as allowing a command
 - See the Board and what each task changed
 - Stop a task
 
-From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, channels, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
+From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, projects, chats, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
 
 Your computer has to be on, with Umbratic open.
 
@@ -172,7 +172,7 @@ Once your device is listed, click **Done**.
 
 ## Environments in the sidebar
 
-On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its channels, direct messages and Board in this window.
+On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
 - **Disconnect** in its menu stops it until you open it again

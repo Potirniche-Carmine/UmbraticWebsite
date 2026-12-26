@@ -42,7 +42,7 @@
 <div class="docs shell">
 <aside class="docs-side">
   <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Reference<span aria-hidden="true">›</span><strong>Data and privacy</strong></button>
-  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data" aria-current="page">Data and privacy</a></div></nav>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/projects">Projects</a><a href="/docs/chats">Chats</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data" aria-current="page">Data and privacy</a></div></nav>
 </aside>
 <main id="main" class="doc">
 <div class="doc-head">
@@ -54,7 +54,7 @@
 <div class="table"><table><thead><tr><th scope="col">System</th><th scope="col">Folder</th></tr></thead><tbody><tr><td>Mac</td><td><code>~/Library/Application Support/Umbratic</code></td></tr><tr><td>Windows</td><td><code>%APPDATA%\Umbratic</code></td></tr><tr><td>Linux</td><td><code>~/.local/share/umbratic</code></td></tr></tbody></table></div>
 <p><strong>Settings › About</strong> shows the path, with <strong>Open folder</strong>.</p>
 <p>In it:</p>
-<ul><li>A database with your channels, chats, settings, and what each agent did</li><li><code>backups</code>: a copy of the database, made by itself before an update changes it, and a database that could no longer be read</li><li><code>logs</code>: Umbratic's warnings and errors</li><li><code>skills</code>: the skills your leads saved</li><li><code>remote</code>: the keys and paired devices of <a href="/docs/remote-control">remote control</a>, if you use it</li></ul>
+<ul><li>A database with your projects, chats, settings, and what each agent did</li><li><code>backups</code>: a copy of the database, made by itself before an update changes it, and a database that could no longer be read</li><li><code>logs</code>: Umbratic's warnings and errors</li><li><code>skills</code>: the skills your leads saved</li><li><code>remote</code>: the keys and paired devices of <a href="/docs/remote-control">remote control</a>, if you use it</li></ul>
 <h2 id="what-umbratic-connects-to"><a class="anchor" href="#what-umbratic-connects-to">What Umbratic connects to</a></h2>
 <ul><li><strong>GitHub</strong>, for updates to Umbratic</li><li><strong>Each CLI's own maker</strong>, for that CLI's updates</li><li><strong>What you choose to download</strong>, such as a local model, the speech model for dictation, or Chromium for browsing</li><li><strong>Your own Tailscale network or relay</strong>, if you turn on remote control</li><li><strong>feedback.umbratic.ai</strong>, only when you click <strong>Send</strong> in <strong>Send feedback</strong></li></ul>
 <p>That is all. Umbratic sends no analytics, telemetry or crash reports.</p>
@@ -101,7 +101,7 @@ Your work stays in one folder on your computer. Umbratic has no account and no t
 
 In it:
 
-- A database with your channels, chats, settings, and what each agent did
+- A database with your projects, chats, settings, and what each agent did
 - `backups`: a copy of the database, made by itself before an update changes it, and a database that could no longer be read
 - `logs`: Umbratic's warnings and errors
 - `skills`: the skills your leads saved

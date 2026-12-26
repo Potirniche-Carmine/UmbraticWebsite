@@ -9,12 +9,14 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 | **Your name** | You | Shown on your messages and at the foot of the sidebar |
 | **Theme** | System | **System**, **Light** or **Dark**. System follows your computer |
 | **Send with Enter** | On | On: Enter sends and Shift+Enter starts a new line. Off: Enter starts a new line and ⌘Enter or Ctrl+Enter sends |
+| **Suggest replies** | On | Shows your likely next message in gray in the empty message box. Enter sends it and Tab edits it |
 | **Dictate with Cohere Transcribe** | Off | Writes what you say with a speech model on this computer, in place of the system's dictation |
-| **Keep computer awake** | Off | Keeps the computer and its screen on while Umbratic is open |
+| **Keep computer awake** | Off | **While working** keeps the computer and its screen on while agents work, and **Always** while Umbratic is open |
 | **Also when lid is closed** | Off | On a Mac, with Keep computer awake on. Asks for administrator permission, and lets the Mac sleep again if Umbratic quits or the battery drops to 15% |
 | **Launch at login** | Your system's setting | Starts Umbratic with your computer |
 | **Browser access** | Off | Lets coding agents browse web pages with Playwright, with a switch for each CLI |
 | **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
+| **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
 | **Queue messages while the team works** | Off | What you send during a run waits for its answer instead of steering it |
 | **Local files to copy** | .env, .env.local, .env.development | Files copied into each new worktree, so a worker has what your project needs to run |
 
@@ -32,7 +34,7 @@ Turning the switch off deletes the model.
 
 ## Direct Messages
 
-The models listed under **Direct Messages** in the sidebar. **Add** adds one, and the × beside a model removes it. It starts empty.
+The models listed under **Direct Messages** in the sidebar. **Add** adds one, the × beside a model removes it, and dragging changes the order. Until you choose, it is the default model of each CLI you are signed in to.
 
 ## Connections
 
@@ -73,6 +75,7 @@ The version you have, **Data**: the folder everything is kept in, with **Open fo
 | Where | Setting | Starts as |
 | --- | --- | --- |
 | The message box | **Access** | Auto |
-| A new team | Lead, one worker and a reviewer | All on Auto |
+| **Members** | The team of a new chat | The team of the newest chat in the project |
+| The chat, at a usage limit | **Continue when the limit resets** | On, then as in the project's newest chat |
 | The Board | **Workers** | On |
 | The Board | How far back **Done** goes | 24 hours |

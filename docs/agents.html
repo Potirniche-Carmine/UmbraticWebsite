@@ -42,7 +42,7 @@
 <div class="docs shell">
 <aside class="docs-side">
   <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Your AI CLIs</strong></button>
-  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents" aria-current="page">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/projects">Projects</a><a href="/docs/chats">Chats</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents" aria-current="page">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
 </aside>
 <main id="main" class="doc">
 <div class="doc-head">
@@ -59,17 +59,17 @@
 <p>Each CLI's page has three tabs:</p>
 <div class="table"><table><thead><tr><th scope="col">Tab</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><strong>Plugins</strong></td><td>The CLI's plugins: install, enable, disable, remove</td></tr><tr><td><strong>Connectors</strong></td><td>MCP servers the CLI can use. <strong>Add connector…</strong> adds one</td></tr><tr><td><strong>Skills</strong></td><td>The skills that CLI can read</td></tr></tbody></table></div>
 <h2 id="usage-limits"><a class="anchor" href="#usage-limits">Usage limits</a></h2>
-<p>The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Click one for each limit, how full it is, and when it resets.</p>
-<p>With members on <strong>Auto</strong>, Umbratic keeps the team where there is room and moves work when a CLI reaches its limit. See <a href="/docs/channels#auto">Auto</a>.</p>
+<p>The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Rest the pointer on one for each limit, how full it is, and when it resets. Click it to open the CLI's page.</p>
+<p>When a CLI reaches its limit, work on it pauses and goes on when the limit resets. See <a href="/docs/chats#usage-limits">Usage limits</a>.</p>
 <h2 id="models"><a class="anchor" href="#models">Models</a></h2>
-<p>Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model. <strong>Auto</strong> is first, and your current model is listed right under it so changing its effort takes one click.</p>
+<p>Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model from any CLI you have connected.</p>
 <h2 id="browser-access"><a class="anchor" href="#browser-access">Browser access</a></h2>
 <p>Agents can browse web pages with Playwright.</p>
 <ol><li>Open <strong>Settings › General</strong> and turn on <strong>Browser access</strong></li><li>If Umbratic asks to download Chromium, click <strong>Download</strong></li><li>Choose which CLIs may browse with the switch beside each</li></ol>
 <p><strong>Browser</strong> chooses which browser they use: Chromium, Google Chrome or Microsoft Edge, of those you have.</p>
 <p>When an agent opens a browser, a <strong>Browser</strong> row appears in the <strong>Running</strong> card at the right of the chat. Click it to watch the page live.</p>
 <h2 id="what-agents-may-do"><a class="anchor" href="#what-agents-may-do">What agents may do</a></h2>
-<p>The <strong>Access</strong> control at the foot of the message box sets it for every agent: <strong>Read</strong>, <strong>Auto</strong> or <strong>Full</strong>. See <a href="/docs/channels#access-what-agents-may-do">Access</a>.</p>
+<p>The <strong>Access</strong> control at the foot of the message box sets it for every agent: <strong>Read</strong>, <strong>Auto</strong> or <strong>Full</strong>. See <a href="/docs/chats#access-what-agents-may-do">Access</a>.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/direct-messages"><span>Direct Messages</span></a><a class="doc-next" href="/docs/board"><span>Board and automations</span></a></nav>
 </main>
 <aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#the-five-clis">The five CLIs</a><a class="toc-2" href="#connections">Connections</a><a class="toc-2" href="#usage-limits">Usage limits</a><a class="toc-2" href="#models">Models</a><a class="toc-2" href="#browser-access">Browser access</a><a class="toc-2" href="#what-agents-may-do">What agents may do</a></nav></aside>
@@ -110,13 +110,13 @@ Each CLI's page has three tabs:
 
 ## Usage limits
 
-The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Click one for each limit, how full it is, and when it resets.
+The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Rest the pointer on one for each limit, how full it is, and when it resets. Click it to open the CLI's page.
 
-With members on **Auto**, Umbratic keeps the team where there is room and moves work when a CLI reaches its limit. See [Auto](/docs/channels#auto).
+When a CLI reaches its limit, work on it pauses and goes on when the limit resets. See [Usage limits](/docs/chats#usage-limits).
 
 ## Models
 
-Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model. **Auto** is first, and your current model is listed right under it so changing its effort takes one click.
+Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model from any CLI you have connected.
 
 ## Browser access
 
@@ -132,7 +132,7 @@ When an agent opens a browser, a **Browser** row appears in the **Running** card
 
 ## What agents may do
 
-The **Access** control at the foot of the message box sets it for every agent: **Read**, **Auto** or **Full**. See [Access](/docs/channels#access-what-agents-may-do).
+The **Access** control at the foot of the message box sets it for every agent: **Read**, **Auto** or **Full**. See [Access](/docs/chats#access-what-agents-may-do).
 </script>
 </body>
 </html>

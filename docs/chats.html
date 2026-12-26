@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chats and your team | Umbratic Docs</title>
+  <meta name="description" content="A chat is where you write to a lead, and its team does the work in your project&#x27;s folder">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161618">
+  <link rel="canonical" href="https://umbratic.ai/docs/chats">
+  <link rel="alternate" type="text/markdown" href="/docs/chats.md">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Umbratic">
+  <meta property="og:title" content="Chats and your team | Umbratic Docs">
+  <meta property="og:description" content="A chat is where you write to a lead, and its team does the work in your project&#x27;s folder">
+  <meta property="og:url" content="https://umbratic.ai/docs/chats">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chats and your team | Umbratic Docs">
+  <meta name="twitter:description" content="A chat is where you write to a lead, and its team does the work in your project&#x27;s folder">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=113">
+  <script src="/assets/site.js?v=107" defer></script>
+  <script src="/assets/docs.js?v=3" defer></script>
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner shell">
+  <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
+</div></header>
+<div class="docs shell">
+<aside class="docs-side">
+  <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Chats</strong></button>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/projects">Projects</a><a href="/docs/chats" aria-current="page">Chats</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+</aside>
+<main id="main" class="doc">
+<div class="doc-head">
+  <h1>Chats and your team</h1>
+  <p class="lead">A chat is where you write to a lead, and its team does the work in your project's folder.</p>
+  <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/chats.md">View as Markdown</a></div>
+</div>
+<h2 id="start-a-chat"><a class="anchor" href="#start-a-chat">Start a chat</a></h2>
+<ol><li>Open a <a href="/docs/projects">project</a></li><li>Click <strong>+</strong> beside <strong>Chats</strong>, or press <code>⌘N</code> on a Mac or <code>Ctrl+N</code> on Windows and Linux</li><li>Write what you want and send it</li></ol>
+<ul><li>The chat names itself after what you ask</li><li>It works in the project's folders. For another folder in this chat only, click <strong>+</strong> in the message box and choose <strong>Add folder…</strong>. It shows above the message box, where you can remove it</li><li>It starts with the team of the newest chat in the project</li><li>Start a new chat for each new piece of work</li></ul>
+<h2 id="the-team"><a class="anchor" href="#the-team">The team</a></h2>
+<p>Every chat has a team, listed in the <strong>Members</strong> panel on the right.</p>
+<div class="table"><table><thead><tr><th scope="col">Member</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Lead</strong></td><td>Reads everything you write. Can read, edit files, and run commands directly per <strong>Access</strong>, and spawns workers as background subagents for parallel work</td></tr><tr><td><strong>Workers</strong></td><td>Do the tasks, in parallel. One to eight of them</td></tr><tr><td><strong>Reviewer</strong></td><td>Checks each finished task without knowing who wrote it, and passes it or sends it back</td></tr></tbody></table></div>
+<p>Your first team is one lead, one worker and a reviewer. Until you choose, the lead runs on the default model of the first CLI you are signed in to, in the order Claude Code, Codex, Antigravity, Grok Build, and the others run on the same model as the lead.</p>
+<ul><li>Click the ⇄ on a member's picture to choose its model, from any CLI you have connected</li><li>Put the reviewer on a different CLI than the workers, and one AI's work is checked by another</li><li><strong>Add a worker</strong> and <strong>Remove a worker</strong> change how many work at once</li><li><strong>Remove the reviewer</strong> turns reviews off, and <strong>Add a reviewer</strong> turns them on again</li><li>Each chat keeps its own team</li></ul>
+<p>Press <code>⌘⇧T</code> on a Mac or <code>Ctrl+Shift+T</code> on Windows and Linux to show or hide the panel.</p>
+<h2 id="usage-limits"><a class="anchor" href="#usage-limits">Usage limits</a></h2>
+<p>When a CLI reaches its usage limit, the work pauses, and the chat says until when. It never moves to another CLI by itself.</p>
+<ul><li><strong>Continue when the limit resets</strong> is ticked to begin with, so the work goes on by itself</li><li>Untick it, and the chat waits for you to press <strong>Continue</strong></li><li>To go on sooner, pick another model for that member</li></ul>
+<h2 id="tasks"><a class="anchor" href="#tasks">Tasks</a></h2>
+<p>When the lead starts a task, it appears as a row under the lead's message, with the worker, its model, and where the task stands: <strong>Working</strong>, <strong>Waiting</strong>, <strong>Done</strong>, <strong>Failed</strong> or <strong>Stopped</strong>.</p>
+<ul><li>Click a task to open its thread, follow the worker, or reply to it. You never have to</li><li>The thread shows the reviewer's verdict: <strong>Passed</strong> or <strong>Sent back</strong></li><li><strong>Stop</strong> in a thread stops that task. <code>⌘.</code> on a Mac or <code>Ctrl+.</code> on Windows and Linux stops the whole team</li><li>A yellow dot on a chat in the sidebar means something there waits on you</li></ul>
+<p>When the last task is back, the lead answers what you asked, from everything its workers found.</p>
+<h2 id="changes-land-by-themselves"><a class="anchor" href="#changes-land-by-themselves">Changes land by themselves</a></h2>
+<p>Workers that write work in their own git worktrees, so they never trip over each other or your open files. Once the reviewer passes a task, its changes are applied to your folder's branch as one commit, with a line like:</p>
+<pre><code>Changed 4 files · +120 −8 · View · Undo · Push · Open PR</code></pre>
+<ul><li><strong>View</strong> shows what changed</li><li><strong>Undo</strong> takes the commit back</li><li><strong>Push</strong> and <strong>Open PR</strong> appear when your folder has a remote</li></ul>
+<h2 id="access-what-agents-may-do"><a class="anchor" href="#access-what-agents-may-do">Access: what agents may do</a></h2>
+<p>The <strong>Access</strong> control at the foot of the message box sets what your agents may do without asking. It applies to the whole team and to every direct message.</p>
+<div class="table"><table><thead><tr><th scope="col">Access</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><strong>Read</strong></td><td>Agents only read. No edits and no commands</td></tr><tr><td><strong>Auto</strong></td><td>Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with <strong>Allow</strong> and <strong>Don't allow</strong>. This is the default</td></tr><tr><td><strong>Full</strong></td><td>Agents ask nothing</td></tr></tbody></table></div>
+<h2 id="notes"><a class="anchor" href="#notes">Notes</a></h2>
+<p>What every agent should keep in mind goes in the project's <strong>Notes</strong>, at the top of the sidebar. See <a href="/docs/projects#notes">Notes</a>.</p>
+<h2 id="skills"><a class="anchor" href="#skills">Skills</a></h2>
+<p>A skill is a set of instructions any CLI can read. Ask the lead to save how something is done, and it writes a skill; the chat shows <strong>Saved skill</strong> with its name. Add one to a message from the <strong>+</strong> menu in the message box, or with <code>@</code>.</p>
+<h2 id="the-message-box"><a class="anchor" href="#the-message-box">The message box</a></h2>
+<ul><li><strong>+</strong> adds <strong>Files</strong>, a folder with <strong>Add folder…</strong>, a <strong>Goal</strong> or <strong>Skills</strong></li><li><code>@</code> mentions a file, a subagent, a skill or a connector</li><li>The microphone dictates. The dropdown beside it switches between <strong>Cohere Transcribe</strong> and <strong>System dictation</strong>, or chooses a microphone</li><li>While the team works, what you send steers the run. To have it wait for the answer instead, turn on <strong>Queue messages while the team works</strong> in <strong>Settings › General</strong></li><li>When an agent has finished, your likely next message waits in gray in the empty box. Press <code>Enter</code> to send it, <code>Tab</code> to change it first, or just type your own. Turn this off with <strong>Suggest replies</strong> in <strong>Settings › General</strong></li><li>A waiting message shows in a bar above the box with <strong>Send now</strong>, <strong>Edit</strong> and <strong>Remove</strong></li></ul>
+<h2 id="rename-archive-delete"><a class="anchor" href="#rename-archive-delete">Rename, archive, delete</a></h2>
+<p>Open a chat's <strong>⋯</strong> menu in the sidebar:</p>
+<ul><li><strong>Rename…</strong></li><li><strong>Mark as read</strong></li><li><strong>Archive</strong> puts it under <strong>Archived</strong> at the foot of the sidebar, where <strong>Unarchive</strong> brings it back</li><li><strong>Delete…</strong> deletes its messages and its automations. Nothing in its folder is touched</li></ul>
+<nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/projects"><span>Projects</span></a><a class="doc-next" href="/docs/direct-messages"><span>Direct Messages</span></a></nav>
+</main>
+<aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#start-a-chat">Start a chat</a><a class="toc-2" href="#the-team">The team</a><a class="toc-2" href="#usage-limits">Usage limits</a><a class="toc-2" href="#tasks">Tasks</a><a class="toc-2" href="#changes-land-by-themselves">Changes land by themselves</a><a class="toc-2" href="#access-what-agents-may-do">Access: what agents may do</a><a class="toc-2" href="#notes">Notes</a><a class="toc-2" href="#skills">Skills</a><a class="toc-2" href="#the-message-box">The message box</a><a class="toc-2" href="#rename-archive-delete">Rename, archive, delete</a></nav></aside>
+</div>
+<footer class="shell">
+  <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
+  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/how-it-works">How it works</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
+</footer>
+<script type="text/markdown" id="markdown"># Chats and your team
+
+A chat is where you write to a lead, and its team does the work in your project's folder.
+
+## Start a chat
+
+1. Open a [project](/docs/projects)
+2. Click **+** beside **Chats**, or press `⌘N` on a Mac or `Ctrl+N` on Windows and Linux
+3. Write what you want and send it
+
+- The chat names itself after what you ask
+- It works in the project's folders. For another folder in this chat only, click **+** in the message box and choose **Add folder…**. It shows above the message box, where you can remove it
+- It starts with the team of the newest chat in the project
+- Start a new chat for each new piece of work
+
+## The team
+
+Every chat has a team, listed in the **Members** panel on the right.
+
+| Member | What it does |
+| --- | --- |
+| **Lead** | Reads everything you write. Can read, edit files, and run commands directly per **Access**, and spawns workers as background subagents for parallel work |
+| **Workers** | Do the tasks, in parallel. One to eight of them |
+| **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
+
+Your first team is one lead, one worker and a reviewer. Until you choose, the lead runs on the default model of the first CLI you are signed in to, in the order Claude Code, Codex, Antigravity, Grok Build, and the others run on the same model as the lead.
+
+- Click the ⇄ on a member's picture to choose its model, from any CLI you have connected
+- Put the reviewer on a different CLI than the workers, and one AI's work is checked by another
+- **Add a worker** and **Remove a worker** change how many work at once
+- **Remove the reviewer** turns reviews off, and **Add a reviewer** turns them on again
+- Each chat keeps its own team
+
+Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows and Linux to show or hide the panel.
+
+## Usage limits
+
+When a CLI reaches its usage limit, the work pauses, and the chat says until when. It never moves to another CLI by itself.
+
+- **Continue when the limit resets** is ticked to begin with, so the work goes on by itself
+- Untick it, and the chat waits for you to press **Continue**
+- To go on sooner, pick another model for that member
+
+## Tasks
+
+When the lead starts a task, it appears as a row under the lead's message, with the worker, its model, and where the task stands: **Working**, **Waiting**, **Done**, **Failed** or **Stopped**.
+
+- Click a task to open its thread, follow the worker, or reply to it. You never have to
+- The thread shows the reviewer's verdict: **Passed** or **Sent back**
+- **Stop** in a thread stops that task. `⌘.` on a Mac or `Ctrl+.` on Windows and Linux stops the whole team
+- A yellow dot on a chat in the sidebar means something there waits on you
+
+When the last task is back, the lead answers what you asked, from everything its workers found.
+
+## Changes land by themselves
+
+Workers that write work in their own git worktrees, so they never trip over each other or your open files. Once the reviewer passes a task, its changes are applied to your folder's branch as one commit, with a line like:
+
+```
+Changed 4 files · +120 −8 · View · Undo · Push · Open PR
+```
+
+- **View** shows what changed
+- **Undo** takes the commit back
+- **Push** and **Open PR** appear when your folder has a remote
+
+## Access: what agents may do
+
+The **Access** control at the foot of the message box sets what your agents may do without asking. It applies to the whole team and to every direct message.
+
+| Access | What it means |
+| --- | --- |
+| **Read** | Agents only read. No edits and no commands |
+| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Allow** and **Don't allow**. This is the default |
+| **Full** | Agents ask nothing |
+
+## Notes
+
+What every agent should keep in mind goes in the project's **Notes**, at the top of the sidebar. See [Notes](/docs/projects#notes).
+
+## Skills
+
+A skill is a set of instructions any CLI can read. Ask the lead to save how something is done, and it writes a skill; the chat shows **Saved skill** with its name. Add one to a message from the **+** menu in the message box, or with `@`.
+
+## The message box
+
+- **+** adds **Files**, a folder with **Add folder…**, a **Goal** or **Skills**
+- `@` mentions a file, a subagent, a skill or a connector
+- The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
+- While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
+- When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › General**
+- A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
+
+## Rename, archive, delete
+
+Open a chat's **⋯** menu in the sidebar:
+
+- **Rename…**
+- **Mark as read**
+- **Archive** puts it under **Archived** at the foot of the sidebar, where **Unarchive** brings it back
+- **Delete…** deletes its messages and its automations. Nothing in its folder is touched
+</script>
+</body>
+</html>

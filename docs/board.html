@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Board and automations | Umbratic Docs</title>
-  <meta name="description" content="The Board shows every task across all your channels in one place, and automations run work on a schedule">
+  <meta name="description" content="The Board shows every task across all your projects in one place, and automations run work on a schedule">
   <meta name="robots" content="max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Umbratic">
   <meta property="og:title" content="Board and automations | Umbratic Docs">
-  <meta property="og:description" content="The Board shows every task across all your channels in one place, and automations run work on a schedule">
+  <meta property="og:description" content="The Board shows every task across all your projects in one place, and automations run work on a schedule">
   <meta property="og:url" content="https://umbratic.ai/docs/board">
   <meta property="og:image" content="https://umbratic.ai/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Board and automations | Umbratic Docs">
-  <meta name="twitter:description" content="The Board shows every task across all your channels in one place, and automations run work on a schedule">
+  <meta name="twitter:description" content="The Board shows every task across all your projects in one place, and automations run work on a schedule">
   <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
@@ -42,29 +42,29 @@
 <div class="docs shell">
 <aside class="docs-side">
   <button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Using Umbratic<span aria-hidden="true">›</span><strong>Board and automations</strong></button>
-  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/channels">Channels</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board" aria-current="page">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
+  <nav class="docs-nav" id="docs-nav" aria-label="Docs"><div class="docs-group"><p>Getting started</p><a href="/docs/">Introduction</a><a href="/docs/install">Install</a></div><div class="docs-group"><p>Using Umbratic</p><a href="/docs/projects">Projects</a><a href="/docs/chats">Chats</a><a href="/docs/direct-messages">Direct messages</a><a href="/docs/agents">Your AI CLIs</a><a href="/docs/board" aria-current="page">Board and automations</a><a href="/docs/local-models">Local models</a><a href="/docs/keyboard">Keyboard shortcuts</a></div><div class="docs-group"><p>Remote control</p><a href="/docs/remote-control">Overview</a><a href="/docs/remote-tailscale">Tailscale</a><a href="/docs/remote-cloudflare">Cloudflare</a><a href="/docs/remote-server">Your own server</a><a href="/docs/remote-ssh">Servers over SSH</a></div><div class="docs-group"><p>Reference</p><a href="/docs/settings">Settings</a><a href="/docs/data">Data and privacy</a></div></nav>
 </aside>
 <main id="main" class="doc">
 <div class="doc-head">
   <h1>Board and automations</h1>
-  <p class="lead">The Board shows every task across all your channels in one place, and automations run work on a schedule.</p>
+  <p class="lead">The Board shows every task across all your projects in one place, and automations run work on a schedule.</p>
   <div class="doc-tools"><button type="button" class="doc-copy" data-copy-markdown>Copy as Markdown</button><a href="/docs/board.md">View as Markdown</a></div>
 </div>
 <h2 id="the-board"><a class="anchor" href="#the-board">The Board</a></h2>
-<p>Open it from the top of the sidebar, or press <code>⌘⇧H</code> on a Mac or <code>Ctrl+Shift+H</code> on Windows.</p>
+<p>Open it from the top of the rail down the left edge, or press <code>⌘⇧H</code> on a Mac or <code>Ctrl+Shift+H</code> on Windows and Linux.</p>
 <div class="table"><table><thead><tr><th scope="col">Column</th><th scope="col">What is in it</th></tr></thead><tbody><tr><td><strong>Needs you</strong></td><td>Tasks and chats waiting on you: a question from a lead, a permission to give, changes git could not apply</td></tr><tr><td><strong>Working</strong></td><td>Tasks at work, and tasks paused at a usage limit</td></tr><tr><td><strong>Scheduled</strong></td><td>Your automations and when each runs next</td></tr><tr><td><strong>Done</strong></td><td>What finished lately</td></tr></tbody></table></div>
 <p>Click a card to go to it.</p>
 <p>At the top right:</p>
 <ul><li><strong>Workers</strong> shows or hides the workers' tasks. It starts on. A task that needs you stays either way</li><li><strong>12 hours</strong>, <strong>24 hours</strong> and <strong>7 days</strong> choose how far back <strong>Done</strong> goes. It starts at <strong>24 hours</strong></li></ul>
 <h2 id="automations"><a class="anchor" href="#automations">Automations</a></h2>
 <p>An automation is work a lead does on a schedule. You make one by asking.</p>
-<ol><li>In a channel, tell the lead what and when, such as "every Friday at 9, write the weekly update"</li><li>The chat shows <strong>Scheduled</strong> with its name and time</li><li>It appears in the Board's <strong>Scheduled</strong> column</li></ol>
+<ol><li>In a chat, tell the lead what and when, such as "every Friday at 9, write the weekly update"</li><li>The chat shows <strong>Scheduled</strong> with its name and time</li><li>It appears in the Board's <strong>Scheduled</strong> column</li></ol>
 <p>An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. One that comes due while Umbratic is closed runs once when you open it.</p>
 <p>On an automation's card, open <strong>⋯</strong> for:</p>
-<ul><li><strong>Run now</strong></li><li><strong>Pause</strong> and <strong>Resume</strong></li><li><strong>Edit…</strong> to change its title, what it does, and its schedule</li><li><strong>Delete…</strong></li></ul>
-<p>Removing a channel removes its automations.</p>
+<ul><li><strong>Run now</strong></li><li><strong>Pause</strong> and <strong>Resume</strong></li><li><strong>Edit…</strong> to change its title, what it does, its schedule, and whether the team or one model runs it</li><li><strong>Delete…</strong></li></ul>
+<p>Deleting a chat deletes its automations.</p>
 <h2 id="notifications"><a class="anchor" href="#notifications">Notifications</a></h2>
-<p>Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the channel you are looking at.</p>
+<p>Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the chat you are looking at.</p>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/agents"><span>Your AI CLIs</span></a><a class="doc-next" href="/docs/local-models"><span>Local models</span></a></nav>
 </main>
 <aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#the-board">The Board</a><a class="toc-2" href="#automations">Automations</a><a class="toc-2" href="#notifications">Notifications</a></nav></aside>
@@ -75,11 +75,11 @@
 </footer>
 <script type="text/markdown" id="markdown"># Board and automations
 
-The Board shows every task across all your channels in one place, and automations run work on a schedule.
+The Board shows every task across all your projects in one place, and automations run work on a schedule.
 
 ## The Board
 
-Open it from the top of the sidebar, or press `⌘⇧H` on a Mac or `Ctrl+Shift+H` on Windows.
+Open it from the top of the rail down the left edge, or press `⌘⇧H` on a Mac or `Ctrl+Shift+H` on Windows and Linux.
 
 | Column | What is in it |
 | --- | --- |
@@ -99,7 +99,7 @@ At the top right:
 
 An automation is work a lead does on a schedule. You make one by asking.
 
-1. In a channel, tell the lead what and when, such as "every Friday at 9, write the weekly update"
+1. In a chat, tell the lead what and when, such as "every Friday at 9, write the weekly update"
 2. The chat shows **Scheduled** with its name and time
 3. It appears in the Board's **Scheduled** column
 
@@ -109,14 +109,14 @@ On an automation's card, open **⋯** for:
 
 - **Run now**
 - **Pause** and **Resume**
-- **Edit…** to change its title, what it does, and its schedule
+- **Edit…** to change its title, what it does, its schedule, and whether the team or one model runs it
 - **Delete…**
 
-Removing a channel removes its automations.
+Deleting a chat deletes its automations.
 
 ## Notifications
 
-Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the channel you are looking at.
+Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the chat you are looking at.
 </script>
 </body>
 </html>

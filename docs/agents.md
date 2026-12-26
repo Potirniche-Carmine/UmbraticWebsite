@@ -30,13 +30,13 @@ Each CLI's page has three tabs:
 
 ## Usage limits
 
-The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Click one for each limit, how full it is, and when it resets.
+The rings at the foot of the sidebar show how much of each CLI's usage limits you have used. Rest the pointer on one for each limit, how full it is, and when it resets. Click it to open the CLI's page.
 
-With members on **Auto**, Umbratic keeps the team where there is room and moves work when a CLI reaches its limit. See [Auto](/docs/channels#auto).
+When a CLI reaches its limit, work on it pauses and goes on when the limit resets. See [Usage limits](/docs/chats#usage-limits).
 
 ## Models
 
-Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model. **Auto** is first, and your current model is listed right under it so changing its effort takes one click.
+Click the ⇄ on a member's picture, or on the model in a direct message, to pick a model from any CLI you have connected.
 
 ## Browser access
 
@@ -52,4 +52,4 @@ When an agent opens a browser, a **Browser** row appears in the **Running** card
 
 ## What agents may do
 
-The **Access** control at the foot of the message box sets it for every agent: **Read**, **Auto** or **Full**. See [Access](/docs/channels#access-what-agents-may-do).
+The **Access** control at the foot of the message box sets it for every agent: **Read**, **Auto** or **Full**. See [Access](/docs/chats#access-what-agents-may-do).

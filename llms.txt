@@ -1,19 +1,20 @@
 # Umbratic
 
-> Umbratic is a free, open-source (MIT) desktop app for Mac, Windows, and Linux that runs Claude Code, Codex, Antigravity, Grok Build, and OpenCode as one team. You write to a lead in a channel, workers build in parallel, and another AI checks every result blind before it lands on your branch. Direct messages are a plain chat with one model.
+> Umbratic is a free, open-source (MIT) desktop app for Mac, Windows, and Linux that runs Claude Code, Codex, Antigravity, Grok Build, and OpenCode as one team. You write to a lead in a project's chat, workers build in parallel, and a reviewer checks every result blind before it lands on your branch. Direct messages are a plain chat with one model.
 
 - Free and MIT-licensed on GitHub (https://github.com/Potirniche-Carmine/Umbratic), with no telemetry, no account, and no Umbratic server between you and your AI: nothing is routed through or kept by Umbratic. Always free, in public beta. Optional remote control from another computer or an iPhone, such as a Mac or iPhone reaching a mini PC at home that runs the team, goes over your own Tailscale network or a relay of your own on Cloudflare or your own server, encrypted end to end, with no Umbratic account
 - Runs locally on macOS 14 or later (Apple silicon and Intel) Windows 10 or later (x64 and ARM64), and Linux (x86_64 and ARM64, made for Omarchy and Arch, with a one-line install)
 - Uses the plans you already have, alone or mixed on one team, and OpenCode runs the providers you set up in it
-- Each channel has a lead that plans and reports back, workers that build in parallel with a thread for each task, and a reviewer that checks each result without knowing who wrote it
+- Work is kept in projects, each with its own chats, folders and Notes
+- Each chat has a lead that plans and reports back, workers that build in parallel with a thread for each task, and a reviewer that checks each result without knowing who wrote it
 - Reviewed changes land on your branch as one commit, with View, Undo, Push, and Open PR
-- Auto seats each member where your usage limits have the most room and moves work to another CLI at a limit; any seat can take a model you pick
-- The Board shows every task across channels under Needs you, Working, Scheduled, and Done, and automations run work on a schedule
+- Any seat takes a model you pick from any connected CLI, and work paused at a usage limit goes on when the limit resets
+- The Board shows every task across projects under Needs you, Working, Scheduled, and Done, and automations run work on a schedule
 
 ## Pages
 
 - [Umbratic](https://umbratic.ai/): What Umbratic is, how it differs, privacy, and a short demo
-- [How it works](https://umbratic.ai/how-it-works): Channels, task threads, questions only you can answer, Members and Auto, the Board, direct messages, and automations
+- [How it works](https://umbratic.ai/how-it-works): Projects and chats, task threads, questions only you can answer, Members, the Board, direct messages, and automations
 - [Download](https://umbratic.ai/download): Downloads for Mac, Windows, and Linux, how to connect each AI, and what each release changed
 - [Docs](https://umbratic.ai/docs/): Everything Umbratic does, page by page
 - [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to
@@ -27,14 +28,15 @@ Each page of the Docs as Markdown. All of them in one file: https://umbratic.ai/
 ### Getting started
 
 - [Umbratic Docs](https://umbratic.ai/docs/index.md): Umbratic is a free, open-source desktop app that runs your coding agents as one team. These pages cover everything it does
-- [Install](https://umbratic.ai/docs/install.md): Download Umbratic, connect at least one coding CLI, and make your first channel
+- [Install](https://umbratic.ai/docs/install.md): Download Umbratic, connect at least one coding CLI, and make your first project
 
 ### Using Umbratic
 
-- [Channels and your team](https://umbratic.ai/docs/channels.md): A channel is a room for one piece of work. You write to its lead, and its team does the work in your project folder
-- [Direct Messages](https://umbratic.ai/docs/direct-messages.md): A direct message is a plain chat with one model, as in the model's own app, with your folder and tools at hand
+- [Projects](https://umbratic.ai/docs/projects.md): A project holds the chats about one thing you work on, with its folders and Notes. Every chat belongs to a project
+- [Chats and your team](https://umbratic.ai/docs/chats.md): A chat is where you write to a lead, and its team does the work in your project's folder
+- [Direct Messages](https://umbratic.ai/docs/direct-messages.md): A direct message is a plain chat with one model, as in the model's own app, with your project's folders and tools at hand
 - [Your AI CLIs](https://umbratic.ai/docs/agents.md): Every agent in Umbratic is a coding CLI you already have, signed in with your own account and running with its own tools on the plan you already pay for
-- [Board and automations](https://umbratic.ai/docs/board.md): The Board shows every task across all your channels in one place, and automations run work on a schedule
+- [Board and automations](https://umbratic.ai/docs/board.md): The Board shows every task across all your projects in one place, and automations run work on a schedule
 - [Local models](https://umbratic.ai/docs/local-models.md): Run a model on your own computer. Nothing you write to it leaves the computer, and it costs nothing to use
 - [Keyboard shortcuts](https://umbratic.ai/docs/keyboard.md): Every shortcut in Umbratic. You can change most of them in Settings › Keyboard
 
