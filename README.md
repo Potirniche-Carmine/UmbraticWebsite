@@ -4,11 +4,11 @@ The website at https://umbratic.ai for Umbratic, the desktop app that puts your 
 
 HTML, CSS, and vanilla JavaScript. Preview with `python3 tools/serve.py` at http://127.0.0.1:4173. Check with `python3 tools/check-site.py`.
 
-Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public files in `dist/`; use `dist` as the deployment output. `_headers` keeps the privacy headers and `_redirects` sends removed routes (`/why`, `/solutions`, `/principles`) to `/`. `404.html` answers every other unknown address, so its links start at the root. Keep the apex and www custom domains attached to this Pages project.
+Cloudflare Pages project `umbratic` tracks `main`. `python3 tools/build-site.py` stages only public files in `dist/`; use `dist` as the deployment output. `_headers` keeps the privacy headers and `_redirects` sends removed routes (`/why`, `/solutions`, `/principles`, `/how-it-works`) to `/`. `404.html` answers every other unknown address, so its links start at the root. Keep the apex and www custom domains attached to this Pages project.
 
 ## Search
 
-`sitemap.xml` lists every page but `404.html`, and `llms.txt` describes the site for AI assistants: add a new page to both and give `sitemap.xml` the day's date when a page changes. The home page carries the organization, site, and app as structured data, and How it works carries its questions as `FAQPage`: keep that text the same as the page's. `tools/check-site.py` checks the sitemap against the pages.
+`sitemap.xml` lists every page but `404.html`, and `llms.txt` describes the site for AI assistants: add a new page to both and give `sitemap.xml` the day's date when a page changes. The home page carries the organization, site, and app as structured data. `tools/check-site.py` checks the sitemap against the pages.
 
 ## Docs
 
@@ -19,10 +19,10 @@ Installers come straight from the latest release of the public `Potirniche-Carmi
 
 ## The demo
 
-The home page plays one short request in a channel: `assets/site.js` types it, shows the lead's two tasks finishing, the reviewer passing them, and the lead reporting back, once when the chat comes into view, with Replay at the end. The finished chat is in the HTML, so it shows as it is without the script or with reduced motion.
+The home page runs the app's own interface with a sample team: no AI runs and nothing leaves the page. `assets/app/umbratic-demo.js` is built in the app's repository with `npm run build:demo -- --out <this folder>/assets/app`, which also writes the licences of what it bundles to `umbratic-demo.notices.txt`. Build it again when the app's look changes, and give its address in `data-umbratic-app` on the home page a new `?v=`. `assets/site.js` loads it after the page, near the screen, in a window at least 900 pixels wide. Until then, and in narrower windows, `assets/shots/demo-*.webp` stands in its place.
 
 ## Pictures
 
-`assets/shots` are captures of the app at twice their size, light and dark, made with its demo build (`npm run build:demo` in the app's repository). `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
+`assets/shots` are captures of that demo at twice their size, light and dark. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
 
 Check desktop and mobile, light and dark, the menu, the demo, local links, and console errors before publishing.

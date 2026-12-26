@@ -259,7 +259,7 @@ def page(name, label):
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="/" aria-label="Umbratic home"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/how-it-works">How it works</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="/download">Download</a></nav>
 </div></header>
 <div class="docs shell">
 <aside class="docs-side">
@@ -279,7 +279,7 @@ def page(name, label):
 </div>
 <footer class="shell">
   <a class="footer-brand" href="/"><img class="mark" src="/brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
-  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/how-it-works">How it works</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
+  <nav aria-label="Footer navigation"><a href="/download">Download</a><a href="/docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><span>© 2026 Umbratic</span></nav>
 </footer>
 <script type="text/markdown" id="markdown">{source}</script>
 </body>

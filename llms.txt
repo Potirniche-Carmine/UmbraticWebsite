@@ -13,8 +13,7 @@
 
 ## Pages
 
-- [Umbratic](https://umbratic.ai/): What Umbratic is, how it differs, privacy, and a short demo
-- [How it works](https://umbratic.ai/how-it-works): Projects and chats, task threads, questions only you can answer, Members, the Board, direct messages, and automations
+- [Umbratic](https://umbratic.ai/): What Umbratic is, how a team works in it, privacy, and the app itself to try with a sample team
 - [Download](https://umbratic.ai/download): Downloads for Mac, Windows, and Linux, how to connect each AI, and what each release changed
 - [Docs](https://umbratic.ai/docs/): Everything Umbratic does, page by page
 - [Privacy](https://umbratic.ai/privacy): What stays on your computer and what Umbratic connects to

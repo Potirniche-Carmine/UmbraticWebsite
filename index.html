@@ -28,46 +28,67 @@
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="./assets/site.css?v=113">
-  <script src="./assets/site.js?v=107" defer></script>
+  <link rel="stylesheet" href="./assets/site.css?v=114">
+  <script src="./assets/site.js?v=108" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner shell">
   <a class="brand" href="./" aria-label="Umbratic home"><img class="mark" src="./brand/umbratic-mark.svg" alt="" width="26" height="32"><span>Umbratic</span></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="./how-it-works">How it works</a><a href="./docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="./download">Download</a></nav>
+  <nav class="nav" id="site-nav" aria-label="Primary navigation"><a href="./docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a class="nav-cta" href="./download">Download</a></nav>
 </div></header>
 <main id="main">
 <section class="hero shell">
   <h1>Your AI team, in one chat</h1>
-  <p class="lead">Talk to one lead while your coding CLIs split the work and check each other</p>
+  <p class="lead">Tell one lead what you want. Your coding CLIs split the work, check each other, and land it in your project</p>
   <div class="actions"><a class="button button-large" data-download href="./download">Download Umbratic</a><a class="button button-secondary button-large" href="https://github.com/Potirniche-Carmine/Umbratic">View on GitHub</a></div>
   <p class="hero-facts"><span class="faces" aria-hidden="true"><img src="./assets/cli/claude.svg" alt="" width="26" height="26"><img src="./assets/cli/codex.svg" alt="" width="26" height="26"><img src="./assets/cli/antigravity.svg" alt="" width="26" height="26"><img src="./assets/cli/grok.svg" alt="" width="26" height="26"><img src="./assets/cli/opencode.svg" alt="" width="26" height="26"></span><span>Free and open source for Mac, Windows, and Linux, now in public beta</span></p>
 </section>
-<section class="demo-section shell" id="demo" aria-label="A team at work in Umbratic">
-  <div class="chat" data-chat>
-    <div class="chat-bar"><span class="chat-title"><span aria-hidden="true">#</span> storefront</span><button class="chat-replay" type="button" data-replay hidden>Replay</button></div>
-    <ol class="chat-log">
-      <li class="msg" data-step><span class="avatar you"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.55"/><circle class="figure" cx="12" cy="8.65" r="2.95"/><path class="figure" d="M6.4 17.35C7.05 14.55 9.2 13 12 13C14.8 13 16.95 14.55 17.6 17.35C17.68 17.7 17.42 18 17.06 18H6.94C6.58 18 6.32 17.7 6.4 17.35Z"/></svg></span><div><p class="msg-name role-you">You</p><p>Add dark mode to the site</p></div></li>
-      <li class="msg" data-step><img class="avatar" src="./assets/cli/claude.svg" alt="" width="36" height="36"><div><p class="msg-name"><span class="role-lead">Lead</span><span class="msg-model">Claude Code</span></p><p>On it. I split it into two tasks</p>
-        <ul class="tasks">
-          <li class="task is-done" data-task><img src="./assets/cli/codex.svg" alt="" width="22" height="22"><span class="task-name">Theme switch in the header</span><span class="task-state"><span class="working">Working</span><span class="done">Done</span></span></li>
-          <li class="task is-done" data-task><img src="./assets/cli/grok.svg" alt="" width="22" height="22"><span class="task-name">Dark colors on every page</span><span class="task-state"><span class="working">Working</span><span class="done">Done</span></span></li>
-        </ul></div></li>
-      <li class="msg" data-step><img class="avatar" src="./assets/cli/antigravity.svg" alt="" width="36" height="36"><div><p class="msg-name"><span class="role-reviewer">Reviewer</span><span class="msg-model">Antigravity</span></p><p>Checked both without knowing who wrote them <span class="passed">Passed</span></p></div></li>
-      <li class="msg" data-step><img class="avatar" src="./assets/cli/claude.svg" alt="" width="36" height="36"><div><p class="msg-name"><span class="role-lead">Lead</span><span class="msg-model">Claude Code</span></p><p>Done. Dark mode is on your branch as one commit</p></div></li>
-    </ol>
-    <div class="chat-box" aria-hidden="true"><span class="chat-input" data-input>Message the lead</span><span class="chat-send"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span></div>
+<section class="demo-section" id="demo" aria-label="Umbratic with a team at work">
+  <div class="demo" data-umbratic-frame>
+    <picture class="demo-picture">
+      <source media="(max-width: 899px) and (prefers-color-scheme: dark)" srcset="./assets/shots/demo-narrow-dark.webp" width="540" height="660">
+      <source media="(max-width: 899px)" srcset="./assets/shots/demo-narrow-light.webp" width="540" height="660">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/shots/demo-dark.webp" width="1280" height="760">
+      <img src="./assets/shots/demo-light.webp" width="1280" height="760" alt="A project’s chat in Umbratic, where the lead has split a request between two workers on different AIs">
+    </picture>
+    <div class="umbratic-app" data-umbratic-app="./assets/app/umbratic-demo.js?v=1bce93eab3"></div>
   </div>
+  <p class="demo-caption"><span class="wide">This is the real app with a sample team. Press send and watch them work</span><span class="narrow">Open this page on a computer to try the app live</span></p>
 </section>
 <section class="why shell" aria-labelledby="why-title">
   <h2 id="why-title">A team, not a wall of terminals</h2>
   <p class="section-lead">Other apps put your AI CLIs side by side and leave the managing to you. In Umbratic they work together, so you only talk to one</p>
+  <div class="shows">
+  <article class="show">
+    <div class="show-text"><h3>Checked before it lands</h3><p>A reviewer checks every task without knowing who wrote it. Work that falls short goes back, and work that passes lands on your branch</p></div>
+    <figure class="shot"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/shots/review-narrow-dark.webp" width="300" height="720"><source media="(max-width: 600px)" srcset="./assets/shots/review-narrow-light.webp" width="300" height="720"><source media="(prefers-color-scheme: dark)" srcset="./assets/shots/review-dark.webp"><img src="./assets/shots/review-light.webp" width="872" height="720" alt="A worker’s thread beside the chat: the reviewer sent its first version back for sending receipts twice, then passed the fix" loading="lazy" decoding="async"></picture></figure>
+  </article>
+  <article class="show">
+    <div class="show-text"><h3>Any AI in any seat</h3><p>Mix Claude Code, Codex, Antigravity, Grok Build, and OpenCode on one team, on the plans you already pay for</p></div>
+    <figure class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/shots/team-dark.webp"><img src="./assets/shots/team-light.webp" width="308" height="720" alt="The Members panel with a lead on Claude and workers on GPT and Grok, and the model menu open for one worker" loading="lazy" decoding="async"></picture></figure>
+  </article>
+  <article class="show">
+    <div class="show-text"><h3>Only real choices reach you</h3><p>When a decision is yours, the lead lays out the options and you answer in one click</p></div>
+    <figure class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/shots/question-dark.webp"><img src="./assets/shots/question-light.webp" width="564" height="400" alt="The lead asking whether dark mode should follow the system or have its own switch, with one choice marked Recommended" loading="lazy" decoding="async"></picture></figure>
+  </article>
+  <article class="show show-wide">
+    <div class="show-text"><h3>Every project on one Board</h3><p>See what needs you, what is working, what is scheduled, and what is done</p></div>
+    <figure class="shot"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/shots/board-narrow-dark.webp" width="758" height="450"><source media="(max-width: 600px)" srcset="./assets/shots/board-narrow-light.webp" width="758" height="450"><source media="(prefers-color-scheme: dark)" srcset="./assets/shots/board-dark.webp"><img src="./assets/shots/board-light.webp" width="1500" height="650" alt="The Board with task cards from several projects under Needs you, Working, Scheduled, and Done" loading="lazy" decoding="async"></picture></figure>
+  </article>
+  <article class="show">
+    <div class="show-text"><h3>Or talk to one model</h3><p>Direct Messages are a plain chat with the model you pick, right inside your project</p></div>
+    <figure class="shot"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/shots/dm-narrow-dark.webp" width="572" height="700"><source media="(max-width: 600px)" srcset="./assets/shots/dm-narrow-light.webp" width="572" height="700"><source media="(prefers-color-scheme: dark)" srcset="./assets/shots/dm-dark.webp"><img src="./assets/shots/dm-light.webp" width="1180" height="700" alt="A direct message with Claude Opus 5.5 in the Storefront project, with past chats on the right" loading="lazy" decoding="async"></picture></figure>
+  </article>
+  </div>
+</section>
+<section class="going shell" aria-labelledby="going-title">
+  <h2 id="going-title">It keeps going without you</h2>
   <ul class="points">
-    <li><h3>One chat</h3><p>Say what you want. The lead plans it, hands out the work, and reports back</p></li>
-    <li><h3>A second opinion, built in</h3><p>A reviewer checks every change blind before it reaches your branch, on a different AI if you like</p></li>
-    <li><h3>The plans you already pay for</h3><p>Claude Code, Codex, Antigravity, Grok Build, and OpenCode, signed in as you. No API keys</p></li>
+    <li><h3>On a schedule</h3><p>Ask for the weekly update every Friday at 9 and the team writes it</p></li>
+    <li><h3>Past usage limits</h3><p>Work pauses when a plan runs out and picks up by itself when the limit resets</p></li>
+    <li><h3>From anywhere</h3><p>Leave it running at home and follow along from another computer or your iPhone</p><a class="text-link" href="./docs/remote-control">Set up remote control</a></li>
   </ul>
 </section>
 <section class="private shell" aria-labelledby="private-title">
@@ -94,12 +115,12 @@
 <section class="cta shell" aria-labelledby="cta-title">
   <div class="cta-brand"><img class="mark" src="./brand/umbratic-mark.svg" alt="" width="42" height="52"><span>Umbratic</span></div>
   <h2 id="cta-title">Run your team</h2>
-  <div class="actions"><a class="button button-large" data-download href="./download">Download Umbratic</a><a class="button button-secondary button-large" href="./how-it-works">How it works</a></div>
+  <div class="actions"><a class="button button-large" data-download href="./download">Download Umbratic</a><a class="button button-secondary button-large" href="./docs/">Read the Docs</a></div>
 </section>
 </main>
 <footer class="shell">
   <a class="footer-brand" href="./"><img class="mark" src="./brand/umbratic-mark.svg" alt="" width="22" height="28">Umbratic<span class="footer-tagline">Run your team</span></a>
-  <nav aria-label="Footer navigation"><a href="./download">Download</a><a href="./how-it-works">How it works</a><a href="./docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="./privacy">Privacy</a><a href="./contact">Contact</a><span>© 2026 Umbratic</span></nav>
+  <nav aria-label="Footer navigation"><a href="./download">Download</a><a href="./docs/">Docs</a><a href="https://github.com/Potirniche-Carmine/Umbratic">GitHub</a><a href="./privacy">Privacy</a><a href="./contact">Contact</a><span>© 2026 Umbratic</span></nav>
 </footer>
 </body>
 </html>
