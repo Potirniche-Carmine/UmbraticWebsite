@@ -40,7 +40,7 @@ These follow **Send with Enter** in Settings › General, which starts on.
 | Edit the suggested reply | `Tab` | `Tab` |
 | New line | `Shift+Enter` | `Enter` |
 
-- `@` mentions a file, a subagent, a skill or a connector
+- `@` finds files, folders, skills, subagents and connectors
 - `Esc` closes what is open
 - `⌘S` or `Ctrl+S` saves a project's Notes
 

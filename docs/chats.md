@@ -85,7 +85,7 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 ## The message box
 
 - **+** adds **Files**, a folder with **Add folder…**, a **Goal** or **Skills**
-- `@` mentions a file, a subagent, a skill or a connector
+- `@` asks what you are looking for: **Files**, **Folders** or **Skills**, and subagents or connectors when there are any. Pick one and type to search it, or type right after `@` to search everything. `Esc` goes back
 - The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
 - While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
 - When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › General**
@@ -97,5 +97,14 @@ Open a chat's **⋯** menu in the sidebar:
 
 - **Rename…**
 - **Mark as read**
-- **Archive** puts it under **Archived** at the foot of the sidebar, where **Unarchive** brings it back
+- **Archive** puts it under **Archived**, near the top of the sidebar
 - **Delete…** deletes its messages and its automations. Nothing in its folder is touched
+
+## Archived chats
+
+A chat with nothing new for 48 hours is archived by itself. One that is working, waiting for you, unread, holds a draft or has an automation is not.
+
+- Click **Archived** in the sidebar to see those of every project, direct chats included
+- Click one to read it. Writing in it, or **Unarchive**, brings it back
+- An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept
+- Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › General**. We recommend leaving it on: it keeps your lists clear and saves storage

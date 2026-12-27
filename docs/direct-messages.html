@@ -62,7 +62,7 @@
 <div class="table"><table><thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>The ⇄ on the model's picture</td><td>Changes the model. Once the chat has messages, another model starts a new chat</td></tr><tr><td><strong>Worktree</strong></td><td>Has the chat work in a git worktree of its own, apart from your open files. Set before the first message, in a project with a folder</td></tr><tr><td>Effort</td><td>How hard the model thinks, where the model offers a choice</td></tr><tr><td><strong>Fast</strong></td><td>The CLI's fast mode, where it has one</td></tr><tr><td>The context ring</td><td>How full the chat's memory is. Click it for <strong>Compact</strong> and <strong>New chat</strong></td></tr><tr><td>The panel button</td><td>Shows or hides the <strong>Chats</strong> panel</td></tr></tbody></table></div>
 <h2 id="past-chats"><a class="anchor" href="#past-chats">Past chats</a></h2>
 <p>The <strong>Chats</strong> panel on the right lists your chats with that model in the project, newest first.</p>
-<ul><li><strong>New chat</strong> starts another</li><li>A chat's <strong>⋯</strong> menu has <strong>Rename…</strong>, <strong>Archive</strong> and <strong>Delete…</strong></li><li>Archived chats are under <strong>Archived</strong> at the end of the list, and <strong>Unarchive</strong> brings one back</li></ul>
+<ul><li><strong>New chat</strong> starts another</li><li>A chat's <strong>⋯</strong> menu has <strong>Rename…</strong>, <strong>Archive</strong> and <strong>Delete…</strong></li><li>A chat with nothing new for 48 hours is archived by itself. See <a href="/docs/chats#archived-chats">Archived chats</a></li></ul>
 <p>In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.</p>
 <h2 id="subagents"><a class="anchor" href="#subagents">Subagents</a></h2>
 <p>A model in a direct message can hand parts of a job to subagents, which run on the same CLI and model unless you ask for another. When they are back, it answers you from everything they found.</p>
@@ -116,7 +116,7 @@ The **Chats** panel on the right lists your chats with that model in the project
 
 - **New chat** starts another
 - A chat's **⋯** menu has **Rename…**, **Archive** and **Delete…**
-- Archived chats are under **Archived** at the end of the list, and **Unarchive** brings one back
+- A chat with nothing new for 48 hours is archived by itself. See [Archived chats](/docs/chats#archived-chats)
 
 In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.
 

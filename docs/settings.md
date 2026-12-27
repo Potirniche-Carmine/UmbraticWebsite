@@ -18,6 +18,7 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 | **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
 | **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
 | **Queue messages while the team works** | Off | What you send during a run waits for its answer instead of steering it |
+| **Archive chats after** | 48 hours | Archives chats with nothing new for **24 hours**, **48 hours** or **72 hours**, or **Never**. Recommended. Archived chats are deleted after 30 days |
 | **Local files to copy** | .env, .env.local, .env.development | Files copied into each new worktree, so a worker has what your project needs to run |
 
 ### Dictation

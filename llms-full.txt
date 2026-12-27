@@ -176,7 +176,7 @@ Umbratic starts with one project, **Default**, which has no folder and is ready 
 | **Notes** | What every agent in the project should know |
 | **Chats** | Chats with a lead who has a team. See [Chats and your team](/docs/chats) |
 | **Direct Messages** | Chats with one model. See [Direct Messages](/docs/direct-messages) |
-| **Archived** | Chats you put away, when there are any |
+| **Archived** | Archived chats of every project, kept for 30 days. See [Archived chats](/docs/chats#archived-chats) |
 
 ## Notes
 
@@ -294,7 +294,7 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 ## The message box
 
 - **+** adds **Files**, a folder with **Add folder…**, a **Goal** or **Skills**
-- `@` mentions a file, a subagent, a skill or a connector
+- `@` asks what you are looking for: **Files**, **Folders** or **Skills**, and subagents or connectors when there are any. Pick one and type to search it, or type right after `@` to search everything. `Esc` goes back
 - The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
 - While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
 - When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › General**
@@ -306,8 +306,17 @@ Open a chat's **⋯** menu in the sidebar:
 
 - **Rename…**
 - **Mark as read**
-- **Archive** puts it under **Archived** at the foot of the sidebar, where **Unarchive** brings it back
+- **Archive** puts it under **Archived**, near the top of the sidebar
 - **Delete…** deletes its messages and its automations. Nothing in its folder is touched
+
+## Archived chats
+
+A chat with nothing new for 48 hours is archived by itself. One that is working, waiting for you, unread, holds a draft or has an automation is not.
+
+- Click **Archived** in the sidebar to see those of every project, direct chats included
+- Click one to read it. Writing in it, or **Unarchive**, brings it back
+- An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept
+- Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › General**. We recommend leaving it on: it keeps your lists clear and saves storage
 
 <!-- https://umbratic.ai/docs/direct-messages -->
 
@@ -351,7 +360,7 @@ The **Chats** panel on the right lists your chats with that model in the project
 
 - **New chat** starts another
 - A chat's **⋯** menu has **Rename…**, **Archive** and **Delete…**
-- Archived chats are under **Archived** at the end of the list, and **Unarchive** brings one back
+- A chat with nothing new for 48 hours is archived by itself. See [Archived chats](/docs/chats#archived-chats)
 
 In the sidebar, a yellow dot on a model means a chat needs you, and a blue one that it has answered.
 
@@ -575,7 +584,7 @@ These follow **Send with Enter** in Settings › General, which starts on.
 | Edit the suggested reply | `Tab` | `Tab` |
 | New line | `Shift+Enter` | `Enter` |
 
-- `@` mentions a file, a subagent, a skill or a connector
+- `@` finds files, folders, skills, subagents and connectors
 - `Esc` closes what is open
 - `⌘S` or `Ctrl+S` saves a project's Notes
 
@@ -1043,6 +1052,7 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 | **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
 | **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
 | **Queue messages while the team works** | Off | What you send during a run waits for its answer instead of steering it |
+| **Archive chats after** | 48 hours | Archives chats with nothing new for **24 hours**, **48 hours** or **72 hours**, or **Never**. Recommended. Archived chats are deleted after 30 days |
 | **Local files to copy** | .env, .env.local, .env.development | Files copied into each new worktree, so a worker has what your project needs to run |
 
 ### Dictation

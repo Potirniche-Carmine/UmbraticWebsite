@@ -24,7 +24,7 @@ Umbratic starts with one project, **Default**, which has no folder and is ready 
 | **Notes** | What every agent in the project should know |
 | **Chats** | Chats with a lead who has a team. See [Chats and your team](/docs/chats) |
 | **Direct Messages** | Chats with one model. See [Direct Messages](/docs/direct-messages) |
-| **Archived** | Chats you put away, when there are any |
+| **Archived** | Archived chats of every project, kept for 30 days. See [Archived chats](/docs/chats#archived-chats) |
 
 ## Notes
 
