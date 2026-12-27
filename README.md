@@ -23,6 +23,6 @@ The home page opens with a silent 15 second film of the app at work: `assets/fil
 
 ## Pictures
 
-`assets/shots` are captures of the app's own interface with a sample team at twice their size, light and dark. Build that interface in the app's repository with `npm run build:demo`, which leaves a page to look at in `build/demo`. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
+`assets/shots` are captures of the app's own interface with a sample team at twice their size, light and dark. Build that interface in the app's repository with `npm run build:demo`, which leaves a page to look at in `build/demo`. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html`, the top of the home page with the film's still, captured at 1200 by 630 pixels. Give it a new `?v=` in every page and in `tools/build-docs.py` after that, since chat apps keep the old one.
 
 Check desktop and mobile, light and dark, the menu, the film, local links, and console errors before publishing.

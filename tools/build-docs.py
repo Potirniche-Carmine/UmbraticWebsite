@@ -239,14 +239,14 @@ def page(name, label):
   <meta property="og:title" content="{full}">
   <meta property="og:description" content="{described}">
   <meta property="og:url" content="{link}">
-  <meta property="og:image" content="https://umbratic.ai/assets/og.png">
+  <meta property="og:image" content="https://umbratic.ai/assets/og.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Umbratic — Your AI team, in one chat">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{full}">
   <meta name="twitter:description" content="{described}">
-  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png">
+  <meta name="twitter:image" content="https://umbratic.ai/assets/og.png?v=2">
   <link rel="icon" href="/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
