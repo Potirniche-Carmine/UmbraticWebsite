@@ -17,12 +17,12 @@ The Docs at `/docs/` are written in Markdown, one file a page in `docs/`, and `p
 
 Installers come straight from the latest release of the public `Potirniche-Carmine/Umbratic` repository, so no link changes with a version. `assets/site.js` picks the one for the visitor's system and processor in the browser and points every `data-download` button at it; a visitor it cannot place goes to the Download page, which lists all four. Releases on the Download page lists each release published there: the version, one line on what is new, and a link to that release on GitHub for the full changelog. The List new releases workflow (`tools/sync-releases.py`) adds a newly published release when GitHub next runs its schedule, often hours later (`gh workflow run sync-releases.yml` does it at once), with the first sentence of its notes as the line, and pushes it to `main`; a line rewritten by hand stays.
 
-## The demo
+## The film
 
-The home page runs the app's own interface with a sample team: no AI runs and nothing leaves the page. `assets/app/umbratic-demo.js` is built in the app's repository with `npm run build:demo -- --out <this folder>/assets/app`, which also writes the licences of what it bundles to `umbratic-demo.notices.txt`. Build it again when the app's look changes, and give its address in `data-umbratic-app` on the home page a new `?v=`. `assets/site.js` loads it after the page, near the screen, in a window at least 900 pixels wide. Until then, and in narrower windows, `assets/shots/demo-*.webp` stands in its place.
+The home page opens with a silent 15 second film of the app at work: `assets/film/wide.mp4`, and `tall.mp4` in windows up to 720 pixels wide, each with a `.webp` picture that stands in until it plays. `tools/film` draws it: `film.js` holds the script and the camera, where one function of time draws any moment. Open `tools/film/index.html?play` to watch it, with `&tall` for the phone's cut, and render it with `node tools/film/render.mjs` (`wide` or `tall` for one of them). Give the files a new `?v=` in `index.html` after that. `assets/site.js` plays it only while it is on the screen, and leaves the picture for visitors who ask for less motion.
 
 ## Pictures
 
-`assets/shots` are captures of that demo at twice their size, light and dark. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
+`assets/shots` are captures of the app's own interface with a sample team at twice their size, light and dark. Build that interface in the app's repository with `npm run build:demo`, which leaves a page to look at in `build/demo`. `assets/cli` are the CLIs' marks as the app draws them. `assets/og.png`, the sharing picture, is `tools/og-card.html` captured at 1200 by 630 pixels.
 
-Check desktop and mobile, light and dark, the menu, the demo, local links, and console errors before publishing.
+Check desktop and mobile, light and dark, the menu, the film, local links, and console errors before publishing.

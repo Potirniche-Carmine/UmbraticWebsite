@@ -19,28 +19,38 @@ if (navToggle && siteNav) {
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteNav.classList.contains("is-open")) { setNavOpen(false); navToggle.focus(); } });
 }
 
-// The demo is the app's own interface with a sample team. It is large, so it loads after the page, when it is near
-// the screen, and only in a window wide enough for it. Until then, and on a phone, a picture stands in its place.
-const demo = document.querySelector("[data-umbratic-app]");
-const wideEnough = window.matchMedia("(min-width: 900px)");
-if (demo) {
-  let near = false;
-  let loaded = false;
-  const load = () => {
-    if (loaded || !near || !wideEnough.matches || document.readyState !== "complete") return;
-    loaded = true;
-    const script = document.createElement("script");
-    script.src = demo.dataset.umbraticApp;
-    document.head.append(script);
+// The film plays by itself, without sound, while it is on the screen. Its picture stands in until it moves, and stays
+// where the browser will not start it or the visitor asked for less motion: the button plays it then.
+const film = document.querySelector("[data-film]");
+if (film) {
+  const video = film.querySelector("video");
+  const toggle = film.querySelector("button");
+  const narrow = window.matchMedia("(max-width: 720px)");
+  let wanted = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen = false;
+  const update = () => {
+    if (!wanted || !seen) return video.pause();
+    const cut = narrow.matches ? video.dataset.tall : video.dataset.wide;
+    if (video.getAttribute("src") !== cut) {
+      film.classList.remove("is-started");
+      video.src = cut;
+    }
+    video.play().catch((error) => {
+      // Leaving the screen before it began is not a refusal.
+      if (error.name === "NotAllowedError") { wanted = false; show(); }
+      if (error.name === "NotSupportedError") toggle.hidden = true;
+    });
   };
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    near = true;
-    load();
-  }, { rootMargin: "300px" }).observe(demo.parentElement);
-  window.addEventListener("load", load);
-  wideEnough.addEventListener("change", load);
+  const show = () => {
+    toggle.classList.toggle("is-playing", wanted);
+    toggle.setAttribute("aria-label", wanted ? "Pause the film" : "Play the film");
+  };
+  video.addEventListener("playing", () => film.classList.add("is-started"));
+  toggle.addEventListener("click", () => { wanted = !wanted; show(); update(); });
+  narrow.addEventListener("change", update);
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; update(); }, { threshold: 0.2 }).observe(film);
+  show();
+  toggle.hidden = false;
 }
 
 // Download buttons pick the installer here in the browser. Nothing about the device is stored or sent.

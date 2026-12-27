@@ -28,14 +28,14 @@ a { color:inherit; text-decoration:none; }
 img { display:block; max-width:100%; height:auto; }
 button { font:inherit; }
 a,button { -webkit-tap-highlight-color:transparent; }
-:is(a,button,summary):where(:not(.umbratic-app *)):focus-visible { outline:3px solid var(--link); outline-offset:4px; border-radius:6px; }
+:is(a,button,summary):focus-visible { outline:3px solid var(--link); outline-offset:4px; border-radius:6px; }
 h1,h2,h3,p,figure,ul,ol { margin-top:0; }
-:is(h1,h2,h3):where(:not(.umbratic-app *)) { text-wrap:balance; }
-h1:where(:not(.umbratic-app *)) { margin-bottom:20px; font-size:clamp(44px,6.4vw,80px); font-weight:680; letter-spacing:-.05em; line-height:1.02; }
-h2:where(:not(.umbratic-app *)) { margin-bottom:16px; font-size:clamp(30px,3.6vw,46px); font-weight:650; letter-spacing:-.04em; line-height:1.1; }
-h3:where(:not(.umbratic-app *)) { margin-bottom:8px; font-size:21px; font-weight:640; letter-spacing:-.02em; line-height:1.3; }
-p:where(:not(.umbratic-app *)) { text-wrap:pretty; }
-code:where(:not(.umbratic-app *)) { font-family:var(--mono); font-size:.9em; padding:2px 6px; border-radius:6px; background:var(--fill); }
+h1,h2,h3 { text-wrap:balance; }
+h1 { margin-bottom:20px; font-size:clamp(44px,6.4vw,80px); font-weight:680; letter-spacing:-.05em; line-height:1.02; }
+h2 { margin-bottom:16px; font-size:clamp(30px,3.6vw,46px); font-weight:650; letter-spacing:-.04em; line-height:1.1; }
+h3 { margin-bottom:8px; font-size:21px; font-weight:640; letter-spacing:-.02em; line-height:1.3; }
+p { text-wrap:pretty; }
+code { font-family:var(--mono); font-size:.9em; padding:2px 6px; border-radius:6px; background:var(--fill); }
 .shell { width:min(100%,calc(var(--content) + var(--page-x)*2)); margin-inline:auto; padding-inline:var(--page-x); }
 .visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 .skip-link { position:fixed; top:8px; left:16px; z-index:40; padding:10px 16px; border-radius:8px; background:var(--ink); color:var(--on-ink); transform:translateY(-160%); }
@@ -77,26 +77,21 @@ code:where(:not(.umbratic-app *)) { font-family:var(--mono); font-size:.9em; pad
 .faces img { width:26px; height:26px; border-radius:50%; box-shadow:0 0 0 2px var(--page); }
 .faces img + img { margin-left:-6px; }
 
-/* The demo: the app's own window, wider than the text. A picture holds its place until the app runs in it. */
-.demo-section { width:min(100% - 32px,1280px); margin:clamp(40px,5vw,64px) auto 0; }
-.demo {
-  position:relative; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface);
-  box-shadow:0 1px 2px color-mix(in srgb,var(--shadow) 6%,transparent), 0 32px 72px -40px color-mix(in srgb,var(--shadow) 45%,transparent);
+/* The film: wider than the text, dark in both themes, taller on a phone. */
+.film-section { width:min(100% - 32px,1280px); margin:clamp(40px,5vw,64px) auto 0; }
+.film {
+  position:relative; overflow:hidden; aspect-ratio:16/9; border-radius:clamp(16px,2vw,24px); background:#0b0b0d;
+  box-shadow:0 0 0 1px var(--line), 0 32px 72px -40px color-mix(in srgb,var(--shadow) 55%,transparent);
 }
-.demo-picture img { width:100%; }
-.umbratic-app { display:none; }
-.umbratic-app :is(input,textarea) { outline:none; }
-.demo-caption { margin:16px 0 0; color:var(--muted); font-size:15px; text-align:center; }
-.demo-caption .wide { display:none; }
-@media (min-width:900px) {
-  .demo { height:760px; }
-  .demo-picture img { height:760px; object-fit:cover; object-position:left top; }
-  .umbratic-app { height:100%; line-height:normal; text-align:left; }
-  .demo[data-umbratic-frame="running"] .demo-picture { display:none; }
-  .demo[data-umbratic-frame="running"] .umbratic-app { display:flex; }
-  .demo-caption .wide { display:inline; }
-  .demo-caption .narrow { display:none; }
-}
+.film :is(img,video) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.film video { opacity:0; }
+.film.is-started video { opacity:1; }
+.film-toggle { position:absolute; right:12px; bottom:12px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#ffffff1f; color:#fff; cursor:pointer; opacity:.75; transition:opacity 150ms ease; }
+.film-toggle[hidden] { display:none; }
+.film-toggle::before { content:""; width:13px; height:15px; margin-left:3px; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%); }
+.film-toggle.is-playing::before { width:12px; height:14px; margin-left:0; clip-path:polygon(0 0,33% 0,33% 100%,0 100%,0 0,67% 0,100% 0,100% 100%,67% 100%,67% 0); }
+.film-toggle:hover,.film-toggle:focus-visible { opacity:1; }
+@media (max-width:720px) { .film { aspect-ratio:4/5; } }
 
 /* What sets Umbratic apart, and what it promises: short points under a top rule. */
 .why,.going,.free { padding-top:clamp(84px,10vw,136px); text-align:center; }
