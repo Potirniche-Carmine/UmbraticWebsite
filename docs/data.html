@@ -62,7 +62,7 @@
 <p>Each agent is a CLI signed in with your own account. What it reads and writes goes to that provider, under its terms, as it does in a terminal. Umbratic does not sit in between.</p>
 <p>A <a href="/docs/local-models">local model</a> runs on your computer, and nothing you write to it leaves it.</p>
 <h2 id="inside-your-computer"><a class="anchor" href="#inside-your-computer">Inside your computer</a></h2>
-<p>Umbratic's window and its engine talk only on your computer, and what passes between them is encrypted with AES-256.</p>
+<p>Umbratic's window and its engine talk only on your computer, proving their shared launch key once before talking directly.</p>
 <p>The engine listens on no network address but your computer's own. The one exception is remote control over Tailscale, where it also listens on your computer's Tailscale address, and only while you have that turned on.</p>
 <h2 id="remote-control"><a class="anchor" href="#remote-control">Remote control</a></h2>
 <p>It is off until you turn it on. When it is on, everything between your devices and your computer is encrypted end to end, so neither Tailscale nor a relay can read it. See <a href="/docs/remote-control">Remote control</a>.</p>
@@ -125,7 +125,7 @@ A [local model](/docs/local-models) runs on your computer, and nothing you write
 
 ## Inside your computer
 
-Umbratic's window and its engine talk only on your computer, and what passes between them is encrypted with AES-256.
+Umbratic's window and its engine talk only on your computer, proving their shared launch key once before talking directly.
 
 The engine listens on no network address but your computer's own. The one exception is remote control over Tailscale, where it also listens on your computer's Tailscale address, and only while you have that turned on.
 

@@ -39,9 +39,9 @@ Agents read the Notes, and are told when they change. A lead or a model in a dir
 
 ## Artifacts
 
-Ask any agent for an artifact, such as a page, a report, a dashboard or a mockup, and it is kept under **Artifacts** in the project's sidebar, whichever coding agent made it.
+Ask any agent for an artifact, such as a page, a report, a dashboard or a mockup, and it is kept under **Artifacts** in the project's sidebar as a grid of previews in light and dark, whichever coding agent made it.
 
-- Click one to open it in Umbratic, or point at it to delete it
+- Click one to open the page itself right inside Umbratic on Mac, Windows and Linux (with **Source** to inspect the code), or point at it to delete it
 - Click **New** to start a chat for making one
 - With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Web pages open in Umbratic; docs and designs open on claude.ai
 

@@ -38,7 +38,7 @@ A [local model](/docs/local-models) runs on your computer, and nothing you write
 
 ## Inside your computer
 
-Umbratic's window and its engine talk only on your computer, and what passes between them is encrypted with AES-256.
+Umbratic's window and its engine talk only on your computer, proving their shared launch key once before talking directly.
 
 The engine listens on no network address but your computer's own. The one exception is remote control over Tailscale, where it also listens on your computer's Tailscale address, and only while you have that turned on.
 
