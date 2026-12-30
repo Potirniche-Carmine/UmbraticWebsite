@@ -12,7 +12,7 @@ You write to a lead in a project's chat. The lead hands the work to workers, a r
 
 ## What you can do
 
-- **Keep work in projects.** Each has its own chats, folders and Notes. See [Projects](/docs/projects)
+- **Keep work in projects.** Each has its own chats, folders, Notes and Artifacts. See [Projects](/docs/projects)
 - **Run a team in a chat.** One lead, up to eight workers building in parallel, and a reviewer that checks every result. See [Chats and your team](/docs/chats)
 - **Chat with one model.** A plain chat, as in the model's own app. See [Direct Messages](/docs/direct-messages)
 - **See everything at once.** The Board shows every task across projects, and automations run work on a schedule. See [Board and automations](/docs/board)
@@ -78,7 +78,7 @@ Umbratic finds the CLIs you already have. On the first start it shows **Connect 
 2. Click **Sign in** and finish in your browser
 3. When it shows **Connected**, click **Continue**
 
-You can add more later in **Settings › Connections**. A team can mix them.
+You can add more later in **Settings › Coding agents**. A team can mix them.
 
 To install or sign in by hand on a Mac or Linux, these are each CLI's own commands.
 
@@ -131,12 +131,12 @@ The lead answers, asks you a question, or starts tasks. More in [Projects](/docs
 
 Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, **Update available** shows in the title bar.
 
-1. Open **Settings › Updates**
+1. Open **Settings › Updates & about**
 2. Click **Update**, then **Restart to update**
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
-On Linux, click **Update** in **Settings › Updates**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
+On Linux, click **Update** in **Settings › Updates & about**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
 
 > Umbratic 0.5.1 starts fresh. The first time it opens over an earlier version, it asks you to press **Continue**, which clears your earlier projects, chats, automations, skills, saved environments, settings and backups. This cannot be undone, and unsent drafts go too.
 
@@ -152,7 +152,7 @@ On a Linux desktop without a tray, closing the window quits Umbratic.
 
 # Projects
 
-A project holds the chats about one thing you work on, with its folders and Notes. Every chat belongs to a project.
+A project holds the chats about one thing you work on, with its folders, Notes and Artifacts. Every chat belongs to a project.
 
 Your projects are in a rail down the left edge, each with its own picture. Click one to see its chats in the sidebar beside it.
 
@@ -174,6 +174,7 @@ Umbratic starts with one project, **Default**, which has no folder and is ready 
 | In the sidebar | What it is |
 | --- | --- |
 | **Notes** | What every agent in the project should know |
+| **Artifacts** | Pages, reports, dashboards and mockups made by your agents, and your Claude artifacts |
 | **Chats** | Chats with a lead who has a team. See [Chats and your team](/docs/chats) |
 | **Direct Messages** | Chats with one model. See [Direct Messages](/docs/direct-messages) |
 | **Archived** | Archived chats of every project, kept for 30 days. See [Archived chats](/docs/chats#archived-chats) |
@@ -187,6 +188,14 @@ Open **Notes** at the top of a project's sidebar to write down what every agent 
 3. Click **Done**
 
 Agents read the Notes, and are told when they change. A lead or a model in a direct message can add to, edit or clear them when you ask it to, and otherwise leaves them alone.
+
+## Artifacts
+
+Ask any agent for an artifact, such as a page, a report, a dashboard or a mockup, and it is kept under **Artifacts** in the project's sidebar, whichever coding agent made it.
+
+- Click one to open it in Umbratic, or point at it to delete it
+- Click **New** to start a chat for making one
+- With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Web pages open in Umbratic; docs and designs open on claude.ai
 
 ## Move between projects
 
@@ -228,7 +237,7 @@ Every chat has a team, listed in the **Members** panel on the right.
 
 | Member | What it does |
 | --- | --- |
-| **Lead** | Reads everything you write. Can read, edit files, and run commands directly per **Access**, and spawns workers as background subagents for parallel work |
+| **Lead** | Reads everything you write, shows its work live as it goes, and answers while it works. Builds small and medium jobs itself; on big jobs, designs and sets the standard, then has workers build the rest (change under **Big jobs** in **Settings › Team**) |
 | **Workers** | Do the tasks, in parallel. One to eight of them |
 | **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
 
@@ -237,7 +246,7 @@ Your first team is one lead, one worker and a reviewer. Until you choose, the le
 - Click the ⇄ on a member's picture to choose its model, from any CLI you have connected
 - Put the reviewer on a different CLI than the workers, and one AI's work is checked by another
 - **Add a worker** and **Remove a worker** change how many work at once
-- **Remove the reviewer** turns reviews off, and **Add a reviewer** turns them on again
+- **Remove the reviewer** turns reviews off, and **Add a reviewer** turns them on again. Turning the reviewer off or changing its model while it checks a task stops that check at once
 - Each chat keeps its own team
 
 Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows and Linux to show or hide the panel.
@@ -251,6 +260,8 @@ When a CLI reaches its usage limit, the work pauses, and the chat says until whe
 - To go on sooner, pick another model for that member
 
 ## Tasks
+
+The lead's own work shows live under your message—the files it reads, commands it runs, and notes along the way—and folds into one line, such as **Worked for 2m 14s**, once it answers. Click it to see the steps again.
 
 When the lead starts a task, it appears as a row under the lead's message, with the worker, its model, and where the task stands: **Working**, **Waiting**, **Done**, **Failed** or **Stopped**.
 
@@ -296,8 +307,8 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 - **+** adds **Files**, a folder with **Add folder…**, a **Goal** or **Skills**
 - `@` asks what you are looking for: **Files**, **Folders** or **Skills**, and subagents or connectors when there are any. Pick one and type to search it, or type right after `@` to search everything. `Esc` goes back
 - The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
-- While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
-- When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › General**
+- While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › Chats**
+- When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › Chats**
 - A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
 
 ## Rename, archive, delete
@@ -316,7 +327,7 @@ A chat with nothing new for 48 hours is archived by itself. One that is working,
 - Click **Archived** in the sidebar to see those of every project, direct chats included
 - Click one to read it. Writing in it, or **Unarchive**, brings it back
 - An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept
-- Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › General**. We recommend leaving it on: it keeps your lists clear and saves storage
+- Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › Chats**. We recommend leaving it on: it keeps your lists clear and saves storage
 
 <!-- https://umbratic.ai/docs/direct-messages -->
 
@@ -388,9 +399,9 @@ Every agent in Umbratic is a coding CLI you already have, signed in with your ow
 
 You need at least one. A team can mix them, and that is where Umbratic helps most: work spread over several subscriptions, and one AI checking another's.
 
-## Connections
+## Coding agents
 
-**Settings › Connections** lists them. Click a CLI to open its page.
+**Settings › Coding agents** lists them. Click a CLI to open its page.
 
 - **Install**, **Sign in** and **Sign out** use the CLI's own commands
 - Umbratic tells you when a CLI has an update
@@ -418,7 +429,7 @@ Click the ⇄ on a member's picture, or on the model in a direct message, to pic
 
 Agents can browse web pages with Playwright.
 
-1. Open **Settings › General** and turn on **Browser access**
+1. Open **Settings › Browser & computer** and turn on **Browser access**
 2. If Umbratic asks to download Chromium, click **Download**
 3. Choose which CLIs may browse with the switch beside each
 
@@ -475,7 +486,7 @@ Deleting a chat deletes its automations.
 
 ## Notifications
 
-Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the chat you are looking at.
+Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the chat you are looking at. Choose which notifications to receive and toggle their sound in **Settings › Notifications**.
 
 <!-- https://umbratic.ai/docs/local-models -->
 
@@ -544,7 +555,7 @@ On a Mac, agents on a local model reach only their model and Umbratic's own tool
 
 # Keyboard shortcuts
 
-Every shortcut in Umbratic. You can change most of them in Settings › Keyboard.
+Every shortcut in Umbratic. You can change most of them in Settings › Shortcuts.
 
 ## Chats
 
@@ -575,7 +586,7 @@ Every shortcut in Umbratic. You can change most of them in Settings › Keyboard
 
 ## Writing
 
-These follow **Send with Enter** in Settings › General, which starts on.
+These follow **Send with Enter** in Settings › Chats, which starts on.
 
 | Action | Send with Enter on | Send with Enter off |
 | --- | --- | --- |
@@ -590,7 +601,7 @@ These follow **Send with Enter** in Settings › General, which starts on.
 
 ## Change a shortcut
 
-1. Open **Settings › Keyboard**
+1. Open **Settings › Shortcuts**
 2. Click a shortcut
 3. Press the keys you want. `Esc` stops
 
@@ -620,7 +631,7 @@ Your computer has to be on, with Umbratic open.
 
 ## Choose a way
 
-Open **Settings › Remote** and turn on **Remote control**. Three ways are listed. Pick one. **Setup guide** there opens these pages.
+Open **Settings › Phone & remote** and turn on **Remote control**. Three ways are listed. Pick one. **Setup guide** there opens these pages.
 
 | Way | Costs | What you run | Choose it when |
 | --- | --- | --- | --- |
@@ -653,7 +664,7 @@ Umbratic listens only on your computer's Tailscale address, and only while **Rem
 
 Once a way is set up:
 
-1. In **Settings › Remote**, click **Pair a device**. A QR code and a **16-word pairing phrase** of common everyday words appear
+1. In **Settings › Phone & remote**, click **Pair a device**. A QR code and a **16-word pairing phrase** of common everyday words appear
 2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**) and type or paste the 16 words (click **Copy phrase** to copy them). It counts them as you go, such as **7 of 16 words**. Give the computer a **Name** if you like, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 
@@ -663,13 +674,14 @@ Once your device is listed, click **Done**.
 
 - A pairing phrase stays good for 24 hours, until a device uses it. While Umbratic stays open, an unused phrase is replaced every 24 hours; restarting Umbratic also makes a new one. One phrase or QR pairs one device
 - A computer can have up to 16 paired devices over Tailscale, or up to 3 through a Cloudflare relay
-- Each paired device is listed in **Settings › Remote**
+- Each paired device is listed in **Settings › Phone & remote**
 
 ## Environments in the sidebar
 
-On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
+On your computer, paired computers appear under **Environments** pinned at the bottom of the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
+- Every connected environment sends system notifications even while you are looking at another computer, naming which environment it came from; click or tap a notification to switch straight to that environment and open its chat or task (on iPhone, every paired computer stays connected for notifications while the app is open and briefly after leaving it)
 - **Disconnect** in its menu stops it until you open it again
 - A green dot means the computer is online; a red dot means it is offline
 - Right-click an environment, or click its **⋯**, to **Rename…**, **Connect** or **Disconnect**, or **Remove…** it
@@ -690,7 +702,7 @@ These apply to a relay on [Cloudflare](/docs/remote-cloudflare) or on [your own 
 
 ### A second computer
 
-A relay can answer to several computers. Its `OWNER` takes each computer's key, separated by commas. Copy each key from **Settings › Remote** on that computer.
+A relay can answer to several computers. Its `OWNER` takes each computer's key, separated by commas. Copy each key from **Settings › Phone & remote** on that computer.
 
 - On Cloudflare, deploy again with all of them, or change `OWNER` under **Workers › your relay › Settings › Variables**. A deploy sets `OWNER` to exactly what you give it:
 
@@ -754,7 +766,7 @@ Leave Umbratic running on one computer, such as a mini PC at home, and pick up y
 
 1. Install [Tailscale](https://tailscale.com/download) on both devices
 2. Sign in to the same tailnet on both
-3. On the computer you want to reach, open **Settings › Remote** and turn on **Remote control**
+3. On the computer you want to reach, open **Settings › Phone & remote** and turn on **Remote control**
 4. Click **Use** beside **Tailscale**
 
 The Tailscale row shows **Ready** once your devices can reach this computer, or **Connecting…** or **Offline** on the way. Umbratic listens on your computer's Tailscale address, and on no other — and only while **Remote control** is turned on. Keep Tailscale on, on both devices.
@@ -763,7 +775,7 @@ If the row says **Not running on this computer**, click **Get Tailscale**, or op
 
 ## Pair a device
 
-1. On the computer you want to reach, open **Settings › Remote** and click **Pair a device**. A **16-word pairing phrase** appears, with a QR code for iPhone
+1. On the computer you want to reach, open **Settings › Phone & remote** and click **Pair a device**. A **16-word pairing phrase** appears, with a QR code for iPhone
 2. On your other computer, click **+** beside **Environments** in the sidebar (**Add environment**) and type or paste the 16 words. It counts them as you go, such as **7 of 16 words**. Give the computer a **Name** if you like, or leave it empty to use its own name, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 
@@ -806,7 +818,7 @@ The relay is one small open-source file in the `relay` folder of [Umbratic on Gi
 
 ## Copy this computer's key
 
-1. In Umbratic, open **Settings › Remote** and turn on **Remote control**
+1. In Umbratic, open **Settings › Phone & remote** and turn on **Remote control**
 2. Click **Add** beside **Cloudflare**. The **Relay address** dialog opens
 3. Click **Copy** beside **This computer's key**
 
@@ -854,7 +866,7 @@ Umbratic keeps the address once the relay answers this computer. If it is not ac
 
 ## Pair a device
 
-1. In **Settings › Remote**, click **Pair a device**
+1. In **Settings › Phone & remote**, click **Pair a device**
 2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**) and your **Relay address**, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to enter the 16 words and your **Relay address**
 
@@ -876,7 +888,7 @@ The relay is one small open-source file in the `relay` folder of [Umbratic on Gi
 
 ## Copy this computer's key
 
-1. In Umbratic, open **Settings › Remote** and turn on **Remote control**
+1. In Umbratic, open **Settings › Phone & remote** and turn on **Remote control**
 2. Click **Add** beside **Your own server**. The **Relay address** dialog opens
 3. Click **Copy** beside **This computer's key**
 
@@ -979,7 +991,7 @@ Umbratic keeps the address once the relay answers this computer. If it is not ac
 
 ## Pair a device
 
-1. In **Settings › Remote**, click **Pair a device**
+1. In **Settings › Phone & remote**, click **Pair a device**
 2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**) and your **Relay address**, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to enter the 16 words and your **Relay address**
 
@@ -1034,7 +1046,7 @@ curl -fsSL https://umbratic.ai/install.sh | bash -s -- --uninstall
 
 # Settings
 
-Every setting in Umbratic, what it does, and what it starts as. Open Settings with `⌘,` on a Mac or `Ctrl+,` on Windows. Each change is saved at once.
+Every setting in Umbratic, what it does, and what it starts as. Open Settings with `⌘,` on a Mac or `Ctrl+,` on Windows and Linux. Use **Search** at the top to find any setting by its name or what it does. Each change is saved at once.
 
 ## General
 
@@ -1042,18 +1054,19 @@ Every setting in Umbratic, what it does, and what it starts as. Open Settings wi
 | --- | --- | --- |
 | **Your name** | You | Shown on your messages and at the foot of the sidebar |
 | **Theme** | System | **System**, **Light** or **Dark**. System follows your computer |
-| **Send with Enter** | On | On: Enter sends and Shift+Enter starts a new line. Off: Enter starts a new line and ⌘Enter or Ctrl+Enter sends |
-| **Suggest replies** | On | Shows your likely next message in gray in the empty message box. Enter sends it and Tab edits it |
-| **Dictate with Cohere Transcribe** | Off | Writes what you say with a speech model on this computer, in place of the system's dictation |
+| **Launch at login** | Your system's setting | Starts Umbratic with your computer |
 | **Keep computer awake** | Off | **While working** keeps the computer and its screen on while agents work, and **Always** while Umbratic is open |
 | **Also when lid is closed** | Off | On a Mac, with Keep computer awake on. Asks for administrator permission, and lets the Mac sleep again if Umbratic quits or the battery drops to 15% |
-| **Launch at login** | Your system's setting | Starts Umbratic with your computer |
-| **Browser access** | Off | Lets coding agents browse web pages with Playwright, with a switch for each CLI |
-| **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
-| **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
+
+## Chats
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Send with Enter** | On | On: Enter sends and Shift+Enter starts a new line. Off: Enter starts a new line and ⌘Enter or Ctrl+Enter sends |
+| **Dictate with Cohere Transcribe** | Off | Writes what you say with a speech model on this computer, in place of the system's dictation. Works on Mac, Windows and Linux, and lets the iPhone app dictate even when the computer has no microphone |
+| **Suggest replies** | On | Shows your likely next message in gray in the empty message box. Enter sends it and Tab edits it |
 | **Queue messages while the team works** | Off | What you send during a run waits for its answer instead of steering it |
 | **Archive chats after** | 48 hours | Archives chats with nothing new for **24 hours**, **48 hours** or **72 hours**, or **Never**. Recommended. Archived chats are deleted after 30 days |
-| **Local files to copy** | .env, .env.local, .env.development | Files copied into each new worktree, so a worker has what your project needs to run |
 
 ### Dictation
 
@@ -1067,13 +1080,45 @@ With **Dictate with Cohere Transcribe** on, Umbratic downloads a small speech mo
 
 Turning the switch off deletes the model.
 
+## Notifications
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Questions** | On | Sends a notification when a lead or agent asks you something |
+| **Tasks** | On | Sends a notification when a task waits, finishes or fails |
+| **Automations** | On | Sends a notification when an automation runs |
+| **Notification sound** | On | Plays the system sound with notifications |
+
+## Shortcuts
+
+Every shortcut, and a way to change each. See [Keyboard shortcuts](/docs/keyboard).
+
+## Coding agents
+
+The coding agents Umbratic can run, each with its own page for plugins, connectors, skills and sign-in. See [Your AI CLIs](/docs/agents).
+
+## Team
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Big jobs** | Use workers | **Use workers** has the lead design big jobs and workers build them; **Ask me** asks each time; **Lead alone** has the lead build it all. Applies to new chats |
+| **Files to copy for workers** | .env, .env.local, .env.development | Files git ignores that are copied into each new worktree, so a worker has what your project needs to run |
+
 ## Direct Messages
 
 The models listed under **Direct Messages** in the sidebar. **Add** adds one, the × beside a model removes it, and dragging changes the order. Until you choose, it is the default model of each CLI you are signed in to.
 
-## Connections
+## Browser & computer
 
-The coding CLIs Umbratic can run, each with its own page for plugins, connectors, skills and sign-in. See [Your AI CLIs](/docs/agents).
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| **Browser access** | Off | Lets coding agents browse web pages with Playwright, with a switch for each CLI |
+| **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
+| **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
+
+## Skills
+
+Every skill saved in Umbratic, its description, and which automations use it. Click one to read, edit or delete it.
 
 ## Local models
 
@@ -1083,7 +1128,7 @@ Models that run on your computer. See [Local models](/docs/local-models).
 | --- | --- | --- |
 | **Internet access** | Off | On a Mac, lets agents on local models use the internet |
 
-## Remote
+## Phone & remote
 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
@@ -1091,19 +1136,13 @@ Models that run on your computer. See [Local models](/docs/local-models).
 
 With it on, choose how your devices reach this computer: **Tailscale**, **Cloudflare**, or **Your own server**. See [Remote control](/docs/remote-control).
 
-## Keyboard
-
-Every shortcut, and a way to change each. See [Keyboard shortcuts](/docs/keyboard).
-
-## Updates
+## Updates & about
 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
 | **Check for updates automatically** | On | Umbratic looks for a new version of itself and of your CLIs when it opens, then every ten hours |
 
-## About
-
-The version you have, **Data**: the folder everything is kept in, with **Open folder**, and **Logs**, with **Copy** and **Open folder**. See [Data and privacy](/docs/data).
+Also shows the version you have, **Data**: the folder everything is kept in, with **Open folder**, and **Logs**, with **Copy** and **Open folder**. See [Data and privacy](/docs/data).
 
 ## Set outside Settings
 
@@ -1129,7 +1168,7 @@ Your work stays in one folder on your computer. Umbratic has no account and no t
 | Windows | `%APPDATA%\Umbratic` |
 | Linux | `~/.local/share/umbratic` |
 
-**Settings › About** shows the path, with **Open folder**.
+**Settings › Updates & about** shows the path, with **Open folder**.
 
 In it:
 
@@ -1177,7 +1216,7 @@ Tick **Include logs** to add the end of Umbratic's logs, encrypted with the rest
 
 Umbratic keeps its warnings and errors in `logs/engine.log` in the data folder, so a problem can be looked into later. The log holds no keys, prompts or messages, is kept from growing without end, and is sent nowhere by itself.
 
-**Settings › About › Logs** has **Copy**, which copies the end of the log with your home folder and account name left out, and **Open folder**.
+**Settings › Updates & about** has **Copy** under **Logs**, which copies the end of the log with your home folder and account name left out, and **Open folder**.
 
 For more detail, set this before you open Umbratic:
 

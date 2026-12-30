@@ -1,6 +1,6 @@
 # Projects
 
-A project holds the chats about one thing you work on, with its folders and Notes. Every chat belongs to a project.
+A project holds the chats about one thing you work on, with its folders, Notes and Artifacts. Every chat belongs to a project.
 
 Your projects are in a rail down the left edge, each with its own picture. Click one to see its chats in the sidebar beside it.
 
@@ -22,6 +22,7 @@ Umbratic starts with one project, **Default**, which has no folder and is ready 
 | In the sidebar | What it is |
 | --- | --- |
 | **Notes** | What every agent in the project should know |
+| **Artifacts** | Pages, reports, dashboards and mockups made by your agents, and your Claude artifacts |
 | **Chats** | Chats with a lead who has a team. See [Chats and your team](/docs/chats) |
 | **Direct Messages** | Chats with one model. See [Direct Messages](/docs/direct-messages) |
 | **Archived** | Archived chats of every project, kept for 30 days. See [Archived chats](/docs/chats#archived-chats) |
@@ -35,6 +36,14 @@ Open **Notes** at the top of a project's sidebar to write down what every agent 
 3. Click **Done**
 
 Agents read the Notes, and are told when they change. A lead or a model in a direct message can add to, edit or clear them when you ask it to, and otherwise leaves them alone.
+
+## Artifacts
+
+Ask any agent for an artifact, such as a page, a report, a dashboard or a mockup, and it is kept under **Artifacts** in the project's sidebar, whichever coding agent made it.
+
+- Click one to open it in Umbratic, or point at it to delete it
+- Click **New** to start a chat for making one
+- With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Web pages open in Umbratic; docs and designs open on claude.ai
 
 ## Move between projects
 

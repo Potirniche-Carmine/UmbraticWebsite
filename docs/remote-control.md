@@ -18,7 +18,7 @@ Your computer has to be on, with Umbratic open.
 
 ## Choose a way
 
-Open **Settings › Remote** and turn on **Remote control**. Three ways are listed. Pick one. **Setup guide** there opens these pages.
+Open **Settings › Phone & remote** and turn on **Remote control**. Three ways are listed. Pick one. **Setup guide** there opens these pages.
 
 | Way | Costs | What you run | Choose it when |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Umbratic listens only on your computer's Tailscale address, and only while **Rem
 
 Once a way is set up:
 
-1. In **Settings › Remote**, click **Pair a device**. A QR code and a **16-word pairing phrase** of common everyday words appear
+1. In **Settings › Phone & remote**, click **Pair a device**. A QR code and a **16-word pairing phrase** of common everyday words appear
 2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**) and type or paste the 16 words (click **Copy phrase** to copy them). It counts them as you go, such as **7 of 16 words**. Give the computer a **Name** if you like, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 
@@ -61,13 +61,14 @@ Once your device is listed, click **Done**.
 
 - A pairing phrase stays good for 24 hours, until a device uses it. While Umbratic stays open, an unused phrase is replaced every 24 hours; restarting Umbratic also makes a new one. One phrase or QR pairs one device
 - A computer can have up to 16 paired devices over Tailscale, or up to 3 through a Cloudflare relay
-- Each paired device is listed in **Settings › Remote**
+- Each paired device is listed in **Settings › Phone & remote**
 
 ## Environments in the sidebar
 
-On your computer, paired computers appear under **Environments** in the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
+On your computer, paired computers appear under **Environments** pinned at the bottom of the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
+- Every connected environment sends system notifications even while you are looking at another computer, naming which environment it came from; click or tap a notification to switch straight to that environment and open its chat or task (on iPhone, every paired computer stays connected for notifications while the app is open and briefly after leaving it)
 - **Disconnect** in its menu stops it until you open it again
 - A green dot means the computer is online; a red dot means it is offline
 - Right-click an environment, or click its **⋯**, to **Rename…**, **Connect** or **Disconnect**, or **Remove…** it
@@ -88,7 +89,7 @@ These apply to a relay on [Cloudflare](/docs/remote-cloudflare) or on [your own 
 
 ### A second computer
 
-A relay can answer to several computers. Its `OWNER` takes each computer's key, separated by commas. Copy each key from **Settings › Remote** on that computer.
+A relay can answer to several computers. Its `OWNER` takes each computer's key, separated by commas. Copy each key from **Settings › Phone & remote** on that computer.
 
 - On Cloudflare, deploy again with all of them, or change `OWNER` under **Workers › your relay › Settings › Variables**. A deploy sets `OWNER` to exactly what you give it:
 

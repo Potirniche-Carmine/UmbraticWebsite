@@ -41,4 +41,4 @@ Deleting a chat deletes its automations.
 
 ## Notifications
 
-Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the chat you are looking at.
+Umbratic sends a system notification when a lead asks something, a task waits, finishes or fails, and when an automation runs. It says nothing about the chat you are looking at. Choose which notifications to receive and toggle their sound in **Settings › Notifications**.

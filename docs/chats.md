@@ -19,7 +19,7 @@ Every chat has a team, listed in the **Members** panel on the right.
 
 | Member | What it does |
 | --- | --- |
-| **Lead** | Reads everything you write. Can read, edit files, and run commands directly per **Access**, and spawns workers as background subagents for parallel work |
+| **Lead** | Reads everything you write, shows its work live as it goes, and answers while it works. Builds small and medium jobs itself; on big jobs, designs and sets the standard, then has workers build the rest (change under **Big jobs** in **Settings › Team**) |
 | **Workers** | Do the tasks, in parallel. One to eight of them |
 | **Reviewer** | Checks each finished task without knowing who wrote it, and passes it or sends it back |
 
@@ -28,7 +28,7 @@ Your first team is one lead, one worker and a reviewer. Until you choose, the le
 - Click the ⇄ on a member's picture to choose its model, from any CLI you have connected
 - Put the reviewer on a different CLI than the workers, and one AI's work is checked by another
 - **Add a worker** and **Remove a worker** change how many work at once
-- **Remove the reviewer** turns reviews off, and **Add a reviewer** turns them on again
+- **Remove the reviewer** turns reviews off, and **Add a reviewer** turns them on again. Turning the reviewer off or changing its model while it checks a task stops that check at once
 - Each chat keeps its own team
 
 Press `⌘⇧T` on a Mac or `Ctrl+Shift+T` on Windows and Linux to show or hide the panel.
@@ -42,6 +42,8 @@ When a CLI reaches its usage limit, the work pauses, and the chat says until whe
 - To go on sooner, pick another model for that member
 
 ## Tasks
+
+The lead's own work shows live under your message—the files it reads, commands it runs, and notes along the way—and folds into one line, such as **Worked for 2m 14s**, once it answers. Click it to see the steps again.
 
 When the lead starts a task, it appears as a row under the lead's message, with the worker, its model, and where the task stands: **Working**, **Waiting**, **Done**, **Failed** or **Stopped**.
 
@@ -87,8 +89,8 @@ A skill is a set of instructions any CLI can read. Ask the lead to save how some
 - **+** adds **Files**, a folder with **Add folder…**, a **Goal** or **Skills**
 - `@` asks what you are looking for: **Files**, **Folders** or **Skills**, and subagents or connectors when there are any. Pick one and type to search it, or type right after `@` to search everything. `Esc` goes back
 - The microphone dictates. The dropdown beside it switches between **Cohere Transcribe** and **System dictation**, or chooses a microphone
-- While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › General**
-- When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › General**
+- While the team works, what you send steers the run. To have it wait for the answer instead, turn on **Queue messages while the team works** in **Settings › Chats**
+- When an agent has finished, your likely next message waits in gray in the empty box. Press `Enter` to send it, `Tab` to change it first, or just type your own. Turn this off with **Suggest replies** in **Settings › Chats**
 - A waiting message shows in a bar above the box with **Send now**, **Edit** and **Remove**
 
 ## Rename, archive, delete
@@ -107,4 +109,4 @@ A chat with nothing new for 48 hours is archived by itself. One that is working,
 - Click **Archived** in the sidebar to see those of every project, direct chats included
 - Click one to read it. Writing in it, or **Unarchive**, brings it back
 - An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept
-- Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › General**. We recommend leaving it on: it keeps your lists clear and saves storage
+- Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › Chats**. We recommend leaving it on: it keeps your lists clear and saves storage

@@ -12,9 +12,9 @@ Every agent in Umbratic is a coding CLI you already have, signed in with your ow
 
 You need at least one. A team can mix them, and that is where Umbratic helps most: work spread over several subscriptions, and one AI checking another's.
 
-## Connections
+## Coding agents
 
-**Settings › Connections** lists them. Click a CLI to open its page.
+**Settings › Coding agents** lists them. Click a CLI to open its page.
 
 - **Install**, **Sign in** and **Sign out** use the CLI's own commands
 - Umbratic tells you when a CLI has an update
@@ -42,7 +42,7 @@ Click the ⇄ on a member's picture, or on the model in a direct message, to pic
 
 Agents can browse web pages with Playwright.
 
-1. Open **Settings › General** and turn on **Browser access**
+1. Open **Settings › Browser & computer** and turn on **Browser access**
 2. If Umbratic asks to download Chromium, click **Download**
 3. Choose which CLIs may browse with the switch beside each
 

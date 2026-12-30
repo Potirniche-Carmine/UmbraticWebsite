@@ -15,7 +15,7 @@ Leave Umbratic running on one computer, such as a mini PC at home, and pick up y
 
 1. Install [Tailscale](https://tailscale.com/download) on both devices
 2. Sign in to the same tailnet on both
-3. On the computer you want to reach, open **Settings › Remote** and turn on **Remote control**
+3. On the computer you want to reach, open **Settings › Phone & remote** and turn on **Remote control**
 4. Click **Use** beside **Tailscale**
 
 The Tailscale row shows **Ready** once your devices can reach this computer, or **Connecting…** or **Offline** on the way. Umbratic listens on your computer's Tailscale address, and on no other — and only while **Remote control** is turned on. Keep Tailscale on, on both devices.
@@ -24,7 +24,7 @@ If the row says **Not running on this computer**, click **Get Tailscale**, or op
 
 ## Pair a device
 
-1. On the computer you want to reach, open **Settings › Remote** and click **Pair a device**. A **16-word pairing phrase** appears, with a QR code for iPhone
+1. On the computer you want to reach, open **Settings › Phone & remote** and click **Pair a device**. A **16-word pairing phrase** appears, with a QR code for iPhone
 2. On your other computer, click **+** beside **Environments** in the sidebar (**Add environment**) and type or paste the 16 words. It counts them as you go, such as **7 of 16 words**. Give the computer a **Name** if you like, or leave it empty to use its own name, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to type or paste the 16 words
 

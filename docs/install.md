@@ -33,7 +33,7 @@ Umbratic finds the CLIs you already have. On the first start it shows **Connect 
 2. Click **Sign in** and finish in your browser
 3. When it shows **Connected**, click **Continue**
 
-You can add more later in **Settings › Connections**. A team can mix them.
+You can add more later in **Settings › Coding agents**. A team can mix them.
 
 To install or sign in by hand on a Mac or Linux, these are each CLI's own commands.
 
@@ -86,12 +86,12 @@ The lead answers, asks you a question, or starts tasks. More in [Projects](/docs
 
 Umbratic looks for a new version of itself and of your CLIs when it opens, and then every ten hours. When one is ready, **Update available** shows in the title bar.
 
-1. Open **Settings › Updates**
+1. Open **Settings › Updates & about**
 2. Click **Update**, then **Restart to update**
 
 Your unsent drafts are kept. To stop the automatic check, turn off **Check for updates automatically**.
 
-On Linux, click **Update** in **Settings › Updates**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
+On Linux, click **Update** in **Settings › Updates & about**. It runs the install command for you and starts Umbratic again. You can also run that command yourself.
 
 > Umbratic 0.5.1 starts fresh. The first time it opens over an earlier version, it asks you to press **Continue**, which clears your earlier projects, chats, automations, skills, saved environments, settings and backups. This cannot be undone, and unsent drafts go too.
 

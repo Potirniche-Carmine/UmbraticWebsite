@@ -12,7 +12,7 @@ The relay is one small open-source file in the `relay` folder of [Umbratic on Gi
 
 ## Copy this computer's key
 
-1. In Umbratic, open **Settings › Remote** and turn on **Remote control**
+1. In Umbratic, open **Settings › Phone & remote** and turn on **Remote control**
 2. Click **Add** beside **Your own server**. The **Relay address** dialog opens
 3. Click **Copy** beside **This computer's key**
 
@@ -115,7 +115,7 @@ Umbratic keeps the address once the relay answers this computer. If it is not ac
 
 ## Pair a device
 
-1. In **Settings › Remote**, click **Pair a device**
+1. In **Settings › Phone & remote**, click **Pair a device**
 2. On another computer, click **+** beside **Environments** in the sidebar (**Add environment**), enter the **16-word pairing phrase** (or click **Copy phrase**) and your **Relay address**, and click **Add**
 3. On iPhone, open Umbratic and tap **Scan** to scan the QR code — or tap **Enter phrase** to enter the 16 words and your **Relay address**
 

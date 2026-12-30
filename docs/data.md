@@ -10,7 +10,7 @@ Your work stays in one folder on your computer. Umbratic has no account and no t
 | Windows | `%APPDATA%\Umbratic` |
 | Linux | `~/.local/share/umbratic` |
 
-**Settings › About** shows the path, with **Open folder**.
+**Settings › Updates & about** shows the path, with **Open folder**.
 
 In it:
 
@@ -58,7 +58,7 @@ Tick **Include logs** to add the end of Umbratic's logs, encrypted with the rest
 
 Umbratic keeps its warnings and errors in `logs/engine.log` in the data folder, so a problem can be looked into later. The log holds no keys, prompts or messages, is kept from growing without end, and is sent nowhere by itself.
 
-**Settings › About › Logs** has **Copy**, which copies the end of the log with your home folder and account name left out, and **Open folder**.
+**Settings › Updates & about** has **Copy** under **Logs**, which copies the end of the log with your home folder and account name left out, and **Open folder**.
 
 For more detail, set this before you open Umbratic:
 

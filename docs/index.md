@@ -6,7 +6,7 @@ You write to a lead in a project's chat. The lead hands the work to workers, a r
 
 ## What you can do
 
-- **Keep work in projects.** Each has its own chats, folders and Notes. See [Projects](/docs/projects)
+- **Keep work in projects.** Each has its own chats, folders, Notes and Artifacts. See [Projects](/docs/projects)
 - **Run a team in a chat.** One lead, up to eight workers building in parallel, and a reviewer that checks every result. See [Chats and your team](/docs/chats)
 - **Chat with one model.** A plain chat, as in the model's own app. See [Direct Messages](/docs/direct-messages)
 - **See everything at once.** The Board shows every task across projects, and automations run work on a schedule. See [Board and automations](/docs/board)

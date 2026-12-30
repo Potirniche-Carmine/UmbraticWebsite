@@ -1,6 +1,6 @@
 # Keyboard shortcuts
 
-Every shortcut in Umbratic. You can change most of them in Settings › Keyboard.
+Every shortcut in Umbratic. You can change most of them in Settings › Shortcuts.
 
 ## Chats
 
@@ -31,7 +31,7 @@ Every shortcut in Umbratic. You can change most of them in Settings › Keyboard
 
 ## Writing
 
-These follow **Send with Enter** in Settings › General, which starts on.
+These follow **Send with Enter** in Settings › Chats, which starts on.
 
 | Action | Send with Enter on | Send with Enter off |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ These follow **Send with Enter** in Settings › General, which starts on.
 
 ## Change a shortcut
 
-1. Open **Settings › Keyboard**
+1. Open **Settings › Shortcuts**
 2. Click a shortcut
 3. Press the keys you want. `Esc` stops
 
