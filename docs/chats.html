@@ -71,9 +71,11 @@
 <p>Workers that write work in their own git worktrees, so they never trip over each other or your open files. Once the reviewer passes a task, its changes are applied to your folder's branch as one commit, with a line like:</p>
 <pre><code>Changed 4 files · +120 −8 · View · Undo · Push · Open PR</code></pre>
 <ul><li><strong>View</strong> shows what changed</li><li><strong>Undo</strong> takes the commit back</li><li><strong>Push</strong> and <strong>Open PR</strong> appear when your folder has a remote</li></ul>
+<p>When git cannot apply a worker's changes, for example because of unsaved edits in the same file, the task says <strong>Waiting on lead</strong> while the lead clears the way and applies them itself. It asks you only about edits that are yours.</p>
 <h2 id="access-what-agents-may-do"><a class="anchor" href="#access-what-agents-may-do">Access: what agents may do</a></h2>
 <p>The <strong>Access</strong> control at the foot of the message box sets what your agents may do without asking. It applies to the whole team and to every direct message.</p>
-<div class="table"><table><thead><tr><th scope="col">Access</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><strong>Read</strong></td><td>Agents only read. No edits and no commands</td></tr><tr><td><strong>Auto</strong></td><td>Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with <strong>Allow</strong> and <strong>Don't allow</strong>. This is the default</td></tr><tr><td><strong>Full</strong></td><td>Agents ask nothing</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Access</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><strong>Read</strong></td><td>Agents only read. No edits and no commands</td></tr><tr><td><strong>Auto</strong></td><td>Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with <strong>Don't allow</strong>, <strong>Always allow</strong> and <strong>Allow</strong>. This is the default</td></tr><tr><td><strong>Full</strong></td><td>Agents ask nothing</td></tr></tbody></table></div>
+<p>When an agent asks to use a tool, run a command or open or use an app, <strong>Always allow</strong> remembers your answer. An app is remembered everywhere; an exact command, a file or a tool is remembered only in that project. Review or remove saved approvals in <strong>Settings › Approvals</strong>.</p>
 <h2 id="notes"><a class="anchor" href="#notes">Notes</a></h2>
 <p>What every agent should keep in mind goes in the project's <strong>Notes</strong>, at the top of the sidebar. See <a href="/docs/projects#notes">Notes</a>.</p>
 <h2 id="skills"><a class="anchor" href="#skills">Skills</a></h2>
@@ -85,7 +87,7 @@
 <ul><li><strong>Rename…</strong></li><li><strong>Mark as read</strong></li><li><strong>Archive</strong> puts it under <strong>Archived</strong>, near the top of the sidebar</li><li><strong>Delete…</strong> deletes its messages and its automations. Nothing in its folder is touched</li></ul>
 <h2 id="archived-chats"><a class="anchor" href="#archived-chats">Archived chats</a></h2>
 <p>A chat with nothing new for 48 hours is archived by itself. One that is working, waiting for you, unread, holds a draft or has an automation is not.</p>
-<ul><li>Click <strong>Archived</strong> in the sidebar to see those of every project, direct chats included</li><li>Click one to read it. Writing in it, or <strong>Unarchive</strong>, brings it back</li><li>An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept</li><li>Choose 24, 48 or 72 hours, or <strong>Never</strong>, under <strong>Archive chats after</strong> in <strong>Settings › Chats</strong>. We recommend leaving it on: it keeps your lists clear and saves storage</li></ul>
+<ul><li>Click <strong>Archived</strong> in the sidebar to see those of every project, direct chats included</li><li>To archive all chats of a project at once, right-click <strong>Archived</strong> in the sidebar, or click <strong>⋯</strong> beside it, and choose <strong>Archive all chats…</strong>. Chats that are working, waiting for you, or have an automation stay</li><li>Click one to read it. Writing in it, or <strong>Unarchive</strong>, brings it back</li><li>An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept</li><li>Choose 24, 48 or 72 hours, or <strong>Never</strong>, under <strong>Archive chats after</strong> in <strong>Settings › Chats</strong>. We recommend leaving it on: it keeps your lists clear and saves storage</li></ul>
 <nav class="doc-turn" aria-label="Previous and next"><a class="doc-previous" href="/docs/projects"><span>Projects</span></a><a class="doc-next" href="/docs/direct-messages"><span>Direct Messages</span></a></nav>
 </main>
 <aside class="doc-toc"><nav aria-label="On this page"><p>On this page</p><a class="toc-2" href="#start-a-chat">Start a chat</a><a class="toc-2" href="#the-team">The team</a><a class="toc-2" href="#usage-limits">Usage limits</a><a class="toc-2" href="#tasks">Tasks</a><a class="toc-2" href="#changes-land-by-themselves">Changes land by themselves</a><a class="toc-2" href="#access-what-agents-may-do">Access: what agents may do</a><a class="toc-2" href="#notes">Notes</a><a class="toc-2" href="#skills">Skills</a><a class="toc-2" href="#the-message-box">The message box</a><a class="toc-2" href="#rename-archive-delete">Rename, archive, delete</a><a class="toc-2" href="#archived-chats">Archived chats</a></nav></aside>
@@ -162,6 +164,8 @@ Changed 4 files · +120 −8 · View · Undo · Push · Open PR
 - **Undo** takes the commit back
 - **Push** and **Open PR** appear when your folder has a remote
 
+When git cannot apply a worker's changes, for example because of unsaved edits in the same file, the task says **Waiting on lead** while the lead clears the way and applies them itself. It asks you only about edits that are yours.
+
 ## Access: what agents may do
 
 The **Access** control at the foot of the message box sets what your agents may do without asking. It applies to the whole team and to every direct message.
@@ -169,8 +173,10 @@ The **Access** control at the foot of the message box sets what your agents may 
 | Access | What it means |
 | --- | --- |
 | **Read** | Agents only read. No edits and no commands |
-| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Allow** and **Don't allow**. This is the default |
+| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Don't allow**, **Always allow** and **Allow**. This is the default |
 | **Full** | Agents ask nothing |
+
+When an agent asks to use a tool, run a command or open or use an app, **Always allow** remembers your answer. An app is remembered everywhere; an exact command, a file or a tool is remembered only in that project. Review or remove saved approvals in **Settings › Approvals**.
 
 ## Notes
 
@@ -203,6 +209,7 @@ Open a chat's **⋯** menu in the sidebar:
 A chat with nothing new for 48 hours is archived by itself. One that is working, waiting for you, unread, holds a draft or has an automation is not.
 
 - Click **Archived** in the sidebar to see those of every project, direct chats included
+- To archive all chats of a project at once, right-click **Archived** in the sidebar, or click **⋯** beside it, and choose **Archive all chats…**. Chats that are working, waiting for you, or have an automation stay
 - Click one to read it. Writing in it, or **Unarchive**, brings it back
 - An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept
 - Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › Chats**. We recommend leaving it on: it keeps your lists clear and saves storage

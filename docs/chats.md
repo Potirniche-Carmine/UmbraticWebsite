@@ -66,6 +66,8 @@ Changed 4 files · +120 −8 · View · Undo · Push · Open PR
 - **Undo** takes the commit back
 - **Push** and **Open PR** appear when your folder has a remote
 
+When git cannot apply a worker's changes, for example because of unsaved edits in the same file, the task says **Waiting on lead** while the lead clears the way and applies them itself. It asks you only about edits that are yours.
+
 ## Access: what agents may do
 
 The **Access** control at the foot of the message box sets what your agents may do without asking. It applies to the whole team and to every direct message.
@@ -73,8 +75,10 @@ The **Access** control at the foot of the message box sets what your agents may 
 | Access | What it means |
 | --- | --- |
 | **Read** | Agents only read. No edits and no commands |
-| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Allow** and **Don't allow**. This is the default |
+| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Don't allow**, **Always allow** and **Allow**. This is the default |
 | **Full** | Agents ask nothing |
+
+When an agent asks to use a tool, run a command or open or use an app, **Always allow** remembers your answer. An app is remembered everywhere; an exact command, a file or a tool is remembered only in that project. Review or remove saved approvals in **Settings › Approvals**.
 
 ## Notes
 
@@ -107,6 +111,7 @@ Open a chat's **⋯** menu in the sidebar:
 A chat with nothing new for 48 hours is archived by itself. One that is working, waiting for you, unread, holds a draft or has an automation is not.
 
 - Click **Archived** in the sidebar to see those of every project, direct chats included
+- To archive all chats of a project at once, right-click **Archived** in the sidebar, or click **⋯** beside it, and choose **Archive all chats…**. Chats that are working, waiting for you, or have an automation stay
 - Click one to read it. Writing in it, or **Unarchive**, brings it back
 - An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept
 - Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › Chats**. We recommend leaving it on: it keeps your lists clear and saves storage

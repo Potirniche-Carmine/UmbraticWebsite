@@ -70,6 +70,10 @@ The models listed under **Direct Messages** in the sidebar. **Add** adds one, th
 | **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
 | **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
 
+## Approvals
+
+Lists every app, command, file and tool you chose **Always allow** for, with app icons, and lets you remove any of them. An app is remembered everywhere; an exact command, a file or a tool is remembered only in its project.
+
 ## Skills
 
 Every skill saved in Umbratic, its description, and which automations use it. Click one to read, edit or delete it.

@@ -8,7 +8,7 @@ Open it from the top of the rail down the left edge, or press `⌘⇧H` on a Mac
 
 | Column | What is in it |
 | --- | --- |
-| **Needs you** | Tasks and chats waiting on you: a question from a lead, a permission to give, changes git could not apply |
+| **Needs you** | Tasks and chats waiting on you: a question from a lead or a permission to give |
 | **Working** | Tasks at work, and tasks paused at a usage limit |
 | **Scheduled** | Your automations and when each runs next |
 | **Done** | What finished lately |
@@ -28,7 +28,7 @@ An automation is work a lead does on a schedule. You make one by asking.
 2. The chat shows **Scheduled** with its name and time
 3. It appears in the Board's **Scheduled** column
 
-An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. One that comes due while Umbratic is closed runs once when you open it.
+An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. For daily, weekly and one-time schedules, you can also ask for a window such as "every day between 7 and 8 AM", and each run starts at a new random time in it; in **Edit…**, click **at** to switch to **between** and write both times. One that comes due while Umbratic is closed runs once when you open it.
 
 On an automation's card, open **⋯** for:
 

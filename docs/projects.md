@@ -31,7 +31,7 @@ Umbratic starts with one project, **Default**, which has no folder and is ready 
 
 Open **Notes** at the top of a project's sidebar to write down what every agent there should keep in mind, a bit like an AGENTS.md that lives in Umbratic.
 
-1. Click **Edit**, or anywhere on the page when it is empty
+1. Click **Edit**, or **Write notes** when the project has none yet
 2. Write in Markdown
 3. Click **Done**
 
@@ -41,9 +41,10 @@ Agents read the Notes, and are told when they change. A lead or a model in a dir
 
 Ask any agent for an artifact, such as a page, a report, a dashboard or a mockup, and it is kept under **Artifacts** in the project's sidebar as a grid of previews in light and dark, whichever coding agent made it.
 
-- Click one to open the page itself right inside Umbratic on Mac, Windows and Linux (with **Source** to inspect the code), or point at it to delete it
+- Click one to open the page itself right inside Umbratic on Mac, Windows and Linux, or point at it to delete it
+- The file and artifact window has one **Preview** / **Source** switch, buttons to wrap lines and copy, **Open** (or **Open on claude.ai**), and a path under the name you can click to copy
 - Click **New** to start a chat for making one
-- With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Web pages open in Umbratic; docs and designs open on claude.ai
+- With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Multi-file web pages open in Umbratic with their styles, pictures and fonts; designs and docs open on claude.ai
 
 ## Move between projects
 

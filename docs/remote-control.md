@@ -8,7 +8,7 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 
 - Read your projects, their chats and direct messages
 - Send messages, dictate with the microphone, and start new chats
-- Answer what your agents ask, such as allowing a command
+- Answer what your agents ask, such as allowing a command. On iPhone you can choose **Allow** or **Don't allow** only, not **Always allow**
 - See the Board and what each task changed
 - Stop a task
 
@@ -68,6 +68,7 @@ Once your device is listed, click **Done**.
 On your computer, paired computers appear under **Environments** pinned at the bottom of the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
+- While an agent writes, only the new words are sent over the link, and only for the chat you have open (both computers need 0.5.5)
 - Every connected environment sends system notifications even while you are looking at another computer, naming which environment it came from; click or tap a notification to switch straight to that environment and open its chat or task (on iPhone, every paired computer stays connected for notifications while the app is open and briefly after leaving it)
 - **Disconnect** in its menu stops it until you open it again
 - A green dot means the computer is online; a red dot means it is offline

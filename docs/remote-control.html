@@ -52,7 +52,7 @@
 </div>
 <p>Remote control is off until you turn it on. Umbratic has no account and runs no server, so nothing of yours passes through us.</p>
 <h2 id="what-you-can-do-remotely"><a class="anchor" href="#what-you-can-do-remotely">What you can do remotely</a></h2>
-<ul><li>Read your projects, their chats and direct messages</li><li>Send messages, dictate with the microphone, and start new chats</li><li>Answer what your agents ask, such as allowing a command</li><li>See the Board and what each task changed</li><li>Stop a task</li></ul>
+<ul><li>Read your projects, their chats and direct messages</li><li>Send messages, dictate with the microphone, and start new chats</li><li>Answer what your agents ask, such as allowing a command. On iPhone you can choose <strong>Allow</strong> or <strong>Don't allow</strong> only, not <strong>Always allow</strong></li><li>See the Board and what each task changed</li><li>Stop a task</li></ul>
 <p>From <strong>another computer</strong> under <strong>Environments</strong>, you also have full control over that computer's coding agents, local models, projects, chats, folders, team, and git changes (while pairing and microphone controls stay local). From <strong>iPhone</strong>, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.</p>
 <p>Your computer has to be on, with Umbratic open.</p>
 <h2 id="choose-a-way"><a class="anchor" href="#choose-a-way">Choose a way</a></h2>
@@ -75,7 +75,7 @@
 <ul><li>A pairing phrase stays good for 24 hours, until a device uses it. While Umbratic stays open, an unused phrase is replaced every 24 hours; restarting Umbratic also makes a new one. One phrase or QR pairs one device</li><li>A computer can have up to 16 paired devices over Tailscale, or up to 3 through a Cloudflare relay</li><li>Each paired device is listed in <strong>Settings › Phone &amp; remote</strong></li></ul>
 <h2 id="environments-in-the-sidebar"><a class="anchor" href="#environments-in-the-sidebar">Environments in the sidebar</a></h2>
 <p>On your computer, paired computers appear under <strong>Environments</strong> pinned at the bottom of the sidebar beside <strong>This Mac</strong> (<strong>This PC</strong> on Windows). Click one to open its projects, direct messages and Board in this window.</p>
-<ul><li>An environment connects when you click it, or choose <strong>Connect</strong> in its menu, and stays connected, so switching back is immediate, with a short fade</li><li>Every connected environment sends system notifications even while you are looking at another computer, naming which environment it came from; click or tap a notification to switch straight to that environment and open its chat or task (on iPhone, every paired computer stays connected for notifications while the app is open and briefly after leaving it)</li><li><strong>Disconnect</strong> in its menu stops it until you open it again</li><li>A green dot means the computer is online; a red dot means it is offline</li><li>Right-click an environment, or click its <strong>⋯</strong>, to <strong>Rename…</strong>, <strong>Connect</strong> or <strong>Disconnect</strong>, or <strong>Remove…</strong> it</li></ul>
+<ul><li>An environment connects when you click it, or choose <strong>Connect</strong> in its menu, and stays connected, so switching back is immediate, with a short fade</li><li>While an agent writes, only the new words are sent over the link, and only for the chat you have open (both computers need 0.5.5)</li><li>Every connected environment sends system notifications even while you are looking at another computer, naming which environment it came from; click or tap a notification to switch straight to that environment and open its chat or task (on iPhone, every paired computer stays connected for notifications while the app is open and briefly after leaving it)</li><li><strong>Disconnect</strong> in its menu stops it until you open it again</li><li>A green dot means the computer is online; a red dot means it is offline</li><li>Right-click an environment, or click its <strong>⋯</strong>, to <strong>Rename…</strong>, <strong>Connect</strong> or <strong>Disconnect</strong>, or <strong>Remove…</strong> it</li></ul>
 <p>A Linux server needs no pairing: add it with <strong>SSH</strong>. See <a href="/docs/remote-ssh">Servers over SSH</a>.</p>
 <h2 id="remove-a-device"><a class="anchor" href="#remove-a-device">Remove a device</a></h2>
 <ul><li><strong>Remove</strong> beside a device shuts it out at once. To use it again, pair it again</li><li><strong>Remove</strong> beside the way you use removes every paired device</li><li>Turning <strong>Remote control</strong> off closes every connection at once. Your devices stay paired, and come back when you turn it on again</li></ul>
@@ -115,7 +115,7 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 
 - Read your projects, their chats and direct messages
 - Send messages, dictate with the microphone, and start new chats
-- Answer what your agents ask, such as allowing a command
+- Answer what your agents ask, such as allowing a command. On iPhone you can choose **Allow** or **Don't allow** only, not **Always allow**
 - See the Board and what each task changed
 - Stop a task
 
@@ -175,6 +175,7 @@ Once your device is listed, click **Done**.
 On your computer, paired computers appear under **Environments** pinned at the bottom of the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
+- While an agent writes, only the new words are sent over the link, and only for the chat you have open (both computers need 0.5.5)
 - Every connected environment sends system notifications even while you are looking at another computer, naming which environment it came from; click or tap a notification to switch straight to that environment and open its chat or task (on iPhone, every paired computer stays connected for notifications while the app is open and briefly after leaving it)
 - **Disconnect** in its menu stops it until you open it again
 - A green dot means the computer is online; a red dot means it is offline

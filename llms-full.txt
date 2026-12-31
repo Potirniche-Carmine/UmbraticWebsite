@@ -183,7 +183,7 @@ Umbratic starts with one project, **Default**, which has no folder and is ready 
 
 Open **Notes** at the top of a project's sidebar to write down what every agent there should keep in mind, a bit like an AGENTS.md that lives in Umbratic.
 
-1. Click **Edit**, or anywhere on the page when it is empty
+1. Click **Edit**, or **Write notes** when the project has none yet
 2. Write in Markdown
 3. Click **Done**
 
@@ -193,9 +193,10 @@ Agents read the Notes, and are told when they change. A lead or a model in a dir
 
 Ask any agent for an artifact, such as a page, a report, a dashboard or a mockup, and it is kept under **Artifacts** in the project's sidebar as a grid of previews in light and dark, whichever coding agent made it.
 
-- Click one to open the page itself right inside Umbratic on Mac, Windows and Linux (with **Source** to inspect the code), or point at it to delete it
+- Click one to open the page itself right inside Umbratic on Mac, Windows and Linux, or point at it to delete it
+- The file and artifact window has one **Preview** / **Source** switch, buttons to wrap lines and copy, **Open** (or **Open on claude.ai**), and a path under the name you can click to copy
 - Click **New** to start a chat for making one
-- With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Web pages open in Umbratic; docs and designs open on claude.ai
+- With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Multi-file web pages open in Umbratic with their styles, pictures and fonts; designs and docs open on claude.ai
 
 ## Move between projects
 
@@ -284,6 +285,8 @@ Changed 4 files · +120 −8 · View · Undo · Push · Open PR
 - **Undo** takes the commit back
 - **Push** and **Open PR** appear when your folder has a remote
 
+When git cannot apply a worker's changes, for example because of unsaved edits in the same file, the task says **Waiting on lead** while the lead clears the way and applies them itself. It asks you only about edits that are yours.
+
 ## Access: what agents may do
 
 The **Access** control at the foot of the message box sets what your agents may do without asking. It applies to the whole team and to every direct message.
@@ -291,8 +294,10 @@ The **Access** control at the foot of the message box sets what your agents may 
 | Access | What it means |
 | --- | --- |
 | **Read** | Agents only read. No edits and no commands |
-| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Allow** and **Don't allow**. This is the default |
+| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Don't allow**, **Always allow** and **Allow**. This is the default |
 | **Full** | Agents ask nothing |
+
+When an agent asks to use a tool, run a command or open or use an app, **Always allow** remembers your answer. An app is remembered everywhere; an exact command, a file or a tool is remembered only in that project. Review or remove saved approvals in **Settings › Approvals**.
 
 ## Notes
 
@@ -325,6 +330,7 @@ Open a chat's **⋯** menu in the sidebar:
 A chat with nothing new for 48 hours is archived by itself. One that is working, waiting for you, unread, holds a draft or has an automation is not.
 
 - Click **Archived** in the sidebar to see those of every project, direct chats included
+- To archive all chats of a project at once, right-click **Archived** in the sidebar, or click **⋯** beside it, and choose **Archive all chats…**. Chats that are working, waiting for you, or have an automation stay
 - Click one to read it. Writing in it, or **Unarchive**, brings it back
 - An archived chat is deleted after 30 days. One with work that has not landed, or with an automation, is kept
 - Choose 24, 48 or 72 hours, or **Never**, under **Archive chats after** in **Settings › Chats**. We recommend leaving it on: it keeps your lists clear and saves storage
@@ -453,7 +459,7 @@ Open it from the top of the rail down the left edge, or press `⌘⇧H` on a Mac
 
 | Column | What is in it |
 | --- | --- |
-| **Needs you** | Tasks and chats waiting on you: a question from a lead, a permission to give, changes git could not apply |
+| **Needs you** | Tasks and chats waiting on you: a question from a lead or a permission to give |
 | **Working** | Tasks at work, and tasks paused at a usage limit |
 | **Scheduled** | Your automations and when each runs next |
 | **Done** | What finished lately |
@@ -473,7 +479,7 @@ An automation is work a lead does on a schedule. You make one by asking.
 2. The chat shows **Scheduled** with its name and time
 3. It appears in the Board's **Scheduled** column
 
-An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. One that comes due while Umbratic is closed runs once when you open it.
+An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. For daily, weekly and one-time schedules, you can also ask for a window such as "every day between 7 and 8 AM", and each run starts at a new random time in it; in **Edit…**, click **at** to switch to **between** and write both times. One that comes due while Umbratic is closed runs once when you open it.
 
 On an automation's card, open **⋯** for:
 
@@ -621,7 +627,7 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 
 - Read your projects, their chats and direct messages
 - Send messages, dictate with the microphone, and start new chats
-- Answer what your agents ask, such as allowing a command
+- Answer what your agents ask, such as allowing a command. On iPhone you can choose **Allow** or **Don't allow** only, not **Always allow**
 - See the Board and what each task changed
 - Stop a task
 
@@ -681,6 +687,7 @@ Once your device is listed, click **Done**.
 On your computer, paired computers appear under **Environments** pinned at the bottom of the sidebar beside **This Mac** (**This PC** on Windows). Click one to open its projects, direct messages and Board in this window.
 
 - An environment connects when you click it, or choose **Connect** in its menu, and stays connected, so switching back is immediate, with a short fade
+- While an agent writes, only the new words are sent over the link, and only for the chat you have open (both computers need 0.5.5)
 - Every connected environment sends system notifications even while you are looking at another computer, naming which environment it came from; click or tap a notification to switch straight to that environment and open its chat or task (on iPhone, every paired computer stays connected for notifications while the app is open and briefly after leaving it)
 - **Disconnect** in its menu stops it until you open it again
 - A green dot means the computer is online; a red dot means it is offline
@@ -1115,6 +1122,10 @@ The models listed under **Direct Messages** in the sidebar. **Add** adds one, th
 | **Browser access** | Off | Lets coding agents browse web pages with Playwright, with a switch for each CLI |
 | **Browser** | Chrome, else Edge, else Chromium | The browser agents use, of those you have |
 | **Computer use** | Off | Lets coding agents control app windows in the background, with a switch for each CLI |
+
+## Approvals
+
+Lists every app, command, file and tool you chose **Always allow** for, with app icons, and lets you remove any of them. An app is remembered everywhere; an exact command, a file or a tool is remembered only in its project.
 
 ## Skills
 
