@@ -298,7 +298,7 @@ STYLE, SCRIPT = versions()
 
 def built():
     """Every file the Docs are made of, by its path from the site's root."""
-    files = {f"docs/{'index' if name == 'index' else name}.html": page(name, label) for name, label in PAGES}
+    files = {f"docs/{name}.html": page(name, label) for name, label in PAGES}
     whole = ["# Umbratic Docs", "", f"Every page of {SITE}/docs/ as Markdown, one after another.", ""]
     for name, _ in PAGES:
         whole += [f"<!-- {SITE}{address(name)} -->", "", (DOCS / f"{name}.md").read_text(encoding="utf-8").rstrip("\n"), ""]

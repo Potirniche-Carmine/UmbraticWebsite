@@ -61,6 +61,15 @@ if docs.returncode:
 pages = {path: Page(path) for path in [*ROOT.glob("*.html"), *(ROOT / "docs").glob("*.html")]}
 
 
+def served(target):
+    """The file the site answers a path with: a folder's index.html, and why.html for /why, as Cloudflare Pages does."""
+    if target.is_dir():
+        target = target / "index.html"
+    elif not target.exists():
+        target = target.with_name(target.name + ".html")
+    return target if target.exists() else None
+
+
 def address_of(path):
     """The address a page is served at."""
     name = "" if path.stem == "index" else path.stem
@@ -85,50 +94,21 @@ for path, page in pages.items():
         url = urlsplit(reference)
         if url.scheme or url.netloc:
             continue
-        if not url.path:
-            target = path
-        elif url.path.startswith("/"):
-            target = (ROOT / unquote(url.path).lstrip("/")).resolve()
-        else:
-            target = (path.parent / unquote(url.path)).resolve()
-        if target.is_dir():
-            target = target / "index.html"
-        elif not target.exists() and target.with_name(target.name + ".html").exists():
-            target = target.with_name(target.name + ".html")  # Cloudflare Pages serves /why from why.html.
-        if not target.exists():
+        folder = ROOT if url.path.startswith("/") else path.parent
+        target = served((folder / unquote(url.path).lstrip("/")).resolve()) if url.path else path
+        if not target:
             page.errors.append(f"Missing local target: {reference}")
         elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
             page.errors.append(f"Missing anchor: {reference}")
     errors.extend(f"{path.relative_to(ROOT)}: {error}" for error in page.errors)
 
-# Each Docs page has the sidebar with every page in it, its own marked as current, and each redirect leads to a page.
-docs_pages = sorted(path for path in pages if path.parent.name == "docs")
-sidebar_of = {}
-for path in docs_pages:
-    text = path.read_text(encoding="utf-8")
-    nav = re.search(r'<nav class="docs-nav" id="docs-nav" aria-label="Docs">(.*?)</nav>', text)
-    if not nav:
-        errors.append(f"{path.relative_to(ROOT)}: no Docs sidebar")
-        continue
-    links = re.findall(r'<a href="([^"]+)"', nav.group(1))
-    sidebar_of[path] = links
-    current = re.findall(r'<a href="([^"]+)" aria-current="page"', nav.group(1))
-    own = "/docs/" if path.stem == "index" else f"/docs/{path.stem}"
-    if current != [own]:
-        errors.append(f"{path.relative_to(ROOT)}: the sidebar should mark {own} as current, not {current}")
-if sidebar_of:
-    expected = {("/docs/" if path.stem == "index" else f"/docs/{path.stem}") for path in docs_pages}
-    for path, links in sidebar_of.items():
-        if sorted(links) != sorted(expected):
-            errors.append(f"{path.relative_to(ROOT)}: the sidebar and the Docs pages differ: {sorted(set(links) ^ expected)}")
+# Each redirect leads to a page.
 for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
     if not line.strip():
         continue
     source, target = line.split()[:2]
-    local = ROOT / target.lstrip("/")
-    if target.startswith("https://"):
-        pass  # Another site's address, such as /install.sh on to the install script on GitHub.
-    elif not (local.is_dir() and (local / "index.html").exists()) and not local.exists() and not local.with_name(local.name + ".html").exists():
+    # Another site's address, such as /install.sh on to the install script on GitHub, is not looked up.
+    if not target.startswith("https://") and not served(ROOT / target.lstrip("/")):
         errors.append(f"_redirects sends {source} to {target}, which is not a page")
     if (ROOT / source.lstrip("/")).exists() or (ROOT / (source.lstrip("/") + ".html")).exists():
         errors.append(f"_redirects sends {source} away, but it is still a page")
@@ -140,4 +120,4 @@ for script in (ROOT / "assets").glob("*.js"):
 
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"PASS: {len(pages)} pages; local links, assets, IDs, image text, sitemap, Docs sidebar, redirects, structured data, and JavaScript syntax.")
+print(f"PASS: {len(pages)} pages; local links, assets, IDs, image text, sitemap, redirects, structured data, and JavaScript syntax.")

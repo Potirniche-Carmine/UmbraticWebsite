@@ -1,18 +1,18 @@
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.getElementById("site-nav");
-const mobileNav = window.matchMedia("(max-width: 720px)");
+const narrowWindow = window.matchMedia("(max-width: 720px)");
 
 const setNavOpen = (isOpen) => {
   if (!navToggle || !siteNav) return;
   navToggle.setAttribute("aria-expanded", String(isOpen));
   navToggle.textContent = isOpen ? "Close" : "Menu";
   siteNav.classList.toggle("is-open", isOpen);
-  siteNav.inert = mobileNav.matches && !isOpen;
+  siteNav.inert = narrowWindow.matches && !isOpen;
 };
 
 if (navToggle && siteNav) {
   setNavOpen(false);
-  mobileNav.addEventListener("change", () => setNavOpen(false));
+  narrowWindow.addEventListener("change", () => setNavOpen(false));
   navToggle.addEventListener("click", () => setNavOpen(navToggle.getAttribute("aria-expanded") !== "true"));
   siteNav.addEventListener("click", (event) => { if (event.target.closest("a")) setNavOpen(false); });
   document.addEventListener("pointerdown", (event) => { if (siteNav.classList.contains("is-open") && !event.target.closest(".header-inner")) setNavOpen(false); });
@@ -25,12 +25,11 @@ const film = document.querySelector("[data-film]");
 if (film) {
   const video = film.querySelector("video");
   const toggle = film.querySelector("button");
-  const narrow = window.matchMedia("(max-width: 720px)");
   let wanted = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let seen = false;
   const update = () => {
     if (!wanted || !seen) return video.pause();
-    const cut = narrow.matches ? video.dataset.tall : video.dataset.wide;
+    const cut = narrowWindow.matches ? video.dataset.tall : video.dataset.wide;
     if (video.getAttribute("src") !== cut) {
       film.classList.remove("is-started");
       video.src = cut;
@@ -47,7 +46,7 @@ if (film) {
   };
   video.addEventListener("playing", () => film.classList.add("is-started"));
   toggle.addEventListener("click", () => { wanted = !wanted; show(); update(); });
-  narrow.addEventListener("change", update);
+  narrowWindow.addEventListener("change", update);
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; update(); }, { threshold: 0.2 }).observe(film);
   show();
   toggle.hidden = false;
