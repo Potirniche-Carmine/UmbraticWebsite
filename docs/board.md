@@ -30,7 +30,7 @@ An automation is work a lead does on a schedule. You make one by asking.
 
 An automation can run once, daily, on the weekdays you pick, or every few hours, in your computer's time. For daily, weekly and one-time schedules, you can also ask for a window such as "every day between 7 and 8 AM", and each run starts at a new random time in it; in **Edit…**, click **at** to switch to **between** and write both times. One that comes due while Umbratic is closed runs once when you open it.
 
-On an automation's card, open **⋯** for:
+On an automation's card, on your computer or your iPhone, open **⋯** for:
 
 - **Run now**
 - **Pause** and **Resume**

@@ -75,7 +75,7 @@ The **Access** control at the foot of the message box sets what your agents may 
 | Access | What it means |
 | --- | --- |
 | **Read** | Agents only read. No edits and no commands |
-| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Don't allow**, **Always allow** and **Allow**. This is the default |
+| **Auto** | Each CLI's own automatic mode. Routine work goes ahead, and anything risky asks you first with **Don't allow**, **Always allow** and **Allow**. Codex has its own reviewer decide instead of asking you. This is the default |
 | **Full** | Agents ask nothing |
 
 When an agent asks to use a tool, run a command or open or use an app, **Always allow** remembers your answer. An app is remembered everywhere; an exact command, a file or a tool is remembered only in that project. Review or remove saved approvals in **Settings › Approvals**.

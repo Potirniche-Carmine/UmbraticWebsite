@@ -10,6 +10,7 @@ Remote control is off until you turn it on. Umbratic has no account and runs no 
 - Send messages, dictate with the microphone, and start new chats
 - Answer what your agents ask, such as allowing a command. On iPhone you can choose **Allow** or **Don't allow** only, not **Always allow**
 - See the Board and what each task changed
+- Run, pause, resume, edit or delete an automation from the Board
 - Stop a task
 
 From **another computer** under **Environments**, you also have full control over that computer's coding agents, local models, projects, chats, folders, team, and git changes (while pairing and microphone controls stay local). From **iPhone**, settings, sign-ins, installs, files, and applying or pushing changes stay on the computer.
