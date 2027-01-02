@@ -22,7 +22,7 @@ Umbratic starts with one project, **Default**, which has no folder and is ready 
 | In the sidebar | What it is |
 | --- | --- |
 | **Notes** | What every agent in the project should know |
-| **Artifacts** | Pages, reports, dashboards and mockups made by your agents, and your Claude artifacts |
+| **Artifacts** | Pages, reports, dashboards, mockups and videos made by your agents |
 | **Chats** | Chats with a lead who has a team. See [Chats and your team](/docs/chats) |
 | **Direct Messages** | Chats with one model. See [Direct Messages](/docs/direct-messages) |
 | **Archived** | Archived chats of every project, kept for 30 days. See [Archived chats](/docs/chats#archived-chats) |
@@ -42,9 +42,10 @@ Agents read the Notes, and are told when they change. A lead or a model in a dir
 Ask any agent for an artifact, such as a page, a report, a dashboard or a mockup, and it is kept under **Artifacts** in the project's sidebar as a grid of previews in light and dark, whichever coding agent made it.
 
 - Click one to open the page itself right inside Umbratic on Mac, Windows and Linux, or point at it to delete it
-- The file and artifact window has one **Preview** / **Source** switch, buttons to wrap lines and copy, **Open** (or **Open on claude.ai**), and a path under the name you can click to copy
+- The file and artifact window has one **Preview** / **Source** switch, buttons to wrap lines and copy, **Open**, and a path under the name you can click to copy
 - Click **New** to start a chat for making one
-- With Claude Code signed in, choose **Claude** at the top of **Artifacts** to see artifacts from your Claude account. Multi-file web pages open in Umbratic with their styles, pictures and fonts; designs and docs open on claude.ai
+- Videos (MP4, MOV and WebM up to 64 MB) play in Umbratic
+- On your iPhone, open a project and tap **Artifacts** to see them there
 
 ## Move between projects
 
